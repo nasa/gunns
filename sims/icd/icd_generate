@@ -86,3 +86,9 @@ icds = [
     rdir+'/BRAYTON_ICD.txt'
 ]
 icd_generate(icds, 'SIM_brayton')
+
+# SIM_tuning_fluid
+icds = [
+    rdir+'/VEHICLE_ECLSS.txt'
+]
+icd_generate(icds, 'SIM_tuning_fluid')

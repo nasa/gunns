@@ -1,0 +1,24 @@
+PUI     SYS     BUS     SUBSYS  VAR_NAME        ACTION  RATE            SIM_OBJECT              SIM_VAR_NAME                            TYPE    UNITS   COMMENTS
+
+# Copyright 2021 United States Government as represented by the Administrator of the National Aeronautics and Space Administration.  All Rights Reserved.
+#
+#########################################
+# Fluid Aspect to Fluid Aspect Interface
+#########################################
+#
+# ARS Fluid External Supply and PCS Fluid External Demand Interface
+xxxx	vehicle	    sim_bus	eclss	ArsSupplyToPcsP	        WRITE	ECLSS_RATE	VehicleSubsystemsSimObject vehicle1_subsystems	eclss.cabinFluid.toPcs.mSupplyPressure	            double	    (kPa)	        Supply pressure
+xxxx	vehicle	    sim_bus	eclss	ArsSupplyToPcsT	        WRITE	ECLSS_RATE	VehicleSubsystemsSimObject vehicle1_subsystems	eclss.cabinFluid.toPcs.mSupplyTemperature	        double	    (K)	            Supply temperature
+xxxx	vehicle	    sim_bus	eclss	ArsSupplyToPcsX[0-3]	WRITE	ECLSS_RATE	VehicleSubsystemsSimObject vehicle1_subsystems	eclss.cabinFluid.toPcs.mSupplyMassFractions[0-3]	double	    (--)	        Supply mass fractions
+xxxx	vehicle	    sim_bus	eclss	ArsSupplyToPcsC	        WRITE	ECLSS_RATE	VehicleSubsystemsSimObject vehicle1_subsystems	eclss.cabinFluid.toPcs.mSupplyCapacitance	        double	    (kg*mol/kPa)    Supply capacitance
+xxxx	vehicle	    sim_bus	eclss	ArsSupplyToPcsP	        READ	ECLSS_RATE	VehicleSubsystemsSimObject vehicle1_subsystems	eclss.pcsFluid.fromArs.mSupplyPressure	            double	    (kPa)	        Supply pressure
+xxxx	vehicle	    sim_bus	eclss	ArsSupplyToPcsT	        READ	ECLSS_RATE	VehicleSubsystemsSimObject vehicle1_subsystems	eclss.pcsFluid.fromArs.mSupplyTemperature	        double	    (K)	            Supply temperature
+xxxx	vehicle	    sim_bus	eclss	ArsSupplyToPcsX[0-3]	READ	ECLSS_RATE	VehicleSubsystemsSimObject vehicle1_subsystems	eclss.pcsFluid.fromArs.mSupplyMassFractions[0-3]	double	    (--)	        Supply mass fractions
+xxxx	vehicle	    sim_bus	eclss	ArsSupplyToPcsC	        READ	ECLSS_RATE	VehicleSubsystemsSimObject vehicle1_subsystems	eclss.pcsFluid.fromArs.mSupplyCapacitance	        double	    (kg*mol/kPa)	Supply capacitance
+
+xxxx	vehicle	    sim_bus	eclss	PcsDemandToArsF	        WRITE	ECLSS_RATE	VehicleSubsystemsSimObject vehicle1_subsystems	eclss.pcsFluid.fromArs.mDemandFlux	                double	    (kg*mol/s)	    Demand flux
+xxxx	vehicle	    sim_bus	eclss	PcsDemandToArsT	        WRITE	ECLSS_RATE	VehicleSubsystemsSimObject vehicle1_subsystems	eclss.pcsFluid.fromArs.mDemandTemperature	        double	    (K)	            Demand temperature
+xxxx	vehicle	    sim_bus	eclss	PcsDemandToArsX	        WRITE	ECLSS_RATE	VehicleSubsystemsSimObject vehicle1_subsystems	eclss.pcsFluid.fromArs.mDemandMassFractions[0]	    double	    (--)	        Demand mass fractions
+xxxx	vehicle	    sim_bus	eclss	PcsDemandToArsF	        READ	ECLSS_RATE	VehicleSubsystemsSimObject vehicle1_subsystems	eclss.cabinFluid.toPcs.mDemandFlux	                double	    (kg*mol/s)	    Demand flux
+xxxx	vehicle	    sim_bus	eclss	PcsDemandToArsT	        READ	ECLSS_RATE	VehicleSubsystemsSimObject vehicle1_subsystems	eclss.cabinFluid.toPcs.mDemandTemperature	        double	    (K)	            Demand temperature
+xxxx	vehicle	    sim_bus	eclss	PcsDemandToArsX 	    READ	ECLSS_RATE	VehicleSubsystemsSimObject vehicle1_subsystems	eclss.cabinFluid.toPcs.mDemandMassFractions[0]	    double	    (--)	        Demand mass fractions

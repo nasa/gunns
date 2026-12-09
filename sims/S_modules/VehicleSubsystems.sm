@@ -1,0 +1,58 @@
+/* @copyright Copyright 2024 United States Government as represented by the Administrator of the
+              National Aeronautics and Space Administration.  All Rights Reserved. */
+
+##include "sims/networks/tuning_fluid/eclss/fluid/GenericEclssPcsFluid.hh"
+##include "sims/networks/tuning_fluid/eclss/fluid/GenericEclssCabinFluid.hh"
+
+class GenericEclss {
+    public:
+        GenericEclssPcsFluid      pcsFluid;       /**< (--) Generic ECLSS PCS fluid aspect. */
+        GenericEclssCabinFluid    cabinFluid;     /**< (--) Generic ECLSS CABIN fluid aspect. */
+        GenericEclss(const std::string& name)
+            :
+            pcsFluid(name + ".pcsFluid"),
+            cabinFluid(name + ".cabinFluid") {;}
+        virtual ~GenericEclss() {;}
+
+    private:
+        // Copy constructor unavailable since declared private and not implemented.
+        GenericEclss(const GenericEclss&);
+        // Assignment operator unavailable since declared private and not implemented.
+        GenericEclss& operator =(const GenericEclss&);
+};
+
+//**************************************************************************************************
+// Vehicle Sim Object Definition
+//**************************************************************************************************
+class VehicleSubsystemsSimObject : public Trick::SimObject
+{
+    public:
+        GenericEclss                    eclss;                 /**< (--) VEHICLE ECLSS. */
+
+        // Sim object constructor and Trick jobs
+        VehicleSubsystemsSimObject(const std::string& name,
+                                 const int threadEclss)
+            :
+            eclss(name + ".eclss")
+        {
+            /*---------------------------------- Default Data ------------------------------*/
+            // None
+
+            /*---------------------------------- Initialization ------------------------------*/
+            // ECLSS
+            ("initialization")                     eclss.pcsFluid.initialize();
+            ("initialization")                     eclss.cabinFluid.initialize();
+
+            /*---------------------------------- Scheduled Jobs ------------------------------*/
+            // ECLSS
+            CthreadEclss   (ECLSS_RATE,   "scheduled") eclss.pcsFluid.update(ECLSS_RATE);
+            CthreadEclss   (ECLSS_RATE,   "scheduled") eclss.cabinFluid.update(ECLSS_RATE);
+        }
+        virtual ~VehicleSubsystemsSimObject() {;}
+
+    private:
+        // Copy constructor unavailable since declared private and not implemented.
+        VehicleSubsystemsSimObject(const VehicleSubsystemsSimObject&);
+        // Assignment operator unavailable since declared private and not implemented.
+        VehicleSubsystemsSimObject operator =(const VehicleSubsystemsSimObject&);
+};

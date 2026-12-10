@@ -3,7 +3,7 @@
            National Aeronautics and Space Administration.  All Rights Reserved.
 
 LIBRARY DEPENDENCY:
-  ((aspects/electrical/TripLogic/GunnsElectPvRegSensors.o))
+  ((aspects/electrical/SolarArray/GunnsElectPvRegSensors.o))
 */
 
 #include <iostream>

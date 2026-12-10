@@ -8,7 +8,7 @@
 LIBRARY DEPENDENCY:
    (
     (GunnsFluidCapacitor.o)
-    (GunnsFluidDistributed2WayBus.o)
+    (interop/Distributed2WayBusFluid.o)
    )
 */
 

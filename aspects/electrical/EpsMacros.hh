@@ -109,7 +109,7 @@ PROGRAMMERS:
 /// @code
 ///           LIBRARY DEPENDENCY:
 ///               ((simulation/hs/TsHsMsg.o)
-///                (software/exceptions/TsInitializtionException.o))
+///                (software/exceptions/TsInitializationException.o))
 ///           ...
 ///           #include "aspects/electrical/EpsMacros.hh"
 ///           #include "software/exceptions/TsInitializationException.hh"
@@ -172,7 +172,7 @@ PROGRAMMERS:
 /// @code
 ///           LIBRARY DEPENDENCY:
 ///               ((simulation/hs/TsHsMsg.o)
-///                (software/exceptions/TsInitializtionException.o))
+///                (software/exceptions/TsInitializationException.o))
 ///           ...
 ///           #include "aspects/electrical/EpsMacros.hh"
 ///           #include "software/exceptions/TsInitializationException.hh"
@@ -226,7 +226,7 @@ PROGRAMMERS:
 /// @code
 ///           LIBRARY DEPENDENCY:
 ///               ((simulation/hs/TsHsMsg.o)
-///                (software/exceptions/TsInitializtionException.o))
+///                (software/exceptions/TsInitializationException.o))
 ///           ...
 ///           #include "aspects/electrical/EpsMacros.hh"
 ///           #include "software/exceptions/TsInitializationException.hh"
@@ -422,7 +422,7 @@ PROGRAMMERS:
 /// @code
 ///           LIBRARY DEPENDENCY:
 ///               ((simulation/hs/TsHsMsg.o)
-///                (software/exceptions/TsInitializtionException.o))
+///                (software/exceptions/TsInitializationException.o))
 ///           ...
 ///           #include "aspects/electrical/EpsMacros.hh"
 ///           #include "software/exceptions/TsInitializationException.hh"

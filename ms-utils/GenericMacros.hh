@@ -107,7 +107,7 @@ PROGRAMMERS:
 /// @code
 ///           LIBRARY DEPENDENCY:
 ///               ((simulation/hs/TsHsMsg.o)
-///                (software/exceptions/TsInitializtionException.o))
+///                (software/exceptions/TsInitializationException.o))
 ///           ...
 ///           #include "GenericMacros.hh"
 ///           #include "software/exceptions/TsInitializationException.hh"
@@ -168,7 +168,7 @@ PROGRAMMERS:
 /// @code
 ///           LIBRARY DEPENDENCY:
 ///               ((simulation/hs/TsHsMsg.o)
-///                (software/exceptions/TsInitializtionException.o))
+///                (software/exceptions/TsInitializationException.o))
 ///           ...
 ///           #include "GenericMacros.hh"
 ///           #include "software/exceptions/TsInitializationException.hh"
@@ -220,7 +220,7 @@ PROGRAMMERS:
 /// @code
 ///           LIBRARY DEPENDENCY:
 ///               ((simulation/hs/TsHsMsg.o)
-///                (software/exceptions/TsInitializtionException.o))
+///                (software/exceptions/TsInitializationException.o))
 ///           ...
 ///           #include "iss/models/evas/GenericMacros.hh"
 ///           #include "software/exceptions/TsInitializationException.hh"
@@ -414,7 +414,7 @@ PROGRAMMERS:
 /// @code
 ///           LIBRARY DEPENDENCY:
 ///               ((simulation/hs/TsHsMsg.o)
-///                (software/exceptions/TsInitializtionException.o))
+///                (software/exceptions/TsInitializationException.o))
 ///           ...
 ///           #include "GenericMacros.hh"
 ///           #include "software/exceptions/TsInitializationException.hh"

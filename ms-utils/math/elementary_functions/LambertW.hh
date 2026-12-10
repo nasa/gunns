@@ -26,7 +26,7 @@ ASSUMPTIONS AND LIMITATIONS:
    (The "fast" solution methods have up to 3% error compared to the exact solution.))
 
 LIBRARY_DEPENDENCY:
-- ((math/approximation/LambertW.o))
+- ((math/elementary_functions/LambertW.o))
 
 PROGRAMMERS:
 - ((Jason Harvey) (CACI) (2024-04) (Initial))

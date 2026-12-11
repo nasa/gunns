@@ -721,8 +721,9 @@ void GunnsFluidNode::integrateFlows(const double dt)
         mInflow.setPressure(mContent.getPressure());
         mInflow.setTemperature(mInflow.computeTemperature(mInflowHeatFlux / mInfluxRate));
 
-        /// - Remove negative mass fractions from mInflow and re-normalize if necessary.
-        double newMassFractions[mNumFluidTypes];
+        /// - Remove negative mass fractions from mInflow and re-normalize if necessary.  The number
+        ///   of fluid types is limited to NO_FLUID by PolyFluid initialization.
+        double newMassFractions[FluidProperties::NO_FLUID];
         for (int i = 0; i < mNumFluidTypes; ++i) {
             newMassFractions[i] = mInflow.getMassFraction(i);
         }

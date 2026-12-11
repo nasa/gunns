@@ -54,6 +54,7 @@ class UtGunnsFluidUtils : public CppUnit::TestFixture
         void testMassToMoleFraction();
         void testPpToMoleFraction();
         void testMoleToPpFraction();
+        void testMixFluidMasses();
     private:
         CPPUNIT_TEST_SUITE(UtGunnsFluidUtils);
         CPPUNIT_TEST(testAdmittance);
@@ -75,6 +76,7 @@ class UtGunnsFluidUtils : public CppUnit::TestFixture
         CPPUNIT_TEST(testMassToMoleFraction);
         CPPUNIT_TEST(testPpToMoleFraction);
         CPPUNIT_TEST(testMoleToPpFraction);
+        CPPUNIT_TEST(testMixFluidMasses);
         CPPUNIT_TEST_SUITE_END();
         DefinedFluidProperties*             mFluidProperties; /**< (--) Pointer to predefined fluid properties. */
         DefinedChemicalCompounds*           mTcProperties;    /**< (--) Pointer to predefined chemical compounds properties. */

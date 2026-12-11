@@ -376,6 +376,23 @@ void PolyFluid::initialize(const PolyFluidConfigData& configData,
                         TsInitializationException, "Invalid Configuration Data", mName);
     }
 
+    /// - Throw an exception if number of types > number of defined fluid types.  Other classes,
+    ///   like GunnsFluidNode, depend on this limit when sizing arrays of the constituents.
+    if (FluidProperties::NO_FLUID < configData.mNTypes) {
+        TS_HS_EXCEPTION(TS_HS_ERROR, "GUNNS", "Number of types > FluidProperties::NO_FLUID.",
+                        TsInitializationException, "Invalid Configuration Data", mName);
+    }
+
+    /// - Throw an exception if a type is duplicated in the types array.
+    for (int i = 1; i < configData.mNTypes; ++i) {
+        for (int j = 0; j < i; ++j) {
+            if (configData.mTypes[i] == configData.mTypes[j]) {
+                TS_HS_EXCEPTION(TS_HS_ERROR, "GUNNS", "A type is duplicated in the types array.",
+                                TsInitializationException, "Invalid Configuration Data", mName);
+            }
+        }
+    }
+
     /// - Throw an exception if null pointer to array of mass fractions.
     if (0 == inputData.mMassFraction) {
         TS_HS_EXCEPTION(TS_HS_ERROR, "GUNNS", "Null pointer to constituent mass fractions array.",

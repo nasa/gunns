@@ -2685,6 +2685,29 @@ void UtPolyFluid::testConfigAndInputConstructionExceptions()
         PolyFluid fluid;
         CPPUNIT_ASSERT_THROW(fluid.initialize(config, *mInputData1), TsInitializationException);
     } {
+        /// @test for config data exception on number of types > NO_FLUID
+        FluidProperties::FluidType types[FluidProperties::NO_FLUID + 1];
+        double fractions[FluidProperties::NO_FLUID + 1];
+        for (int i = 0; i < FluidProperties::NO_FLUID; ++i) {
+            types[i]     = static_cast<FluidProperties::FluidType>(i);
+            fractions[i] = 0.0;
+        }
+        types[FluidProperties::NO_FLUID]     = FluidProperties::GUNNS_N2;
+        fractions[FluidProperties::NO_FLUID] = 0.0;
+        fractions[0] = 1.0;
+        PolyFluidConfigData config(mProperties, types, FluidProperties::NO_FLUID + 1);
+        PolyFluidInputData  input(mTemperature, mPressure, mFlowRate, mMass, fractions);
+        CPPUNIT_ASSERT_THROW(new PolyFluid(config, input), TsInitializationException);
+    } {
+        /// @test for config data exception on duplicated types
+        FluidProperties::FluidType types[3] = {FluidProperties::GUNNS_N2,
+                                               FluidProperties::GUNNS_O2,
+                                               FluidProperties::GUNNS_N2};
+        double fractions[3] = {0.5, 0.5, 0.0};
+        PolyFluidConfigData config(mProperties, types, 3);
+        PolyFluidInputData  input(mTemperature, mPressure, mFlowRate, mMass, fractions);
+        CPPUNIT_ASSERT_THROW(new PolyFluid(config, input), TsInitializationException);
+    } {
         /// @test for input data exception on null pointer to mass fractions
         PolyFluidInputData input(mTemperature,  mPressure, mFlowRate, mMass, 0);
         CPPUNIT_ASSERT_THROW(new PolyFluid(*mConfigData1, input), TsInitializationException);

@@ -49,7 +49,7 @@ class GunnsFluidCondensingHxConfigData: public GunnsFluidConductorConfigData
         double mHtcLimit;    /**< (W/K)      trick_chkpnt_io(**) Heat transfer coefficient limit. */
         /// @brief  Default constructs this Condensing Heat Exchanger configuration data.
         GunnsFluidCondensingHxConfigData(const std::string& name            = "",
-                                         GunnsNodeList*     nodes           = 0,
+                                         GunnsNodeList*     nodes           = nullptr,
                                          const double       maxConductivity = 0.0,
                                          const int          numSegments     = 0,
                                          const double       htcCoeff0       = 0.0,

@@ -205,7 +205,7 @@ GunnsElectPvRegShunt::GunnsElectPvRegShunt()
     mOutputUnderVoltTrip(),
     mOutputConductance(0.0),
     mShuntConductance(0.0),
-    mArray(0),
+    mArray(nullptr),
     mTripPriority(0),
     mStringLoadOrder(),
     mVoltageSetpoint(0.0),

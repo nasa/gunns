@@ -48,9 +48,9 @@ class GunnsElectSelectorConfigData : public GunnsBasicLinkConfigData
         std::vector<std::string> mPortLabels;         /**< (--)    trick_chkpnt_io(**) Optional vector of port labels for runtime display. */
         /// @brief Default constructs this Electrical Selector configuration data.
         GunnsElectSelectorConfigData(const std::string&        name               = "",
-                                     GunnsNodeList*            nodes              = 0,
+                                     GunnsNodeList*            nodes              = nullptr,
                                      const double              defaultConductance = 0.0,
-                                     std::vector<std::string>* portLabels         = 0);
+                                     std::vector<std::string>* portLabels         = nullptr);
         /// @brief Default destructs this Electrical Selector configuration data.
         virtual ~GunnsElectSelectorConfigData();
         /// @brief Copy constructs this Electrical Selector configuration data.

@@ -22,7 +22,7 @@ LIBRARY DEPENDENCY:
 GunnsGasFanCurve::GunnsGasFanCurve()
     :
     BrentMethod(),
-    mCoeffs(0),
+    mCoeffs(nullptr),
     mIterLaguerre(0),
     mIterBrent(0)
 {

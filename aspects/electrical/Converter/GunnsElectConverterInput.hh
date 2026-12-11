@@ -187,13 +187,13 @@ class GunnsElectConverterInputConfigData: public GunnsBasicLinkConfigData
         /// @brief  Default constructs this Electrical Converter Input configuration data.
         GunnsElectConverterInputConfigData(
                 const std::string&        name                       = "",
-                GunnsNodeList*            nodes                      = 0,
-                GunnsSensorAnalogWrapper* inputVoltageSensor         = 0,
-                GunnsSensorAnalogWrapper* inputCurrentSensor         = 0,
+                GunnsNodeList*            nodes                      = nullptr,
+                GunnsSensorAnalogWrapper* inputVoltageSensor         = nullptr,
+                GunnsSensorAnalogWrapper* inputCurrentSensor         = nullptr,
                 const unsigned int        tripPriority               = 0,
                 const float               inputUnderVoltageTripLimit = 0.0,
                 const float               inputOverVoltageTripLimit  = 0.0,
-                TsLinearInterpolator*     efficiencyTable            = 0);
+                TsLinearInterpolator*     efficiencyTable            = nullptr);
         /// @brief  Default destructs this Electrical Converter Input configuration data.
         virtual ~GunnsElectConverterInputConfigData();
         /// @brief  Copy constructs this Electrical Converter Input configuration data.

@@ -57,7 +57,7 @@ class GunnsFluid3WayValveConfigData : public GunnsFluidLinkConfigData
         double mNonMixingBand;         /**< (--) trick_chkpnt_io(**) Fraction (0-1] of valve range centered on 0.5 in which both paths are shut. */
         /// @brief Default constructs this Three Way Valve configuration data.
         GunnsFluid3WayValveConfigData(const std::string& name                  = "",
-                                      GunnsNodeList*     nodes                 = 0,
+                                      GunnsNodeList*     nodes                 = nullptr,
                                       const bool         positionPathB         = false,
                                       const double       maxConductivityA      = 0.0,
                                       const double       maxConductivityB      = 0.0,

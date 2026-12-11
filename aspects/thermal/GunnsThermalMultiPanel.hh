@@ -64,9 +64,9 @@ class GunnsThermalMultiPanelConfigData : public GunnsThermalSourceConfigData
         double cSurfaceArea;     /**< (m2) trick_chkpnt_io(**) Surface area of exterior panel */
         /// @brief  Default constructs this Thermal Multi-Panel configuration data.
         GunnsThermalMultiPanelConfigData(const std::string&   name                      = "",
-                                         GunnsNodeList*       nodes                     = 0,
+                                         GunnsNodeList*       nodes                     = nullptr,
                                          const double         tuningScalar              = 1.0,
-                                         std::vector<double>* fluxDistributionFractions = 0,
+                                         std::vector<double>* fluxDistributionFractions = nullptr,
                                          const double         absorptivity0             = 0.0,
                                          const double         absorptivity1             = 0.0,
                                          const double         absorptivity2             = 0.0,

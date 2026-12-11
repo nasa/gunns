@@ -48,7 +48,7 @@ class GunnsFluidPhaseChangeSourceConfigData : public GunnsFluidLinkConfigData
         double                      mEfficiency; /**< (--) trick_chkpnt_io(**) Power Efficiency of the modeled device. */
         /// @brief    Default constructs this Phase Change Source configuration data.
         GunnsFluidPhaseChangeSourceConfigData(const std::string&               name       = "",
-                                              GunnsNodeList*                   nodes      = 0,
+                                              GunnsNodeList*                   nodes      = nullptr,
                                               const FluidProperties::FluidType liquidType = FluidProperties::NO_FLUID,
                                               const FluidProperties::FluidType gasType    = FluidProperties::NO_FLUID,
                                               const double                     efficiency = 0.0);

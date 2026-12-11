@@ -123,25 +123,25 @@ ThermalNetworkInputData::~ThermalNetworkInputData()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 ThermalNetwork::ThermalNetwork(const std::string& name)
     :
-    GunnsNetworkBase(name, 0, 0),
+    GunnsNetworkBase(name, 0, nullptr),
     mConfig(),
     mInput(),
-    mCapacitanceLinks(0),
-    mConductionLinks(0),
-    mRadiationLinks (0),
-    mHeaters(0),
-    mPanels(0),
-    mPotentialLinks(0),
-    mSources(0),
+    mCapacitanceLinks(nullptr),
+    mConductionLinks(nullptr),
+    mRadiationLinks (nullptr),
+    mHeaters(nullptr),
+    mPanels(nullptr),
+    mPotentialLinks(nullptr),
+    mSources(nullptr),
     mMalfHtrMiswireFlag(false),
-    mMalfHtrIndexValue(0),
-    mHtrPowerElectrical(0),
+    mMalfHtrIndexValue(nullptr),
+    mHtrPowerElectrical(nullptr),
     parser(name + ".parser"),
     netIslandAnalyzer(netNodeList),
     numCapEditGroups(0),
-    mCapEditScaleFactor(0),
-    mCapEditScalePrev(0),
-    pNodes(0),
+    mCapEditScaleFactor(nullptr),
+    mCapEditScalePrev(nullptr),
+    pNodes(nullptr),
     indexSpaceNode(0),
     numLinksCap(0),
     numLinksCond(0),
@@ -150,20 +150,20 @@ ThermalNetwork::ThermalNetwork(const std::string& name)
     numLinksPan(0),
     numLinksPot(0),
     numLinksSrc(0),
-    mCapacitanceConfigData(0),
-    mConductionConfigData(0),
-    mRadiationConfigData(0),
-    mHeaterConfigData(0),
-    mPanelConfigData(0),
-    mPotentialConfigData(0),
-    mSourceConfigData(0),
-    mCapacitanceInputData(0),
-    mConductionInputData(0),
-    mRadiationInputData(0),
-    mHeaterInputData(0),
-    mPanelInputData(0),
-    mPotentialInputData(0),
-    mSourceInputData(0)
+    mCapacitanceConfigData(nullptr),
+    mConductionConfigData(nullptr),
+    mRadiationConfigData(nullptr),
+    mHeaterConfigData(nullptr),
+    mPanelConfigData(nullptr),
+    mPotentialConfigData(nullptr),
+    mSourceConfigData(nullptr),
+    mCapacitanceInputData(nullptr),
+    mConductionInputData(nullptr),
+    mRadiationInputData(nullptr),
+    mHeaterInputData(nullptr),
+    mPanelInputData(nullptr),
+    mPotentialInputData(nullptr),
+    mSourceInputData(nullptr)
 {
     // nothing to do
 }
@@ -208,7 +208,7 @@ void ThermalNetwork::initNodes(const std::string& name)
     parser.initialize(mName + ".parser");
 
     /// - Set the number of capacitance-edit groups.
-    numCapEditGroups = parser.vCapEditGroupList.size();
+    numCapEditGroups = static_cast<int>(parser.vCapEditGroupList.size());
 
     /// - Allocate and initialize the GunnsBasicNode pointer and all the node objects.
     buildNodes();
@@ -377,13 +377,13 @@ void ThermalNetwork::allocate()
         mCapacitanceInputData = new GunnsThermalCapacitorInputData*[numLinksCap];
 
         /// - Throw an exception if null pointer to the Network's Capacitors.
-        TS_PTCS_IF_ERREX(0 == mCapacitanceLinks, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mCapacitanceLinks, TsInitializationException,
                 "allocation error,", "Null pointer to CapacitanceLinks.");
         /// - Throw an exception if null pointer to the Network's CapacitanceConfigData.
-        TS_PTCS_IF_ERREX(0 == mCapacitanceConfigData, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mCapacitanceConfigData, TsInitializationException,
                 "allocation error,", "Null pointer to CapacitanceConfigData.");
         /// - Throw an exception if null pointer to the Network's CapacitanceInputData.
-        TS_PTCS_IF_ERREX(0 == mCapacitanceInputData, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mCapacitanceInputData, TsInitializationException,
                 "allocation error,", "Null pointer to CapacitanceInputData.");
 
         /// - Allocate & initialize capacitance edit group controls.
@@ -402,8 +402,8 @@ void ThermalNetwork::allocate()
         /// - Initialize each Config and Input Data pointer to null.
         for(int i = 0; i < numLinksCap; ++i)
         {
-            mCapacitanceConfigData[i] = 0;
-            mCapacitanceInputData[i] = 0;
+            mCapacitanceConfigData[i] = nullptr;
+            mCapacitanceInputData[i] = nullptr;
         }
     }
     /// - Conduction Links
@@ -421,20 +421,20 @@ void ThermalNetwork::allocate()
         mConductionInputData = new GunnsBasicConductorInputData*[numLinksCond];
 
         /// - Throw an exception if null pointer to the Network's Conductors.
-        TS_PTCS_IF_ERREX(0 == mConductionLinks, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mConductionLinks, TsInitializationException,
                 "allocation error,", "Null pointer to ConductionLinks.");
         /// - Throw an exception if null pointer to the Network's ConductionConfigData.
-        TS_PTCS_IF_ERREX(0 == mConductionConfigData, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mConductionConfigData, TsInitializationException,
                 "allocation error,", "Null pointer to ConductionConfigData.");
         /// - Throw an exception if null pointer to the Network's ConductionInputData.
-        TS_PTCS_IF_ERREX(0 == mConductionInputData, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mConductionInputData, TsInitializationException,
                 "allocation error,", "Null pointer to ConductionInputData.");
 
         /// - Initialize each Config and Input Data pointer to null.
         for(int i = 0; i < numLinksCond; ++i)
         {
-            mConductionConfigData[i] = 0;
-            mConductionInputData[i] = 0;
+            mConductionConfigData[i] = nullptr;
+            mConductionInputData[i] = nullptr;
         }
     }
     /// - Radiation Links
@@ -452,20 +452,20 @@ void ThermalNetwork::allocate()
         mRadiationInputData = new GunnsThermalRadiationInputData*[numLinksRad];
 
         /// - Throw an exception if null pointer to the Network's Radiation links.
-        TS_PTCS_IF_ERREX(0 == mRadiationLinks, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mRadiationLinks, TsInitializationException,
                 "allocation error,", "Null pointer to RadiationLinks.");
         /// - Throw an exception if null pointer to the Network's RadiationConfigData.
-        TS_PTCS_IF_ERREX(0 == mRadiationConfigData, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mRadiationConfigData, TsInitializationException,
                 "allocation error,", "Null pointer to RadiationConfigData.");
         /// - Throw an exception if null pointer to the Network's RadiationInputData.
-        TS_PTCS_IF_ERREX(0 == mRadiationInputData, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mRadiationInputData, TsInitializationException,
                 "allocation error,", "Null pointer to RadiationInputData.");
 
         /// - Initialize each Config and Input Data pointer to null.
         for(int i = 0; i < numLinksRad; ++i)
         {
-            mRadiationConfigData[i] = 0;
-            mRadiationInputData[i] = 0;
+            mRadiationConfigData[i] = nullptr;
+            mRadiationInputData[i] = nullptr;
         }
     }
     /// - Heaters
@@ -491,20 +491,20 @@ void ThermalNetwork::allocate()
                               std::string(mName) + ".mMalfHtrIndexValue");
 
         /// - Throw an exception if null pointer to the Network's Heater Objects.
-        TS_PTCS_IF_ERREX(0 == mHeaters, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mHeaters, TsInitializationException,
                 "allocation error,", "Null pointer to Heaters.");
         /// - Throw an exception if null pointer to the Network's HeaterConfigData.
-        TS_PTCS_IF_ERREX(0 == mHeaterConfigData, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mHeaterConfigData, TsInitializationException,
                 "allocation error,", "Null pointer to HeaterConfigData.");
         /// - Throw an exception if null pointer to the Network's HeaterInputData.
-        TS_PTCS_IF_ERREX(0 == mHeaterInputData, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mHeaterInputData, TsInitializationException,
                 "allocation error,", "Null pointer to HeaterInputData.");
 
         for(int i = 0; i < numLinksHtr; ++i)
         {
             /// - Initialize each Config and Input Data pointer to null.
-            mHeaterConfigData[i] = 0;
-            mHeaterInputData[i] = 0;
+            mHeaterConfigData[i] = nullptr;
+            mHeaterInputData[i] = nullptr;
             /// - Initialize heater power to zero.
             mHtrPowerElectrical[i] = 0.0;
 
@@ -528,20 +528,20 @@ void ThermalNetwork::allocate()
         mPanelInputData = new GunnsThermalPanelInputData*[numLinksPan];
 
         /// - Throw an exception if null pointer to the Network's Panel Objects.
-        TS_PTCS_IF_ERREX(0 == mPanels, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mPanels, TsInitializationException,
                 "allocation error,", "Null pointer to Panels.");
         /// - Throw an exception if null pointer to the Network's PanelConfigData.
-        TS_PTCS_IF_ERREX(0 == mPanelConfigData, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mPanelConfigData, TsInitializationException,
                 "allocation error,", "Null pointer to PanelConfigData.");
         /// - Throw an exception if null pointer to the Network's PanelInputData.
-        TS_PTCS_IF_ERREX(0 == mPanelInputData, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mPanelInputData, TsInitializationException,
                 "allocation error,", "Null pointer to PanelInputData.");
 
         /// - Initialize each Config and Input Data pointer to null.
         for(int i = 0; i < numLinksPan; ++i)
         {
-            mPanelConfigData[i] = 0;
-            mPanelInputData[i] = 0;
+            mPanelConfigData[i] = nullptr;
+            mPanelInputData[i] = nullptr;
         }
     }
     /// - Potential Links
@@ -559,20 +559,20 @@ void ThermalNetwork::allocate()
         mPotentialInputData = new GunnsThermalPotentialInputData*[numLinksPot];
 
         /// - Throw an exception if null pointer to the Network's Potential Links.
-        TS_PTCS_IF_ERREX(0 == mPotentialLinks, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mPotentialLinks, TsInitializationException,
                 "allocation error,", "Null pointer to PotentialLinks.");
         /// - Throw an exception if null pointer to the Network's PotentialConfigData.
-        TS_PTCS_IF_ERREX(0 == mPotentialConfigData, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mPotentialConfigData, TsInitializationException,
                 "allocation error,", "Null pointer to PotentialConfigData.");
         /// - Throw an exception if null pointer to the Network's PotentialInputData.
-        TS_PTCS_IF_ERREX(0 == mPotentialInputData, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mPotentialInputData, TsInitializationException,
                 "allocation error,", "Null pointer to PotentialInputData.");
 
         /// - Initialize each Config and Input Data pointer to null.
         for(int i = 0; i < numLinksPot; ++i)
         {
-            mPotentialConfigData[i] = 0;
-            mPotentialInputData[i] = 0;
+            mPotentialConfigData[i] = nullptr;
+            mPotentialInputData[i] = nullptr;
         }
     }
     /// - Basic Sources
@@ -590,20 +590,20 @@ void ThermalNetwork::allocate()
         mSourceInputData = new GunnsThermalSourceInputData*[numLinksSrc];
 
         /// - Throw an exception if null pointer to the Network's Source Objects.
-        TS_PTCS_IF_ERREX(0 == mSources, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mSources, TsInitializationException,
                 "allocation error,", "Null pointer to Sources.");
         /// - Throw an exception if null pointer to the Network's SourceConfigData.
-        TS_PTCS_IF_ERREX(0 == mSourceConfigData, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mSourceConfigData, TsInitializationException,
                 "allocation error,", "Null pointer to SourceConfigData.");
         /// - Throw an exception if null pointer to the Network's SourceInputData.
-        TS_PTCS_IF_ERREX(0 == mSourceInputData, TsInitializationException,
+        TS_PTCS_IF_ERREX(nullptr == mSourceInputData, TsInitializationException,
                 "allocation error,", "Null pointer to SourceInputData.");
 
         /// - Initialize each Config and Input Data pointer to null.
         for(int i = 0; i < numLinksSrc; ++i)
         {
-            mSourceConfigData[i] = 0;
-            mSourceInputData[i] = 0;
+            mSourceConfigData[i] = nullptr;
+            mSourceInputData[i] = nullptr;
         }
     }
 }
@@ -1000,7 +1000,7 @@ void ThermalNetwork::validate()
             "invalid init data,", "netNodeList.mNumNodes <= 0.");
 
     /// - Throw an exception if null pointer to the Basic Node object.
-    TS_PTCS_IF_ERREX(0 == netNodeList.mNodes, TsInitializationException,
+    TS_PTCS_IF_ERREX(nullptr == netNodeList.mNodes, TsInitializationException,
                 "allocation error,", "Null pointer to BasicNode array.");
 
     /// - Throw an exception if numberOf nodes is not > 0.
@@ -1119,86 +1119,86 @@ void ThermalNetwork::cleanUp()
     for(int i = numLinksHtr-1; i >= 0; --i)
     {
         delete mHeaterInputData[i];
-        mHeaterInputData[i] = 0;
+        mHeaterInputData[i] = nullptr;
         delete mHeaterConfigData[i];
-        mHeaterConfigData[i] = 0;
+        mHeaterConfigData[i] = nullptr;
     }
     TS_DELETE_ARRAY(mMalfHtrIndexValue);
     TS_DELETE_ARRAY(mHtrPowerElectrical);
     delete[] mHeaterInputData;
-    mHeaterInputData = 0;
+    mHeaterInputData = nullptr;
     delete[] mHeaterConfigData;
-    mHeaterConfigData = 0;
+    mHeaterConfigData = nullptr;
     TS_DELETE_ARRAY(mHeaters);
 
     /// - Delete Panels.
     for(int i = numLinksPan-1; i >= 0; --i)
     {
         delete mPanelInputData[i];
-        mPanelInputData[i] = 0;
+        mPanelInputData[i] = nullptr;
         delete mPanelConfigData[i];
-        mPanelConfigData[i] = 0;
+        mPanelConfigData[i] = nullptr;
     }
     delete[] mPanelInputData;
-    mPanelInputData = 0;
+    mPanelInputData = nullptr;
     delete[] mPanelConfigData;
-    mPanelConfigData = 0;
+    mPanelConfigData = nullptr;
     TS_DELETE_ARRAY(mPanels);
 
     /// - Delete Sources.
     for(int i = numLinksSrc-1; i >= 0; --i)
     {
         delete mSourceInputData[i];
-        mSourceInputData[i] = 0;
+        mSourceInputData[i] = nullptr;
         delete mSourceConfigData[i];
-        mSourceConfigData[i] = 0;
+        mSourceConfigData[i] = nullptr;
     }
     delete[] mSourceInputData;
-    mSourceInputData = 0;
+    mSourceInputData = nullptr;
     delete[] mSourceConfigData;
-    mSourceConfigData = 0;
+    mSourceConfigData = nullptr;
     TS_DELETE_ARRAY(mSources);
 
     /// - Delete Potential links.
     for(int i = numLinksPot-1; i >= 0; --i)
     {
         delete mPotentialInputData[i];
-        mPotentialInputData[i] = 0;
+        mPotentialInputData[i] = nullptr;
         delete mPotentialConfigData[i];
-        mPotentialConfigData[i] = 0;
+        mPotentialConfigData[i] = nullptr;
     }
     delete[] mPotentialInputData;
-    mPotentialInputData = 0;
+    mPotentialInputData = nullptr;
     delete[] mPotentialConfigData;
-    mPotentialConfigData = 0;
+    mPotentialConfigData = nullptr;
     TS_DELETE_ARRAY(mPotentialLinks);
 
     /// - Delete Radiation links.
     for(int i = numLinksRad-1; i >= 0; --i)
     {
         delete mRadiationInputData[i];
-        mRadiationInputData[i] = 0;
+        mRadiationInputData[i] = nullptr;
         delete mRadiationConfigData[i];
-        mRadiationConfigData[i] = 0;
+        mRadiationConfigData[i] = nullptr;
     }
     delete[] mRadiationInputData;
-    mRadiationInputData = 0;
+    mRadiationInputData = nullptr;
     delete[] mRadiationConfigData;
-    mRadiationConfigData = 0;
+    mRadiationConfigData = nullptr;
     TS_DELETE_ARRAY(mRadiationLinks);
 
     /// - Delete Conduction links.
     for(int i = numLinksCond-1; i >= 0 ; --i)
     {
         delete mConductionInputData[i];
-        mConductionInputData[i] = 0;
+        mConductionInputData[i] = nullptr;
         delete mConductionConfigData[i];
-        mConductionConfigData[i] = 0;
+        mConductionConfigData[i] = nullptr;
     }
     delete[] mConductionInputData;
-    mConductionInputData = 0;
+    mConductionInputData = nullptr;
     delete[] mConductionConfigData;
-    mConductionConfigData = 0;
+    mConductionConfigData = nullptr;
     TS_DELETE_ARRAY(mConductionLinks);
 
     /// - Delete Capacitance links.
@@ -1207,14 +1207,14 @@ void ThermalNetwork::cleanUp()
     for(int i = numLinksCap-1; i >= 0; --i)
     {
         delete mCapacitanceInputData[i];
-        mCapacitanceInputData[i] = 0;
+        mCapacitanceInputData[i] = nullptr;
         delete mCapacitanceConfigData[i];
-        mCapacitanceConfigData[i] = 0;
+        mCapacitanceConfigData[i] = nullptr;
     }
     delete[] mCapacitanceInputData;
-    mCapacitanceInputData = 0;
+    mCapacitanceInputData = nullptr;
     delete[] mCapacitanceConfigData;
-    mCapacitanceConfigData = 0;
+    mCapacitanceConfigData = nullptr;
     TS_DELETE_ARRAY(mCapacitanceLinks);
 
     /// - Delete nodes pointer.

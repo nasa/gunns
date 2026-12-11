@@ -46,7 +46,7 @@ class GunnsFluidBalancedPrvConfigData : public GunnsFluidLinkConfigData
         double mExitPressureDroop; /**< (kPa*s/kg) trick_chkpnt_io(**) Exit pressure droop per unit exit mass flow. */
         /// @brief Default constructs this Balanced Pressure Reducing Valve configuration data.
         GunnsFluidBalancedPrvConfigData(const std::string& name              = "",
-                                        GunnsNodeList*     nodes             = 0,
+                                        GunnsNodeList*     nodes             = nullptr,
                                         const double       exitPressureDroop = 0.0);
         /// @brief Copy constructs this Balanced Pressure Reducing Valve configuration data.
         GunnsFluidBalancedPrvConfigData(const GunnsFluidBalancedPrvConfigData& that);

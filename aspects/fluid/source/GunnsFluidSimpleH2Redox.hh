@@ -60,7 +60,7 @@ class GunnsFluidSimpleH2RedoxConfigData : public GunnsFluidLinkConfigData
         double mMaxEfficiency;     /**< (1)        trick_chkpnt_io(**) Maximum efficiency (0-1) of the reaction. */
         /// @brief    Default constructs this Simple H2 Redox configuration data.
         GunnsFluidSimpleH2RedoxConfigData(const std::string& name               = "",
-                                          GunnsNodeList*     nodes              = 0,
+                                          GunnsNodeList*     nodes              = nullptr,
                                           const int          numCells           = 0,
                                           const double       cellVoltageLoaded  = 0.0,
                                           const double       cellH2ReactRate    = 0.0,

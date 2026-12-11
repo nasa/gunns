@@ -56,9 +56,9 @@ class GunnsFluidPressureHeadConfigData : public GunnsNetworkSpotterConfigData
                                          const double       fluidColumnX        = 0.0,
                                          const double       fluidColumnY        = 0.0,
                                          const double       fluidColumnZ        = 0.0,
-                                         const double*      acceleration        = 0,
+                                         const double*      acceleration        = nullptr,
                                          const bool         reverseAcceleration = false,
-                                         const double*      rotationDcm         = 0,
+                                         const double*      rotationDcm         = nullptr,
                                          const bool         transposeRotation   = false);
         /// @brief  Default destructs this GUNNS Fluid Pressure Head Spotter configuration data.
         virtual ~GunnsFluidPressureHeadConfigData();

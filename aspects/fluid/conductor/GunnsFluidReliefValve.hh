@@ -51,7 +51,7 @@ class GunnsFluidReliefValveConfigData : public GunnsFluidPressureSensitiveValveC
         double        mPopSlopeScale;    /**< (kPa)  trick_chkpnt_io(**) Initial pop slope scale factor. */
         /// @brief    Default constructs this Pressure Relief Valve configuration data.
         GunnsFluidReliefValveConfigData(const std::string& name                  = "",
-                                        GunnsNodeList*     nodes                 = 0,
+                                        GunnsNodeList*     nodes                 = nullptr,
                                         const double       maxConductivity       = 0.0,
                                         const double       expansionScaleFactor  = 0.0,
                                         const double       rateLimit             = 0.0,

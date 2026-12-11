@@ -87,12 +87,12 @@ GunnsFluidPressureHeadInputData::~GunnsFluidPressureHeadInputData()
 GunnsFluidPressureHead::GunnsFluidPressureHead(GunnsFluidLink& link)
     :
     mLink(&link),
-    mPotentialLink(0),
-    mAccumLink(0),
+    mPotentialLink(nullptr),
+    mAccumLink(nullptr),
     mFluidColumn(),
-    mAcceleration(0),
+    mAcceleration(nullptr),
     mReverseAcceleration(false),
-    mRotationDcm(0),
+    mRotationDcm(nullptr),
     mTransposeRotation(false),
     mPressureHead(0.0)
 {

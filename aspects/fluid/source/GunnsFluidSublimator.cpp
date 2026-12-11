@@ -176,7 +176,7 @@ GunnsFluidSublimator::GunnsFluidSublimator()
     mVentRelativeHumidity   (0.0),
     mSystemConductance      (0.0),
     mLiquidBreakthrough     (false),
-    mVentFluid              (0)
+    mVentFluid              (nullptr)
 {
     // nothing to do
 }

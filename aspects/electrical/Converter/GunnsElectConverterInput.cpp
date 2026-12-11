@@ -135,10 +135,10 @@ GunnsElectConverterInputInputData::GunnsElectConverterInputInputData(
 GunnsElectConverterInput::GunnsElectConverterInput()
     :
     GunnsBasicLink(NPORTS),
-    mInputVoltageSensor(0),
-    mInputCurrentSensor(0),
-    mEfficiencyTable(0),
-    mOutputLink(0),
+    mInputVoltageSensor(nullptr),
+    mInputCurrentSensor(nullptr),
+    mEfficiencyTable(nullptr),
+    mOutputLink(nullptr),
     mEnabled(false),
     mInputPower(0.0),
     mInputPowerValid(false),

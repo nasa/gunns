@@ -47,7 +47,7 @@ class GunnsLiquidCentrifugalPumpConfigData : public GunnsGasFanConfigData
         /// @brief  Default constructs this Liquid Centrifugal Pump configuration data.
         GunnsLiquidCentrifugalPumpConfigData(
                 const std::string& name                     = "",
-                GunnsNodeList*     nodes                    = 0,
+                GunnsNodeList*     nodes                    = nullptr,
                 const double       maxConductivity          = 0.0,
                 const double       expansionScaleFactor     = 0.0,
                 const double       referenceDensity         = 0.0,

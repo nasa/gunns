@@ -60,9 +60,9 @@ class GunnsThermalSourceConfigData: public GunnsBasicLinkConfigData
 
         /// @brief  Default constructs this Thermal Source configuration data.
         GunnsThermalSourceConfigData(const std::string& name = "unnamed source",
-                                        GunnsNodeList* nodes =   0,
+                                        GunnsNodeList* nodes =   nullptr,
                                    const double tuningScalar = 1.0,
-              std::vector<double>* fluxDistributionFractions =   0);
+              std::vector<double>* fluxDistributionFractions =   nullptr);
 
         /// @brief  Default destructs this ThermalSource ConfigData.
         virtual ~GunnsThermalSourceConfigData();

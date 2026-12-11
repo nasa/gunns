@@ -50,7 +50,7 @@ class GunnsThermalPotentialConfigData : public GunnsBasicPotentialConfigData
     public:
         /// @brief   Default constructs this Thermal Potential configuration data.
         GunnsThermalPotentialConfigData(const std::string& name = "unnamed potential",
-                                           GunnsNodeList* nodes = 0,
+                                           GunnsNodeList* nodes = nullptr,
                               const double defaultConductivity  = 0.0);
 
         /// @brief   Default destructs this Thermal Potential configuration data.

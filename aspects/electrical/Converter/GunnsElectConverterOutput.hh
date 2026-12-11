@@ -262,16 +262,16 @@ class GunnsElectConverterOutputConfigData: public GunnsBasicLinkConfigData
         /// @brief  Default constructs this Electrical Converter Output configuration data.
         GunnsElectConverterOutputConfigData(
                 const std::string&                             name                        = "",
-                GunnsNodeList*                                 nodes                       = 0,
+                GunnsNodeList*                                 nodes                       = nullptr,
                 const GunnsElectConverterOutput::RegulatorType regulatorType               = GunnsElectConverterOutput::VOLTAGE,
                 const double                                   outputConductance           = 0.0,
                 const double                                   converterEfficiency         = 0.0,
-                GunnsSensorAnalogWrapper*                      outputVoltageSensor         = 0,
-                GunnsSensorAnalogWrapper*                      outputCurrentSensor         = 0,
+                GunnsSensorAnalogWrapper*                      outputVoltageSensor         = nullptr,
+                GunnsSensorAnalogWrapper*                      outputCurrentSensor         = nullptr,
                 const unsigned int                             tripPriority                = 0,
                 const float                                    outputOverVoltageTripLimit  = 0.0,
                 const float                                    outputOverCurrentTripLimit  = 0.0,
-                GunnsElectConverterInput*                      inputLink                   = 0,
+                GunnsElectConverterInput*                      inputLink                   = nullptr,
                 const bool                                     enableLimiting              = false,
                 const float                                    outputUnderVoltageTripLimit = 0.0);
         /// @brief  Default destructs this Electrical Converter Output configuration data.

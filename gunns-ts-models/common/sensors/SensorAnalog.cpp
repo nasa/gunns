@@ -232,7 +232,7 @@ SensorAnalog::SensorAnalog()
     mNominalNoiseScale  (0.0),
     mNominalNoiseMult   (0.0),
     mNominalResolution  (0.0),
-    mNoiseFunction      (0),
+    mNoiseFunction      (nullptr),
     mUnitConversion     (UnitConversion::NO_CONVERSION),
     mTruthInput         (0.0),
     mTruthOutput        (0.0),
@@ -527,6 +527,6 @@ void SensorAnalog::applyResolution()
     value = std::fabs(value);
 
     if (value > FLT_EPSILON) {
-        mSensedOutput = value * MsMath::round(mSensedOutput/value);
+        mSensedOutput = value * MsMath::round(static_cast<double>(mSensedOutput/value));
     }
 }

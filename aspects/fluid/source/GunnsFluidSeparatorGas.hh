@@ -52,7 +52,7 @@ class GunnsFluidSeparatorGasConfigData : public GunnsFluidConductorConfigData
         /// @brief    Default constructs this Separator Gas model configuration data with arguments.
         GunnsFluidSeparatorGasConfigData(
                 const std::string&               name                 = "",
-                GunnsNodeList*                   nodes                = 0,
+                GunnsNodeList*                   nodes                = nullptr,
                 const double                     maxConductivity      = 0.0,
                 const FluidProperties::FluidType gasType              = FluidProperties::NO_FLUID,
                 const double                     massExponent         = 0.0,

@@ -97,14 +97,14 @@ GunnsElectBatteryInputData::~GunnsElectBatteryInputData()
 GunnsElectBattery::GunnsElectBattery()
 :
     GunnsBasicPotential(),
-    mCells(0),
+    mCells(nullptr),
     mMalfThermalRunawayFlag(false),
     mMalfThermalRunawayDuration(0.0),
     mMalfThermalRunawayInterval(0.0),
     mNumCells(0),
     mCellsInParallel(false),
     mInterconnectResistance(0.0),
-    mSocVocTable(0),
+    mSocVocTable(nullptr),
     mSoc(0.0),
     mCapacity(0.0),
     mCurrent(0.0),

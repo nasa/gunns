@@ -154,7 +154,7 @@ GunnsFluidSimpleRocket::GunnsFluidSimpleRocket()
     mThrustTuning(0.0),
     mRecombinationTuning(0.0),
     mNeedsIgnition(false),
-    mCombustModel(0),
+    mCombustModel(nullptr),
     mIgnition(false),
     mCombustion(false),
     mDefaultConductance(0.0),
@@ -397,9 +397,10 @@ void GunnsFluidSimpleRocket::updateCombustion()
         PolyFluid* inletFluid = mNodes[0]->getOutflow();
         double temperature = inletFluid->getTemperature();
 
-        /// - Assemble mole fractions of the inlet mixture.
+        /// - Assemble mole fractions of the inlet mixture.  The number of fluid types is limited to
+        ///   NO_FLUID by PolyFluid initialization.
         int NTypes = mNodes[0]->getFluidConfig()->mNTypes;
-        double newMoleFractions[NTypes];
+        double newMoleFractions[FluidProperties::NO_FLUID];
         for (int i = 0; i < NTypes; ++i) {
             newMoleFractions[i] = inletFluid->getMoleFraction(inletFluid->getType(i));
         }

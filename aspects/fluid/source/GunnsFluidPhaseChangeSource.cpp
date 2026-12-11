@@ -117,8 +117,8 @@ GunnsFluidPhaseChangeSource::GunnsFluidPhaseChangeSource()
     mLiquidIndex(0),
     mGasIndex(0),
     mPowerInput(0.0),
-    mLiquidFluid(0),
-    mGasFluid(0),
+    mLiquidFluid(nullptr),
+    mGasFluid(nullptr),
     mTsat(0.0),
     mDh(0.0),
     mL(0.0)

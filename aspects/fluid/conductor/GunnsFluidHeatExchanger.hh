@@ -48,7 +48,7 @@ class GunnsFluidHeatExchangerConfigData: public GunnsFluidConductorConfigData
        int mNumSegs;                         /**< (--) trick_chkpnt_io(**) Number of segments for this Heat Exchanger */
        /// @brief    Default constructs this Heat Exchanger configuration data.
        GunnsFluidHeatExchangerConfigData(const std::string& name                 = "",
-                                         GunnsNodeList*     nodes                = 0,
+                                         GunnsNodeList*     nodes                = nullptr,
                                          const double       maxConductivity      = 0.0,
                                          const double       expansionScaleFactor = 0.0,
                                          const int          numSegs              = 0);

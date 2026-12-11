@@ -63,11 +63,11 @@ class GunnsFluidEvaporationConfigData : public GunnsFluidLinkConfigData
         /// @brief    Default constructs this Leak configuration data.
         GunnsFluidEvaporationConfigData(
                 const std::string&               name             = "",
-                GunnsNodeList*                   nodes            = 0,
+                GunnsNodeList*                   nodes            = nullptr,
                 const FluidProperties::FluidType gasType          = FluidProperties::NO_FLUID,
                 const double                     evaporationCoeff = 0.0,
                 const double                     poolMassExponent = 0.0,
-                GunnsFluidAccum*                 liquidPoolAccum  = 0);
+                GunnsFluidAccum*                 liquidPoolAccum  = nullptr);
         /// @brief    Copy constructs this Leak configuration data.
         GunnsFluidEvaporationConfigData(const GunnsFluidEvaporationConfigData& that);
         /// @brief    Default destructs this Leak configuration data.

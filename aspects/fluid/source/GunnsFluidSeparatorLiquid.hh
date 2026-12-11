@@ -49,7 +49,7 @@ class GunnsFluidSeparatorLiquidConfigData : public GunnsFluidPotentialConfigData
         ///           arguments.
         GunnsFluidSeparatorLiquidConfigData(
                                 const std::string&         name                 = "",
-                                GunnsNodeList*             nodes                = 0,
+                                GunnsNodeList*             nodes                = nullptr,
                                 const double               maxConductivity      = 0.0,
                                 const double               expansionScaleFactor = 0.0,
                                 FluidProperties::FluidType liquidType = FluidProperties::NO_FLUID);

@@ -49,14 +49,14 @@ class GunnsFluidHotReactorConfigData : public GunnsFluidReactorConfigData
         double        mEfficiencyScaleFactor;  /**< (--)   trick_chkpnt_io(**) Scale factor for the dependency of efficiency on temperature. */
         /// @brief    Default constructs this Hot Chemical Reactor configuration data.
         GunnsFluidHotReactorConfigData(const std::string&              name                  = "",
-                                       GunnsNodeList*                  nodes                 = 0,
+                                       GunnsNodeList*                  nodes                 = nullptr,
                                        const double                    maxConductivity       = 0.0,
                                        const double                    expansionScaleFactor  = 0.0,
-                                       const DefinedChemicalReactions* reactions             = 0,
-                                       ChemicalReaction::Type*         reactionTypes         = 0,
+                                       const DefinedChemicalReactions* reactions             = nullptr,
+                                       ChemicalReaction::Type*         reactionTypes         = nullptr,
                                        const int                       nReactions            = 0,
-                                       const DefinedChemicalCompounds* compounds             = 0,
-                                       ChemicalCompound::Type*         compoundTypes         = 0,
+                                       const DefinedChemicalCompounds* compounds             = nullptr,
+                                       ChemicalCompound::Type*         compoundTypes         = nullptr,
                                        const int                       nCompounds            = 0,
                                        const double                    thermalLength         = 0.0,
                                        const double                    thermalDiameter       = 0.0,
@@ -88,7 +88,7 @@ class GunnsFluidHotReactorInputData : public GunnsFluidReactorInputData
         /// @brief    Default constructs this Hot Chemical Reactor input data with arguments.
         GunnsFluidHotReactorInputData(const bool   malfBlockageFlag   = false,
                                       const double malfBlockageValue  = 0.0,
-                                      double*      totalMasses        = 0,
+                                      double*      totalMasses        = nullptr,
                                       const double wallTemperature    = 0.0);
         /// @brief    Copy constructs this Hot Chemical Reactor input data.
         GunnsFluidHotReactorInputData(const GunnsFluidHotReactorInputData& that);

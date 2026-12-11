@@ -53,7 +53,7 @@ class GunnsFluidSelectiveMembraneConfigData : public GunnsFluidLinkConfigData
         /// @brief  Default constructs this Selective Membrane configuration data with arguments.
         GunnsFluidSelectiveMembraneConfigData(
                 const std::string&               name            = "",
-                GunnsNodeList*                   nodes           = 0,
+                GunnsNodeList*                   nodes           = nullptr,
                 const double                     maxConductance  = 0.0,
                 const double                     absorptionCoeff = 0.0,
                 const FluidProperties::FluidType externalType    = FluidProperties::NO_FLUID,

@@ -28,7 +28,7 @@ ASSUMPTIONS AND LIMITATIONS:
 - (TBD)
 
 LIBRARY_DEPENDENCY:
-- ((math/linear_algebra/CudaDenseDecomp.o))
+- ((math/linear_algebra/cuda/CudaDenseDecomp.o))
 
 PROGRAMMERS:
 - ((Alex Lin) (NASA) (2017-07))

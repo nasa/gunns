@@ -3,7 +3,7 @@
            National Aeronautics and Space Administration.  All Rights Reserved.
 
 LIBRARY DEPENDENCY:
- ((core/GunnsMultiLinkConnector.o))
+ ((core/network/GunnsMultiLinkConnector.o))
 */
 
 #include "UtGunnsMultiLinkConnector.hh"

@@ -3,8 +3,8 @@
            National Aeronautics and Space Administration.  All Rights Reserved.
 
 LIBRARY DEPENDENCY:
- ((GunnsDriveShaftSpotter.o)
-  (GunnsGasTurbine.o)
+ ((aspects/fluid/conductor/GunnsDriveShaftSpotter.o)
+  (aspects/fluid/conductor/GunnsGasTurbine.o)
   (aspects/fluid/potential/GunnsGasFan.o))
 ***************************************************************************************************/
 

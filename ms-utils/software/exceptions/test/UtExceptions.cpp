@@ -13,13 +13,13 @@
 
  LIBRARY_DEPENDENCY:
  (
- (TsConfigurationException.o)
- (TsInitializationException.o)
- (TsInvalidStateException.o)
- (TsNumericalException.o)
- (TsOutOfBoundsException.o)
- (TsParseException.o)
- (TsUnknownException.o)
+ (software/exceptions/TsConfigurationException.o)
+ (software/exceptions/TsInitializationException.o)
+ (software/exceptions/TsInvalidStateException.o)
+ (software/exceptions/TsNumericalException.o)
+ (software/exceptions/TsOutOfBoundsException.o)
+ (software/exceptions/TsParseException.o)
+ (software/exceptions/TsUnknownException.o)
  (simulation/hs/TsHsMngr.o)
  )
 

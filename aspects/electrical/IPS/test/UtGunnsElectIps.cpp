@@ -3,7 +3,7 @@
            National Aeronautics and Space Administration.  All Rights Reserved.
 
 LIBRARY DEPENDENCY:
-  ((GunnsElectIps.o))
+  ((aspects/electrical/IPS/GunnsElectIps.o))
 */
 
 #include <iostream>

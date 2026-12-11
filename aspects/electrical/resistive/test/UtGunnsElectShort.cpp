@@ -3,7 +3,7 @@
            National Aeronautics and Space Administration.  All Rights Reserved.
 
 LIBRARY DEPENDENCY:
-  ((aspects/electrical/Switch/GunnsElectShort.o))
+  ((aspects/electrical/resistive/GunnsElectShort.o))
 */
 
 #include "software/exceptions/TsInitializationException.hh"

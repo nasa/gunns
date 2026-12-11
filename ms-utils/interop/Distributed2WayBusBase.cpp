@@ -174,5 +174,5 @@ unsigned int Distributed2WayBusBase::popNotification(Distributed2WayBusNotificat
         notification.mLevel   = Distributed2WayBusNotification::NONE;
         notification.mMessage = "";
     }
-    return mNotifications.size();
+    return static_cast<unsigned int>(mNotifications.size());
 }

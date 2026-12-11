@@ -57,9 +57,9 @@ TsHsConfig::TsHsConfig() :
     mCategoryFilterWarningsEnabled(1),
     mCategoryFilterErrorsEnabled(1),
     mCategoryFilterFatalsEnabled(1),
-    mEnvConfigFilePath(0),
-    mEnvTextPluginPath(0),
-    mEnvSqlitePluginPath(0)
+    mEnvConfigFilePath(nullptr),
+    mEnvTextPluginPath(nullptr),
+    mEnvSqlitePluginPath(nullptr)
 {
 }
 
@@ -136,7 +136,7 @@ bool TsHsConfig::getConfigInfo()
       return(load_status);
    }
 
-   if (mEnvConfigFilePath == 0)
+   if (mEnvConfigFilePath == nullptr)
    {
       // There's no path environment variable set, so apply overrides, if any
       // to the default values provided by the constructor.
@@ -171,12 +171,12 @@ void TsHsConfig::applyPathOverrides()
 {
       // Override plugin path if environment variables set
 
-      if (mEnvTextPluginPath != 0)
+      if (mEnvTextPluginPath != nullptr)
       {
          mTextPluginPath = mEnvTextPluginPath;
       }
 
-      if (mEnvSqlitePluginPath != 0)
+      if (mEnvSqlitePluginPath != nullptr)
       {
          mSqlitePluginPath = mEnvSqlitePluginPath;
       }

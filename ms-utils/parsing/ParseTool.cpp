@@ -37,6 +37,7 @@ PROGRAMMERS:
 #include <unistd.h>  //needed for access() function
 #include <libgen.h>  //needed for dirname() function
 #include <algorithm> //needed for find_if
+#include <cctype>    //needed for isspace
 #include <cstring>   //needed for strerror
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @details  Default destructor required by Trick10 although it should never be used.
@@ -59,7 +60,7 @@ void ParseTool::validateFile(const char* fileName)
     std::ifstream anIfstream;
 
     /// - Check for null pointer.
-    if (fileName == 0 )
+    if (fileName == nullptr )
     {
         /// - Throw exception if file name pointer is null.
         TS_HS_EXCEPTION(TS_HS_ERROR, "Parse", "passed a null fileName char*", TsParseException,
@@ -147,7 +148,7 @@ double ParseTool::convertToDouble(
         const std::string& locationInfo)
 {
     /// - Create a char* indicator, used to determine if string-to-double conversion was successful.
-    char* shouldBeEmpty = 0;
+    char* shouldBeEmpty = nullptr;
 
     /// - Call the strtod() function. This library function converts a string to a double. If the
     ///   string cannot be converted, it returns a "zero" and populates the char** argument
@@ -204,7 +205,7 @@ double ParseTool::convertToDouble(
 const std::string ParseTool::trim(std::string s, const char* removeChars)
 {
     /// - The the char c will default to zero if no trim characters provided.
-    if (removeChars != 0)
+    if (removeChars != nullptr)
     {
         /// - Declare i to be the index of the first occurrence of the 'removeChars' char array.
         std::string::size_type i = s.find_first_of(removeChars);
@@ -222,11 +223,11 @@ const std::string ParseTool::trim(std::string s, const char* removeChars)
 
     /// - Trim whitespace from start.
     s.erase(s.begin(), std::find_if(s.begin(), s.end(),
-            std::not1(std::ptr_fun<int, int>(std::isspace))));
+            [](unsigned char c) { return !std::isspace(c); }));
 
     /// - Trim whitespace from end.
     s.erase(std::find_if(s.rbegin(), s.rend(),
-            std::not1(std::ptr_fun<int, int>(std::isspace))).base(), s.end());
+            [](unsigned char c) { return !std::isspace(c); }).base(), s.end());
 
     /// - Return new and improved string.
     return s;
@@ -394,7 +395,7 @@ void ParseTool::parseLines(std::vector<std::string>& linesVector,
         std::string::size_type j = line.size();
 
         /// - Logic to handle comment character specification.
-        if (commentChars != 0)
+        if (commentChars != nullptr)
         {
             /// - Look for any occurrences of commentChars, a character string that
             ///   designates everything after it as a comment.

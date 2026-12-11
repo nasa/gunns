@@ -52,7 +52,7 @@ void tsHsSendMsgFileLineC(
    const char    *subsys,
    const char    *mtext)
 {
-    if (tsGlobalHsMngr == 0)
+    if (tsGlobalHsMngr == nullptr)
         return;
 
     tsGlobalHsMngr->msg(file, line, function, severity, subsys, mtext);

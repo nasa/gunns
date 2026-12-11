@@ -146,7 +146,7 @@ class DefinedChemicalReactions {
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 inline const ChemicalReaction* DefinedChemicalReactions::getReaction(const ChemicalReaction::Type& type) const
 {
-    ChemicalReaction* result = 0;
+    ChemicalReaction* result = nullptr;
 
     if (0 <= type && type < ChemicalReaction::NO_REACTION) {
         result =  mReactions[type];

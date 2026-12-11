@@ -134,17 +134,17 @@ class FluidProperties {
                         const FluidProperties::FluidPhase& phase                 = FluidProperties::NO_PHASE,
                         const double                       mWeight               = 0.0,
                         const double                       criticalTemperature   = 0.0,
-                        TsApproximation*                   density               = 0,
-                        TsApproximation*                   viscosity             = 0,
-                        TsApproximation*                   specificHeat          = 0,
-                        TsApproximation*                   thermalConductivity   = 0,
-                        TsApproximation*                   prandtlNumber         = 0,
-                        TsApproximation*                   adiabaticIndex        = 0,
-                        TsApproximation*                   pressure              = 0,
-                        TsApproximation*                   temperature           = 0,
-                        TsApproximation*                   saturationPressure    = 0,
-                        TsApproximation*                   saturationTemperature = 0,
-                        TsApproximation*                   heatOfVaporization    = 0);
+                        TsApproximation*                   density               = nullptr,
+                        TsApproximation*                   viscosity             = nullptr,
+                        TsApproximation*                   specificHeat          = nullptr,
+                        TsApproximation*                   thermalConductivity   = nullptr,
+                        TsApproximation*                   prandtlNumber         = nullptr,
+                        TsApproximation*                   adiabaticIndex        = nullptr,
+                        TsApproximation*                   pressure              = nullptr,
+                        TsApproximation*                   temperature           = nullptr,
+                        TsApproximation*                   saturationPressure    = nullptr,
+                        TsApproximation*                   saturationTemperature = nullptr,
+                        TsApproximation*                   heatOfVaporization    = nullptr);
         /// @brief Default destructs a Fluid Properties.
         virtual ~FluidProperties();
         /// @brief Returns the type of this Fluid.
@@ -934,7 +934,7 @@ inline double FluidProperties::getHeatOfVaporization(const double temperature) c
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 inline FluidProperties* DefinedFluidProperties::getProperties(const FluidProperties::FluidType& type) const
 {
-    FluidProperties* result = 0;
+    FluidProperties* result = nullptr;
 
     if (0 <= type && type < FluidProperties::NO_FLUID) {
         result =  mProperties[type];

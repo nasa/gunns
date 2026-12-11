@@ -30,7 +30,7 @@ CombustFactory::~CombustFactory()
 {
     for(unsigned int i = 0; i < mCreatedCombustors.size(); i++){
         delete mCreatedCombustors[i] ;
-        mCreatedCombustors[i] = 0 ;
+        mCreatedCombustors[i] = nullptr ;
     }
 }
 
@@ -45,7 +45,7 @@ CombustFactory::~CombustFactory()
 Combust* CombustFactory::createCombustor(CombustFactory::CombustorType Type){
     switch(Type){
     case CombustFactory::NONE :
-        return 0 ;
+        return nullptr ;
         break ;
     case CombustFactory::CH4 : {
         CombustCH4* combustor = new CombustCH4() ;
@@ -57,5 +57,5 @@ Combust* CombustFactory::createCombustor(CombustFactory::CombustorType Type){
         TS_HS_EXCEPTION(TS_HS_ERROR, TS_HS_GENERIC, " Combustor Type is an invalid value.",
             TsOutOfBoundsException, "CombustFactory::createCombustor", "");
     }
-    return 0 ;
+    return nullptr ;
 }

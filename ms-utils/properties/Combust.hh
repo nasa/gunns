@@ -75,8 +75,8 @@ class Combust
         void updateCombustionMixture(double tempGuess,
                                      double  press,
                                      double  tempIn,
-                                     double* molesIn = 0,
-                                     FluidProperties::FluidType* fluidTypesIn = 0,
+                                     double* molesIn = nullptr,
+                                     FluidProperties::FluidType* fluidTypesIn = nullptr,
                                      int nFluidTypes = 0) ;
         /// @brief Updates mixture, assuming constant entropy recombination process
         void    updateRecombinationMixture(double tempGuess,

@@ -54,7 +54,7 @@ class GunnsThermalRadiationConfigData : public GunnsBasicConductorConfigData
     public:
         /// @brief   Default constructs this GunnsThermalRadiation configuration data.
         GunnsThermalRadiationConfigData(const std::string& name = "unnamed radiation",
-                                           GunnsNodeList* nodes = 0,
+                                           GunnsNodeList* nodes = nullptr,
                                const double defaultConductivity = 0.0);
 
         /// @brief   Default destructs this GunnsThermalRadiation configuration data.

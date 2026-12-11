@@ -545,7 +545,7 @@ void ThermFileParser::readFile(std::string& xmlFile, const char* linkTag,
         TiXmlElement* elem = getElement(list, linkTag, false);
 
         /// - Loop through all relevant elements listed in the XML file.
-        while (0 != elem)
+        while (nullptr != elem)
         {
             /// - Call given register() function to populate data vectors.
             (this->*registerLink)(elem);
@@ -714,10 +714,10 @@ void ThermFileParser::registerCapEditGroups(TiXmlElement* capEditing)
     TiXmlElement* elem = getElement(capEditing, "group", true);
 
     /// - Loop through all relevant elements listed in the XML file.
-    while (0 != elem)
+    while (nullptr != elem)
     {
         /// - Read text from <group> tag.
-        std::string group = getText(elem, 0);
+        std::string group = getText(elem, nullptr);
         vCapEditGroupList.push_back(group);
 
         /// - Advance to the next element.
@@ -800,7 +800,7 @@ void ThermFileParser::registerCond(TiXmlElement* conduction)
         const std::string node1 = getText(conduction, "node1");
 
         /// - Look for a <name> tag. If it doesn't exist, just build a name based on the port nodes.
-        if ( 0 == getElement(conduction, "name", false) )
+        if ( nullptr == getElement(conduction, "name", false) )
         {
             /// - Generic name.
             linkName = "cond " + node0 + " to " + node1;
@@ -852,7 +852,7 @@ void ThermFileParser::registerRad(TiXmlElement* radiation)
         const std::string node1 = getText(radiation, "node1");
 
         /// - Look for a <name> tag. If it doesn't exist, just build a name based on the port nodes.
-        if ( 0 == getElement(radiation, "name", false) )
+        if ( nullptr == getElement(radiation, "name", false) )
         {
             /// - Generic name.
             linkName = "rad " + node0 + " to " + node1;
@@ -912,7 +912,7 @@ void ThermFileParser::registerHtr(TiXmlElement* heater)
 
         /// - Get scalar text from XML if provided.
         const char* scalarText = getText(heater, "scalar", false);
-        if (0 != scalarText)
+        if (nullptr != scalarText)
         {
             scalar = ParseTool::convertToDouble(
                     scalarText, TS_HS_PTCS, "Thermal htr link: " + linkName + ".");
@@ -1044,14 +1044,14 @@ void ThermFileParser::registerSrc(TiXmlElement* source)
 
         /// - Get initFlux text from XML if provided.
         const char* initFluxText = getText(source, "initFlux", false);
-        if (0 != initFluxText)
+        if (nullptr != initFluxText)
         {
             initFlux = ParseTool::convertToDouble(
                     initFluxText, TS_HS_PTCS, "Thermal src link: " + linkName + ".");
         }
         /// - Get scalar text from XML if provided.
         const char* scalarText = getText(source, "scalar", false);
-        if (0 != scalarText)
+        if (nullptr != scalarText)
         {
             scalar = ParseTool::convertToDouble(
                     scalarText, TS_HS_PTCS, "Thermal src link: " + linkName + ".");
@@ -1090,7 +1090,7 @@ void ThermFileParser::registerInput(TiXmlElement* node)
 
         /// - Get initTemp text from XML if provided.
         const char* initTempText = getText(node, "initTemp", false);
-        if (0 != initTempText)
+        if (nullptr != initTempText)
         {
             const double initTemp = ParseTool::convertToDouble(
                     initTempText, TS_HS_PTCS, "ThermInput override: " + nodeName + ".");
@@ -1126,7 +1126,7 @@ void ThermFileParser::registerInputRad(TiXmlElement* radiation)
         const std::string node1 = getText(radiation, "node1");
 
         /// - Look for a <name> tag. If it doesn't exist, just build a name based on the port nodes.
-        if ( 0 == getElement(radiation, "name", false) )
+        if ( nullptr == getElement(radiation, "name", false) )
         {
             /// - Generic name.
             linkName = "rad " + node0 + " to " + node1;
@@ -1197,21 +1197,21 @@ const char* ThermFileParser::getText(TiXmlElement* parent, const char* tag,
     /// - Instantiate an element pointer.
     TiXmlElement* child = parent;
 
-    if (0 != tag)
+    if (nullptr != tag)
     {
         child = getElement(parent,tag,raiseErrorIfNotFound);
     }
 
-    if (0 == child)
+    if (nullptr == child)
     {
-        return 0;
+        return nullptr;
     }
 
     /// - Read Text
     const char* text = child->GetText();
 
     /// - GetText() returns zero if failed. Throw exception.
-    TS_PTCS_IF_ERREX(0 == text && true == raiseErrorIfNotFound, TsParseException,
+    TS_PTCS_IF_ERREX(nullptr == text && true == raiseErrorIfNotFound, TsParseException,
             "No text given in XML tag,", tag);
 
     return text;
@@ -1234,7 +1234,7 @@ TiXmlElement* ThermFileParser::getElement(TiXmlNode* parent, const char* tag,
     TiXmlElement* child = parent->FirstChildElement(tag);
 
     /// - If desired, report error if element pointer returns null.
-    TS_PTCS_IF_ERREX(0 == child && true == raiseErrorIfNotFound, TsParseException,
+    TS_PTCS_IF_ERREX(nullptr == child && true == raiseErrorIfNotFound, TsParseException,
             "XML tag not found,", tag);
 
     return child;
@@ -1267,7 +1267,7 @@ int ThermFileParser::getCapEditGroupId(TiXmlElement* node)
     /// - Get editGroup text from XML if provided.
     const char* editGroup = getText(node, "editGroup", false);
 
-    if (0 == editGroup)
+    if (nullptr == editGroup)
     {
         return NOT_FOUND;
     }
@@ -1305,7 +1305,7 @@ void ThermFileParser::buildMultiPortVectors(
     TiXmlElement* node = getElement(parent, "node");
 
     /// - Loop through all <node> elements.
-    while (0 != node)
+    while (nullptr != node)
     {
         /// - Get the node name and validate that it has been registered.
         const std::string nodeName = node->GetText();

@@ -48,7 +48,7 @@ class GunnsFluidBalloonConfigData : public GunnsFluidTankConfigData
         double mMaxVolume;     /**< (m3)     trick_chkpnt_io(**) Maximum balloon volume, at which wall becomes rigid. */
         /// @brief Default constructs this Fluid Balloon configuration data.
         GunnsFluidBalloonConfigData(const std::string& name                 = "",
-                                    GunnsNodeList*     nodes                = 0,
+                                    GunnsNodeList*     nodes                = nullptr,
                                     const double       expansionScaleFactor = 0.0,
                                     const double       dpdtFilterGain       = 0.0,
                                     const double       thermalDampingMass   = 0.0,
@@ -82,7 +82,7 @@ class GunnsFluidBalloonInputData : public GunnsFluidTankInputData
         GunnsFluidBalloonInputData(const bool          malfStuckFlag               = false,
                                    const bool          malfInflatabilityScaleFlag  = false,
                                    const double        malfInflatabilityScaleValue = 0.0,
-                                   PolyFluidInputData* initialFluidState           = 0,
+                                   PolyFluidInputData* initialFluidState           = nullptr,
                                    const float         initialShellTemperature     = 0.0,
                                    const float         biasHeatFlux                = 0.0);
         /// @brief Default destructs this Fluid Balloon input data.

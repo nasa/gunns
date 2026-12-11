@@ -75,8 +75,8 @@ class Combust
         void updateCombustionMixture(double tempGuess,
                                      double  press,
                                      double  tempIn,
-                                     double* molesIn = 0,
-                                     FluidProperties::FluidType* fluidTypesIn = 0,
+                                     double* molesIn = nullptr,
+                                     FluidProperties::FluidType* fluidTypesIn = nullptr,
                                      int nFluidTypes = 0) ;
         /// @brief Updates mixture, assuming constant entropy recombination process
         void    updateRecombinationMixture(double tempGuess,
@@ -141,6 +141,10 @@ class Combust
         double              mCp;                   /**< (kJ/mol/K) trick_chkpnt_io(**)     Mixture specific heat. */
         double              mMW;                   /**< (1/mol)    trick_chkpnt_io(**)     Mixture molecular weight. */
         double              mEnt;                  /**< (kJ/K/g)   trick_chkpnt_io(**)     Mixture entropy. */
+        double*             mEquilProductMoles;    /**< ** (mol)   trick_chkpnt_io(**)     Scratch array for solveEquilibrium(), sized mNCompounds. */
+        double*             mEquilProductRatios;   /**< ** (--)    trick_chkpnt_io(**)     Scratch array for solveEquilibrium(), sized mNCompounds. */
+        double*             mEquilProductRatiosHold; /**< ** (--)  trick_chkpnt_io(**)     Scratch array for solveEquilibrium(), sized mNCompounds. */
+        double*             mCombustMolesHold;     /**< ** (mol)   trick_chkpnt_io(**)     Scratch array for solveCombustion(), sized mNCompounds. */
 
         /// @brief Perform the combustion/recombination solving loop.
         void          solveCombustion() ;

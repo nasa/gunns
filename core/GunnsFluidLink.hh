@@ -49,7 +49,7 @@ class GunnsFluidLinkConfigData : public GunnsBasicLinkConfigData
     public:
         /// @brief    Default constructs this Fluid Link configuration data.
         GunnsFluidLinkConfigData(const std::string& name     = "",
-                                 GunnsNodeList*     nodeList = 0);
+                                 GunnsNodeList*     nodeList = nullptr);
 
         /// @brief    Default destructs this Fluid Link configuration data.
         virtual ~GunnsFluidLinkConfigData();

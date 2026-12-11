@@ -212,9 +212,9 @@ const double GunnsFluidTraceCompounds::mNoRef = 0.0;
 GunnsFluidTraceCompounds::GunnsFluidTraceCompounds()
     :
     mName(""),
-    mConfig(0),
-    mMass(0),
-    mMoleFraction(0),
+    mConfig(nullptr),
+    mMass(nullptr),
+    mMoleFraction(nullptr),
     mFluidMoles(mNoRef),
     mInitFlag(false)
 {
@@ -232,9 +232,9 @@ GunnsFluidTraceCompounds::GunnsFluidTraceCompounds()
 GunnsFluidTraceCompounds::GunnsFluidTraceCompounds(const double& fluidMoles)
     :
     mName(""),
-    mConfig(0),
-    mMass(0),
-    mMoleFraction(0),
+    mConfig(nullptr),
+    mMass(nullptr),
+    mMoleFraction(nullptr),
     mFluidMoles(fluidMoles),
     mInitFlag(false)
 {
@@ -258,9 +258,9 @@ GunnsFluidTraceCompounds::GunnsFluidTraceCompounds(const GunnsFluidTraceCompound
                                                    const std::string&              name)
     :
     mName(""),
-    mConfig(0),
-    mMass(0),
-    mMoleFraction(0),
+    mConfig(nullptr),
+    mMass(nullptr),
+    mMoleFraction(nullptr),
     mFluidMoles(fluidMoles),
     mInitFlag(false)
 {

@@ -87,7 +87,7 @@ GunnsBasicLinkConfigData::~GunnsBasicLinkConfigData()
 GunnsBasicLinkInputData::GunnsBasicLinkInputData(const bool   malfBlockageFlag,
                                                  const double malfBlockageValue)
     :
-    mInitialNodeMap(0),
+    mInitialNodeMap(nullptr),
     mMalfBlockageFlag(malfBlockageFlag),
     mMalfBlockageValue(malfBlockageValue)
 {
@@ -122,7 +122,7 @@ GunnsBasicLinkInputData::~GunnsBasicLinkInputData()
 GunnsBasicLinkAdmittanceMap::GunnsBasicLinkAdmittanceMap()
     :
     mSize(0),
-    mMap(0)
+    mMap(nullptr)
 {
     // nothing to do
 }
@@ -171,16 +171,16 @@ GunnsBasicLink::GunnsBasicLink(const int numPorts)
     mMalfBlockageFlag(false),
     mMalfBlockageValue(0.0),
     mName(),
-    mNodes(0),
-    mNodeList(0),
-    mPotentialVector(0),
-    mAdmittanceMatrix(0),
-    mSourceVector(0),
-    mDefaultNodeMap(0),
-    mNodeMap(0),
+    mNodes(nullptr),
+    mNodeList(nullptr),
+    mPotentialVector(nullptr),
+    mAdmittanceMatrix(nullptr),
+    mSourceVector(nullptr),
+    mDefaultNodeMap(nullptr),
+    mNodeMap(nullptr),
     mAdmittanceMap(),
-    mOverrideVector(0),
-    mPortDirections(0),
+    mOverrideVector(nullptr),
+    mPortDirections(nullptr),
     mNumPorts(numPorts),
     mAdmittanceUpdate(false),
     mFlux(0.0),
@@ -218,7 +218,7 @@ void GunnsBasicLink::cleanup()
     TS_DELETE_ARRAY(mNodes);
     {
         delete [] mDefaultNodeMap;
-        mDefaultNodeMap = 0;
+        mDefaultNodeMap = nullptr;
     }
 }
 
@@ -404,13 +404,13 @@ void GunnsBasicLink::validate(const GunnsBasicLinkConfigData& configData,
                               const int* portMap) const
 {
     /// - Issue an error if node list is NULL.
-    if (0 == configData.mNodeList) {
+    if (nullptr == configData.mNodeList) {
         GUNNS_ERROR(TsInitializationException, "Invalid Configuration Data",
                     "Link has null node list.");
     }
 
     /// - Issue an error if port map is NULL.
-    if (0 == portMap) {
+    if (nullptr == portMap) {
         GUNNS_ERROR(TsInitializationException, "Invalid Initialization Data",
                     "Link has null port map.");
     }

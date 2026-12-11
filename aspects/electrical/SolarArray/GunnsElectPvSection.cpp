@@ -236,10 +236,10 @@ const double GunnsElectPvSection::mMaxAngleExponent = 10.0;
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 GunnsElectPvSection::GunnsElectPvSection()
     :
-    mStrings(0),
+    mStrings(nullptr),
     mStringsInput(),
     mInput(),
-    mConfig(0),
+    mConfig(nullptr),
     mNumStrings(0),
     mPercentInsolation(0.0),
     mTerminalPower(0.0)
@@ -254,7 +254,7 @@ GunnsElectPvSection::GunnsElectPvSection()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 GunnsElectPvSection::GunnsElectPvSection(const GunnsElectPvSectionConfigData* configData)
     :
-    mStrings(0),
+    mStrings(nullptr),
     mStringsInput(),
     mInput(),
     mConfig(configData),

@@ -1439,7 +1439,7 @@ void GunnsFluidAccum::validate(const GunnsFluidAccumConfigData& configData,
                     "Initial bellows position must be between 0.0 and 1.0.");
     }
     /// - Throw an exception on fluid input data pointer being NULL.
-    if (0 == inputData.mLiquidFluidInputData) {
+    if (nullptr == inputData.mLiquidFluidInputData) {
         GUNNS_ERROR(TsInitializationException, "Invalid Input Data",
                     "Liquid fluid input data is NULL.");
     }

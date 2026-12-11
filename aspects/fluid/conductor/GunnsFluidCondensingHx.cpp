@@ -127,14 +127,14 @@ GunnsFluidCondensingHx::GunnsFluidCondensingHx()
     mHtcCoeff1(0.0),
     mHtcExponent(0.0),
     mHtcLimit(0.0),
-    mSegmentTemperature(0),
+    mSegmentTemperature(nullptr),
     mSegmentHtc(0.0),
     mSensibleHeat(0.0),
     mLatentHeat(0.0),
     mTotalHeat(0.0),
     mCondensationRate(0.0),
-    mCondensateFluid(0),
-    mSegmentHeat(0)
+    mCondensateFluid(nullptr),
+    mSegmentHeat(nullptr)
 {
     // nothing to do
 }

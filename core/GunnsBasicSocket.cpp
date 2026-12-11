@@ -112,7 +112,7 @@ GunnsBasicSocket::GunnsBasicSocket()
     :
     GunnsBasicConductor(),
     mSelfSealing(false),
-    mConnection(0),
+    mConnection(nullptr),
     mHasConnection(false)
 {
     // nothing to do
@@ -153,7 +153,7 @@ void GunnsBasicSocket::initialize(const GunnsBasicSocketConfigData& configData,
     mSelfSealing   = configData.mSelfSealing;
 
     /// - Initialize state data.
-    mConnection    = 0;
+    mConnection    = nullptr;
     mHasConnection = false;
 
     /// - Set init flag on successful validation.
@@ -238,7 +238,7 @@ int GunnsBasicSocket::requestDisconnection(const GunnsBasicJumperPlug* plug)
     checkInitialization();
 
     if (plug == mConnection) {
-        mConnection    = 0;
+        mConnection    = nullptr;
         mHasConnection = false;
     }
     return mNodeMap[1];

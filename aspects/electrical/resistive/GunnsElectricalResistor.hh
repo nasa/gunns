@@ -45,7 +45,7 @@ class GunnsElectricalResistorConfigData : public GunnsBasicConductorConfigData
 
         /// @brief Default constructs this electrical resistor configuration data.
         GunnsElectricalResistorConfigData(const std::string& name                = "",
-                                      GunnsNodeList*     nodes               = 0,
+                                      GunnsNodeList*     nodes               = nullptr,
                                       const double       resistance = 0.0,
                                       const double       electricalEfficiency = 0.0);
 

@@ -34,7 +34,7 @@ GunnsElectSelectorConfigData::GunnsElectSelectorConfigData(
     mPortLabels()
 {
     mPortLabels.clear();
-    if (0 != portLabels)
+    if (nullptr != portLabels)
     {
         mPortLabels = *portLabels;
     }
@@ -128,7 +128,7 @@ GunnsElectSelector::GunnsElectSelector()
     :
     GunnsBasicLink(0),
     mDefaultConductance(0.0),
-    mPortLabels(0),
+    mPortLabels(nullptr),
     mSelector(0),
     mEffectiveConductance(0.0),
     mLastConnectedPort(0),
@@ -165,16 +165,11 @@ void GunnsElectSelector::initialize(const GunnsElectSelectorConfigData& configDa
     validate(configData, inputData, portsVector);
 
     /// - Initialize the base class with initial node map from ports vector.
-    mNumPorts = portsVector->size();
-    int ports[mNumPorts];
-    for(int i=0; i<mNumPorts; ++i)
-    {
-        ports[i] = portsVector->at(i);
-    }
-    GunnsBasicLink::initialize(configData, inputData, networkLinks, ports);
+    mNumPorts = static_cast<int>(portsVector->size());
+    GunnsBasicLink::initialize(configData, inputData, networkLinks, portsVector->data());
 
     /// - Allocate dynamic port labels array and initialize them.
-    const int numLabels = configData.mPortLabels.size();
+    const int numLabels = static_cast<int>(configData.mPortLabels.size());
     TS_DELETE_ARRAY(mPortLabels);
     if (numLabels > 0) {
         TS_NEW_CLASS_ARRAY_EXT(mPortLabels, numLabels, GunnsElectSelectorPortLabel, (), mName+".mPortLabels");
@@ -221,7 +216,7 @@ void GunnsElectSelector::validate(const GunnsElectSelectorConfigData& configData
     }
 
     /// - Throw an exception on initial selection not in valid range.
-    if (!MsMath::isInRange(0, inputData.mSelector, portsVector->size()-1)) {
+    if (!MsMath::isInRange(0, inputData.mSelector, static_cast<int>(portsVector->size()) - 1)) {
         GUNNS_ERROR(TsInitializationException, "Invalid Input Data",
                     "initial port selection not in valid range.");
     }

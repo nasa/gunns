@@ -145,7 +145,7 @@ GunnsFluidMultiAdsorber::GunnsFluidMultiAdsorber()
     mWallTemperature(0.0),
     mWallHeatFlux(0.0),
     mSorptionHeat(0.0),
-    mSorptionFluid(0)
+    mSorptionFluid(nullptr)
 {
     // nothing to do
 }
@@ -205,7 +205,7 @@ void GunnsFluidMultiAdsorber::initialize(const GunnsFluidMultiAdsorberConfigData
     for (unsigned int i=0; i<mNCompounds; ++i) {
 
         /// - For a compound with a dependent type, find the address of that type's own compound.
-        GunnsFluidAdsorptionCompound* dependentCompound = 0;
+        GunnsFluidAdsorptionCompound* dependentCompound = nullptr;
         if (ChemicalCompound::NO_COMPOUND != configData.mCompounds[i].mDependentType) {
             for (unsigned int j=0; j<mNCompounds; ++j) {
                 if (configData.mCompounds[j].mType == configData.mCompounds[i].mDependentType) {

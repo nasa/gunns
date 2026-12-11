@@ -50,6 +50,8 @@ struct GunnsOptimParticleSwarmState
         double              mRunId;        /**< (1) MC Slave run ID. */
         /// @brief Default constructor for this PSO particle state.
         GunnsOptimParticleSwarmState();
+        /// @brief Copy constructor for this PSO particle state.
+        GunnsOptimParticleSwarmState(const GunnsOptimParticleSwarmState& that);
         /// @brief Default destructor for this PSO particle state.
         virtual ~GunnsOptimParticleSwarmState();
         /// @brief Custom assignment operator for this PSO particle state.

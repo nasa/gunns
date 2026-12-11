@@ -73,8 +73,8 @@ GunnsFluidVolumeMonitor::GunnsFluidVolumeMonitor(const GunnsNodeList&  nodeList,
     mLinkPort            (0),
     mNumFluidConstituents(0),
     mNodeMass            (0.0),
-    mNodeMassFractions   (0),
-    mNodeMoleFractions   (0),
+    mNodeMassFractions   (nullptr),
+    mNodeMoleFractions   (nullptr),
     mNodeVolume          (0.0)
 {
     // nothing to do

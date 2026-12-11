@@ -50,13 +50,13 @@ class GunnsElectBatteryConfigData : public GunnsBasicPotentialConfigData
         TsLinearInterpolator* mSocVocTable;            /**< (1)      trick_chkpnt_io(**) Pointer to open-circuit voltage vs. State of Charge table. */
         /// @brief Electrical Battery Model configuration data default constructor.
         GunnsElectBatteryConfigData(const std::string     name                   = "",
-                                    GunnsNodeList*        nodes                  = 0,
+                                    GunnsNodeList*        nodes                  = nullptr,
                                     const int             numCells               = 0,
                                     const bool            cellsInParallel        = false,
                                     const double          cellResistance         = 0.0,
                                     const double          interconnectResistance = 0.0,
                                     const double          maxCapacity            = 0.0,
-                                    TsLinearInterpolator* socVocTable            = 0);
+                                    TsLinearInterpolator* socVocTable            = nullptr);
         /// @brief Electrical Battery Model configuration data default destructor.
         virtual ~GunnsElectBatteryConfigData();
 

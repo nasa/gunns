@@ -46,7 +46,7 @@ class GunnsFluidAccumGasConfigData : public GunnsFluidAccumConfigData
 
         /// @brief Default constructs this gas accumulator configuration data.
         GunnsFluidAccumGasConfigData(const std::string& name = "",
-                                     GunnsNodeList* nodeList = 0,
+                                     GunnsNodeList* nodeList = nullptr,
                                      const double maxConductivity = 0.0,
                                      const double minConductivityScale = 0.0,
                                      const double accumVolume = 0.0,
@@ -92,8 +92,8 @@ class GunnsFluidAccumGasInputData : public GunnsFluidAccumInputData
         GunnsFluidAccumGasInputData(const bool   malfBlockageFlag  = false,
                                      const double malfBlockageValue = 0.0,
                                      const double initialBellowsPosition = 0.0,
-                                     PolyFluidInputData* liquidFluidInputData = 0,
-                                     PolyFluidInputData* gasFluidInputData = 0,
+                                     PolyFluidInputData* liquidFluidInputData = nullptr,
+                                     PolyFluidInputData* gasFluidInputData = nullptr,
                                      const double liquidHousingQ = 0.0);
         /// @brief Copy constructs this accumulator input data.
         GunnsFluidAccumGasInputData(const GunnsFluidAccumGasInputData& that);

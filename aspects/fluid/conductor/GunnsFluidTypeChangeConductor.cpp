@@ -118,9 +118,9 @@ GunnsFluidTypeChangeConductor::GunnsFluidTypeChangeConductor()
     :
     GunnsFluidConductor(),
     mNumTypes(0),
-    mIndexPort0(0),
-    mIndexPort1(0),
-    mWorkMoleFractions(0)
+    mIndexPort0(nullptr),
+    mIndexPort1(nullptr),
+    mWorkMoleFractions(nullptr)
 {
     // nothing to do
 }
@@ -163,7 +163,7 @@ void GunnsFluidTypeChangeConductor::initialize(
 
     validate(configData);
 
-    mNumTypes = configData.mFluidTypesPort0.size();
+    mNumTypes = static_cast<unsigned int>(configData.mFluidTypesPort0.size());
     if (mNumTypes > 0) {
         TS_NEW_PRIM_ARRAY_EXT(mIndexPort0,        mNumTypes, int,    mName+".mIndexPort0");
         TS_NEW_PRIM_ARRAY_EXT(mIndexPort1,        mNumTypes, int,    mName+".mIndexPort1");
@@ -198,7 +198,7 @@ void GunnsFluidTypeChangeConductor::validate(
         const GunnsFluidTypeChangeConductorConfigData& configData) const
 {
     /// - Throw an exception on size mismatch between port types.
-    const unsigned int numTypes   = configData.mFluidTypesPort0.size();
+    const unsigned int numTypes   = static_cast<unsigned int>(configData.mFluidTypesPort0.size());
     if (numTypes != configData.mFluidTypesPort1.size()) {
         GUNNS_ERROR(TsInitializationException, "Invalid Configuration Data",
                     "mismatch in port 0 and 1 types vector sizes.");

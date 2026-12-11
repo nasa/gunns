@@ -16,10 +16,10 @@ LIBRARY DEPENDENCY:
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 GunnsElectPvRegSensors::GunnsElectPvRegSensors()
     :
-    mInVoltage(0),
-    mInCurrent(0),
-    mOutVoltage(0),
-    mOutCurrent(0)
+    mInVoltage(nullptr),
+    mInCurrent(nullptr),
+    mOutVoltage(nullptr),
+    mOutCurrent(nullptr)
 {
     // nothing to do
 }

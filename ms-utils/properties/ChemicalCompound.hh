@@ -96,8 +96,8 @@ public:
                      const std::string                name                = "NO_COMPOUND",
                      const FluidProperties::FluidType fluidType           = FluidProperties::NO_FLUID,
                      const double                     mWeight             = 0,
-                     const double*                    thermoCoeffHighTemp = 0,
-                     const double*                    thermoCoeffLowTemp  = 0) ;
+                     const double*                    thermoCoeffHighTemp = nullptr,
+                     const double*                    thermoCoeffLowTemp  = nullptr) ;
     /// @brief    Default destructs this Chemical Compound.
     virtual ~ChemicalCompound();
     /// @brief    Inequality operator for this Chemical Compound.
@@ -208,7 +208,7 @@ private:
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 inline const ChemicalCompound* DefinedChemicalCompounds::getCompound(const ChemicalCompound::Type& type) const
 {
-    ChemicalCompound* result = 0;
+    ChemicalCompound* result = nullptr;
 
     if (0 <= type && type < ChemicalCompound::NO_COMPOUND) {
         result =  mCompounds[type];

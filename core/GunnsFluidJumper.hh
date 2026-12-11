@@ -50,11 +50,11 @@ class GunnsFluidJumperConfigData : public GunnsFluidConductorConfigData
         bool                  mSelfSealing1;          /**< (--) trick_chkpnt_io(**) Plug 1 self-seals when un-plugged */
         /// @brief Default constructs this Fluid Jumper configuration data.
         GunnsFluidJumperConfigData(const std::string&    name                 = "",
-                                   GunnsNodeList*        nodes                = 0,
+                                   GunnsNodeList*        nodes                = nullptr,
                                    const double          maxConductivity      = 0.0,
                                    const double          expansionScaleFactor = 0.0,
-                                   GunnsFluidJumperPlug* plug0                = 0,
-                                   GunnsFluidJumperPlug* plug1                = 0,
+                                   GunnsFluidJumperPlug* plug0                = nullptr,
+                                   GunnsFluidJumperPlug* plug1                = nullptr,
                                    const bool            selfSealing0         = false,
                                    const bool            selfSealing1         = false);
         /// @brief Default destructs this Fluid Jumper configuration data.

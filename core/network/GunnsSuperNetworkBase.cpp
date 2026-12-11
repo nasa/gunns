@@ -98,11 +98,11 @@ GunnsSuperNetworkBase::~GunnsSuperNetworkBase()
 {
     for(unsigned int i=0; i<mJointNetworks.size(); ++i){
         delete mJointNetworks[i];
-        mJointNetworks[i] = 0;
+        mJointNetworks[i] = nullptr;
     }
     for(unsigned int i=0; i<mJoints.size(); ++i){
         delete mJoints[i];
-        mJoints[i] = 0;
+        mJoints[i] = nullptr;
     }
 }
 
@@ -174,7 +174,7 @@ void GunnsSuperNetworkBase::addSubNetwork(GunnsSuperNetworkBase* network)
         for (unsigned int i=0; i<otherSubs.size(); ++i) {
             /// - Null out the sub-network's old super-network before adding it to this one, to
             ///   avoid an infinite loop.
-            otherSubs[i]->setNodeOffset(0, 0);
+            otherSubs[i]->setNodeOffset(0, nullptr);
             addSubNetwork(otherSubs[i]);
         }
         network->empty();
@@ -242,7 +242,7 @@ GunnsNetworkBase* GunnsSuperNetworkBase::getLocationJoint(const GunnsMultiLinkCo
             return mJoints[i]->network;
         }
     }
-    return 0;
+    return nullptr;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -309,7 +309,7 @@ void GunnsSuperNetworkBase::joinLocations(GunnsMultiLinkConnector* location1,
     }
 
     /// - Create a new joint & add it to mJointVector.
-    GunnsSubNetworkJoint* joint          = 0;
+    GunnsSubNetworkJoint* joint          = nullptr;
     GunnsNetworkBase*     existingJoint1 = getLocationJoint(location1);
     GunnsNetworkBase*     existingJoint2 = getLocationJoint(location2);
 
@@ -336,10 +336,10 @@ void GunnsSuperNetworkBase::joinLocations(GunnsMultiLinkConnector* location1,
         ///   them to connect to.
         joint = new GunnsSubNetworkJoint(createJointNetwork(type), location1, location2);
         mJointNetworks.push_back(joint->network);
-        joint->network->setJointIndex(mJoints.size());
+        joint->network->setJointIndex(static_cast<unsigned int>(mJoints.size()));
     }
     mJoints.push_back(joint);
-    numJoints = mJoints.size();
+    numJoints = static_cast<unsigned int>(mJoints.size());
 
     /// - Add the joint network to this super-network.  This relies on addSubNetwork not adding a
     ///   network again if it's already included.

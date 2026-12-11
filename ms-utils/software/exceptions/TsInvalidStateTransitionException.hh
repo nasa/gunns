@@ -39,13 +39,13 @@ class TsInvalidStateTransitionException: public TsBaseException
         ///         root cause.
         TsInvalidStateTransitionException(const std::string& message = "",
                                           const std::string& thrower = "",
-                                          const std::string& cause   = "") throw ();
+                                          const std::string& cause   = "") noexcept;
         /// @brief  Copy constructs this exception.
-        TsInvalidStateTransitionException(const TsInvalidStateTransitionException &that) throw ();
+        TsInvalidStateTransitionException(const TsInvalidStateTransitionException &that) noexcept;
         /// @brief  Default destructs this exception.
-        virtual ~TsInvalidStateTransitionException() throw ();
+        virtual ~TsInvalidStateTransitionException() noexcept;
         /// @brief  Assigns this exception.
-        TsInvalidStateTransitionException& operator =(const TsInvalidStateTransitionException& that) throw ();
+        TsInvalidStateTransitionException& operator =(const TsInvalidStateTransitionException& that) noexcept;
 };
 
 /// @}

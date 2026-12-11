@@ -50,7 +50,7 @@ class GunnsLiquidDisplacementPumpConfigData : public GunnsGasDisplacementPumpCon
         ///           arguments.
         GunnsLiquidDisplacementPumpConfigData(
                 const std::string& name                     = "",
-                GunnsNodeList*     nodes                    = 0,
+                GunnsNodeList*     nodes                    = nullptr,
                 const double       cycleVolume              = 0.0,
                 const double       driveRatio               = 1.0,
                 const double       thermalLength            = 0.0,

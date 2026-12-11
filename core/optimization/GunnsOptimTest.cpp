@@ -52,7 +52,7 @@ GunnsOptimTest::GunnsOptimTest()
     mCost(0.0),
     mRunId(0.0),
     mRunIdReturned(0.0),
-    mState(0)
+    mState(nullptr)
 {
     mName = "GunnsOptimTest";
 }

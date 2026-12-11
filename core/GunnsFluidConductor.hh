@@ -49,7 +49,7 @@ class GunnsFluidConductorConfigData : public GunnsFluidLinkConfigData
         double mPressureExponent;      /**< (--) trick_chkpnt_io(**) Exponent on the flow equation pressure term. */
         /// @brief Default constructs this Fluid Conductor configuration data.
         GunnsFluidConductorConfigData(const std::string& name                 = "",
-                                      GunnsNodeList*     nodes                = 0,
+                                      GunnsNodeList*     nodes                = nullptr,
                                       const double       maxConductivity      = 0.0,
                                       const double       expansionScaleFactor = 0.0,
                                       const double       pressureExponent     = 0.5);

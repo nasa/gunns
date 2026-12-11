@@ -47,7 +47,7 @@ class GunnsFluidSocketConfigData : public GunnsFluidConductorConfigData
         bool mSelfSealing;                                 /**< (--) trick_chkpnt_io(**) Self-seals when disconnected */
         /// @brief Default constructs this Fluid Socket configuration data.
         GunnsFluidSocketConfigData(const std::string& name                 = "",
-                                   GunnsNodeList*     nodes                = 0,
+                                   GunnsNodeList*     nodes                = nullptr,
                                    const double       maxConductivity      = 0.0,
                                    const double       expansionScaleFactor = 0.0,
                                    const bool         selfSealing          = false);
@@ -184,7 +184,7 @@ inline bool GunnsFluidSocket::isConnected(const GunnsFluidJumperPlug* plug) cons
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 inline bool GunnsFluidSocket::isConnected() const
 {
-    return (0 != mConnection);
+    return (nullptr != mConnection);
 }
 
 #endif

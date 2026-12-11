@@ -15,7 +15,7 @@
 #include <cppunit/extensions/HelperMacros.h>
 #include <cppunit/TestFixture.h>
 
-#include "TsBaseException.hh"
+#include "software/exceptions/TsBaseException.hh"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @brief    Exceptions fit unit tests.
@@ -49,7 +49,7 @@ class UtExceptions: public CppUnit::TestFixture {
 
         CPPUNIT_TEST_SUITE_END();
 
-        void getException(int flag) throw (TsBaseException);
+        void getException(int flag);
         void validateNumericalException(const TsBaseException* be);
         void validateUnknownException(const TsBaseException* be);
         void validateOutOfBoundsException(const TsBaseException* be);

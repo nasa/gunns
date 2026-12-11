@@ -52,11 +52,11 @@ PolyFluidConfigData::PolyFluidConfigData(const DefinedFluidProperties*          
                                          const GunnsFluidTraceCompoundsConfigData* traceCompounds)
     :
     mProperties(properties),
-    mTypes(0),
+    mTypes(nullptr),
     mNTypes(nTypes),
     mTraceCompounds(traceCompounds)
 {
-    if (nTypes > 0 && types != 0) {
+    if (nTypes > 0 && types != nullptr) {
         /// - Allocate and initialize the array of fluid types.
         mTypes = new FluidProperties::FluidType[nTypes];
         for (int i = 0; i < nTypes; ++i) {
@@ -73,7 +73,7 @@ PolyFluidConfigData::PolyFluidConfigData(const DefinedFluidProperties*          
 PolyFluidConfigData::PolyFluidConfigData(const PolyFluidConfigData& that)
     :
     mProperties(that.mProperties),
-    mTypes(0),
+    mTypes(nullptr),
     mNTypes(that.mNTypes),
     mTraceCompounds(that.mTraceCompounds)
 {
@@ -91,7 +91,7 @@ PolyFluidConfigData::~PolyFluidConfigData()
 {
     /// - Deallocate the array of fluid types
     delete [] mTypes;
-    mTypes = 0;
+    mTypes = nullptr;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -188,7 +188,7 @@ PolyFluid::PolyFluid()
     mFlowRate(0.0),
     mMass(0.0),
     mMole(0.0),
-    mConstituents(0),
+    mConstituents(nullptr),
     mNConstituents(0),
     mPhase(FluidProperties::NO_PHASE),
     mMWeight(0.0),
@@ -199,7 +199,7 @@ PolyFluid::PolyFluid()
     mThermalConductivity(0.0),
     mPrandtlNumber(0.0),
     mAdiabaticIndex(0.0),
-    mTraceCompounds(0),
+    mTraceCompounds(nullptr),
     mInitFlag(false)
 {
     // nothing to do
@@ -226,7 +226,7 @@ PolyFluid::PolyFluid(const PolyFluidConfigData& configData,
     mFlowRate(inputData.mFlowRate),
     mMass(inputData.mMass),
     mMole(0.0),
-    mConstituents(0),
+    mConstituents(nullptr),
     mNConstituents(configData.mNTypes),
     mPhase(FluidProperties::NO_PHASE),
     mMWeight(0.0),
@@ -237,7 +237,7 @@ PolyFluid::PolyFluid(const PolyFluidConfigData& configData,
     mThermalConductivity(0.0),
     mPrandtlNumber(0.0),
     mAdiabaticIndex(0.0),
-    mTraceCompounds(0),
+    mTraceCompounds(nullptr),
     mInitFlag(false)
 {
     initializeName("Unnamed PolyFluid");
@@ -264,7 +264,7 @@ PolyFluid::PolyFluid(const PolyFluid& that, const std::string& name, const bool 
     mFlowRate(that.mFlowRate),
     mMass(that.mMass),
     mMole(that.mMole),
-    mConstituents(0),
+    mConstituents(nullptr),
     mNConstituents(that.mNConstituents),
     mPhase(that.mPhase),
     mMWeight(that.mMWeight),
@@ -275,7 +275,7 @@ PolyFluid::PolyFluid(const PolyFluid& that, const std::string& name, const bool 
     mThermalConductivity(that.mThermalConductivity),
     mPrandtlNumber(that.mPrandtlNumber),
     mAdiabaticIndex(that.mAdiabaticIndex),
-    mTraceCompounds(0),
+    mTraceCompounds(nullptr),
     mInitFlag(that.mInitFlag)
 {
     /// - Throw an exception if empty name.
@@ -359,7 +359,7 @@ void PolyFluid::initialize(const PolyFluidConfigData& configData,
     }
 
     /// - Throw an exception if null pointer to predefined fluid properties.
-    if (0 == configData.mProperties) {
+    if (nullptr == configData.mProperties) {
         TS_HS_EXCEPTION(TS_HS_ERROR, "GUNNS", "Null pointer to predefined fluid properties.",
                         TsInitializationException, "Invalid Configuration Data", mName);
     }
@@ -371,13 +371,30 @@ void PolyFluid::initialize(const PolyFluidConfigData& configData,
     }
 
     /// - Throw an exception if null pointer to array of types.
-    if (0 == configData.mTypes) {
+    if (nullptr == configData.mTypes) {
         TS_HS_EXCEPTION(TS_HS_ERROR, "GUNNS", "Null pointer to constituent types array.",
                         TsInitializationException, "Invalid Configuration Data", mName);
     }
 
+    /// - Throw an exception if number of types > number of defined fluid types.  Other classes,
+    ///   like GunnsFluidNode, depend on this limit when sizing arrays of the constituents.
+    if (FluidProperties::NO_FLUID < configData.mNTypes) {
+        TS_HS_EXCEPTION(TS_HS_ERROR, "GUNNS", "Number of types > FluidProperties::NO_FLUID.",
+                        TsInitializationException, "Invalid Configuration Data", mName);
+    }
+
+    /// - Throw an exception if a type is duplicated in the types array.
+    for (int i = 1; i < configData.mNTypes; ++i) {
+        for (int j = 0; j < i; ++j) {
+            if (configData.mTypes[i] == configData.mTypes[j]) {
+                TS_HS_EXCEPTION(TS_HS_ERROR, "GUNNS", "A type is duplicated in the types array.",
+                                TsInitializationException, "Invalid Configuration Data", mName);
+            }
+        }
+    }
+
     /// - Throw an exception if null pointer to array of mass fractions.
-    if (0 == inputData.mMassFraction) {
+    if (nullptr == inputData.mMassFraction) {
         TS_HS_EXCEPTION(TS_HS_ERROR, "GUNNS", "Null pointer to constituent mass fractions array.",
                         TsInitializationException, "Invalid Input Data", mName);
     }

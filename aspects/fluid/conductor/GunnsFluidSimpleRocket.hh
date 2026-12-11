@@ -62,7 +62,7 @@ class GunnsFluidSimpleRocketConfigData : public GunnsFluidLinkConfigData
         /// @brief  Default constructs this Simple Rocket configuration data.
         GunnsFluidSimpleRocketConfigData(
                 const std::string&                  name                   = "",
-                GunnsNodeList*                      nodes                  = 0,
+                GunnsNodeList*                      nodes                  = nullptr,
                 const double                        throatArea             = 0.0,
                 const double                        areaRatio              = 0.0,
                 const double                        characteristicVelocity = 0.0,

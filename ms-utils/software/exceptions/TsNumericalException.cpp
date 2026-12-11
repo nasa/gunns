@@ -23,7 +23,7 @@ LIBRARY DEPENDENCY:
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 TsNumericalException::TsNumericalException(const std::string& message,
                                            const std::string& thrower,
-                                           const std::string& cause) throw ()
+                                           const std::string& cause) noexcept
     :
     TsBaseException("TsNumericalException", message, thrower, cause)
 {
@@ -35,7 +35,7 @@ TsNumericalException::TsNumericalException(const std::string& message,
 ///
 /// @details    Copy constructs this numerical exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsNumericalException::TsNumericalException(const TsNumericalException& that) throw ()
+TsNumericalException::TsNumericalException(const TsNumericalException& that) noexcept
     :
     TsBaseException(that)
 {
@@ -45,7 +45,7 @@ TsNumericalException::TsNumericalException(const TsNumericalException& that) thr
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @details    Default destructs this numerical exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsNumericalException::~TsNumericalException() throw ()
+TsNumericalException::~TsNumericalException() noexcept
 {
     // nothing to do
 }
@@ -57,7 +57,7 @@ TsNumericalException::~TsNumericalException() throw ()
 ///
 /// @details    Assigns this numerical exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsNumericalException& TsNumericalException::operator =(const TsNumericalException& that) throw ()
+TsNumericalException& TsNumericalException::operator =(const TsNumericalException& that) noexcept
 {
     if (this != &that) {
         this->TsBaseException::operator=(that);

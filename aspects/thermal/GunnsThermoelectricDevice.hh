@@ -48,7 +48,7 @@ class GunnsThermoelectricDeviceConfigData : public GunnsBasicConductorConfigData
         GunnsThermoelectricEffectConfigData mThermoelectricEffect; /**< (--) The thermoelectric effect config data. */
         /// @brief Default constructs this Thermoelectric Device link configuration data.
         GunnsThermoelectricDeviceConfigData(const std::string& name                        = "",
-                                            GunnsNodeList*     nodes                       = 0,
+                                            GunnsNodeList*     nodes                       = nullptr,
                                             const double       numThermocouples            = 0.0,
                                             const double       geometryFactor              = 0.0,
                                             const double       electricalResistivityCoeff0 = 0.0,

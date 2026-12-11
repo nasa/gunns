@@ -63,12 +63,12 @@ class GunnsDynSingleRigidEomInputData
         double                          mAngVelocity[3]; /**< (rad/s) trick_chkpnt_io(**) Initial angular velocity vector of body frame in inertial frame, expressed in body frame. */
         GunnsDynSingleRigidMassProps    mMassProps;      /**< (--)    trick_chkpnt_io(**) Initial body mass properties. */
         /// @brief Default constructor.
-        GunnsDynSingleRigidEomInputData(const double*                         position      = 0,
-                                        const double*                         velocity      = 0,
+        GunnsDynSingleRigidEomInputData(const double*                         position      = nullptr,
+                                        const double*                         velocity      = nullptr,
                                         const GunnsDynEulerFactory::Sequences eulerSequence = GunnsDynEulerFactory::NONE,
-                                        const double*                         eulerAngles   = 0,
-                                        const double*                         angVelocity   = 0,
-                                        const GunnsDynSingleRigidMassProps*   massProps     = 0);
+                                        const double*                         eulerAngles   = nullptr,
+                                        const double*                         angVelocity   = nullptr,
+                                        const GunnsDynSingleRigidMassProps*   massProps     = nullptr);
         /// @brief Default destructor.
         virtual ~GunnsDynSingleRigidEomInputData();
 

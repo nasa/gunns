@@ -48,7 +48,7 @@ class GunnsFluidTraceCompoundsConfigData
         int                            mNTypes;    /**<    (--) trick_chkpnt_io(**) Number of compound types added via Gunnshow. */
         std::vector<ChemicalCompound*> mCompounds; /**< ** (--) trick_chkpnt_io(**) Vector of compounds. */
         /// @brief  Default constructs this Fluid Trace Compounds configuration data with arguments.
-        GunnsFluidTraceCompoundsConfigData(const ChemicalCompound::Type*   types     = 0,
+        GunnsFluidTraceCompoundsConfigData(const ChemicalCompound::Type*   types     = nullptr,
                                            const int                       nTypes    = 0,
                                            const std::string&              name      = "Unnamed GunnsFluidTraceCompoundsConfigData");
         /// @brief  Default destructs this Fluid Trace Compounds configuration data.
@@ -83,7 +83,7 @@ class GunnsFluidTraceCompoundsInputData
     public:
         double* mState; /**< (--) trick_chkpnt_io(**) Array of trace compound states. */
         /// @brief  Default constructs this Fluid Trace Compounds input data with arguments.
-        GunnsFluidTraceCompoundsInputData(double* state = 0);
+        GunnsFluidTraceCompoundsInputData(double* state = nullptr);
         /// @brief  Default destructs this Fluid Trace Compounds input data.
         ~GunnsFluidTraceCompoundsInputData();
 
@@ -146,11 +146,11 @@ class GunnsFluidTraceCompounds
         /// @brief  Returns whether this Trace Compounds has been successfully initialized.
         bool    isInitialized() const;
         /// @brief  Sets all of the masses in this Trace Compounds to the given values.
-        void    setMasses(const double* masses = 0);
+        void    setMasses(const double* masses = nullptr);
         /// @brief  Sets the mass of the given compound type in this Trace Compounds.
         void    setMass(const ChemicalCompound::Type& type, const double mass, const std::string name = "NO_NAME");
         /// @brief  Sets all of the mole fractions in this Trace Compounds to the given values.
-        void    setMoleFractions(const double* moleFractions = 0);
+        void    setMoleFractions(const double* moleFractions = nullptr);
         /// @brief  Sets the mole fraction of the given compound type in this Trace Compounds.
         void    setMoleFraction(const ChemicalCompound::Type& type, const double moleFraction, const std::string name = "NO_NAME");
 #ifndef SWIG

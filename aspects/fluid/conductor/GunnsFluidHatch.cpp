@@ -147,7 +147,7 @@ GunnsFluidHatch::GunnsFluidHatch()
     mLength0(0.0),
     mLength1(0.0),
     mDiffusiveFlowRate(0.0),
-    mDiffusiveFluid(0),
+    mDiffusiveFluid(nullptr),
     mConductiveHeatFlux(0.0)
 {
     // nothing to do

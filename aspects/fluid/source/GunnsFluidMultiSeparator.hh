@@ -53,12 +53,12 @@ class GunnsFluidMultiSeparatorConfigData : public GunnsFluidLinkConfigData
         /// @brief  Default constructs this Multi-Separator model configuration data with arguments.
         GunnsFluidMultiSeparatorConfigData(
                 const std::string&                       name           = "",
-                GunnsNodeList*                           nodes          = 0,
+                GunnsNodeList*                           nodes          = nullptr,
                 const double                             maxConductance = 0.0,
-                std::vector<FluidProperties::FluidType>* fluidTypes     = 0,
-                std::vector<int>*                        fluidPorts     = 0,
-                std::vector<ChemicalCompound::Type>*     tcTypes        = 0,
-                std::vector<int>*                        tcPorts        = 0);
+                std::vector<FluidProperties::FluidType>* fluidTypes     = nullptr,
+                std::vector<int>*                        fluidPorts     = nullptr,
+                std::vector<ChemicalCompound::Type>*     tcTypes        = nullptr,
+                std::vector<int>*                        tcPorts        = nullptr);
         /// @brief  Default destructs this Multi-Separator model configuration data.
         virtual ~GunnsFluidMultiSeparatorConfigData();
         /// @brief  Copy constructs this Multi-Separator model configuration data.
@@ -82,8 +82,8 @@ class GunnsFluidMultiSeparatorInputData : public GunnsFluidLinkInputData
         /// @brief  Default constructs this Multi-Separator model input data with arguments.
         GunnsFluidMultiSeparatorInputData(const bool           malfBlockageFlag  = false,
                                           const double         malfBlockageValue = 0.0,
-                                          std::vector<double>* fluidFractions    = 0,
-                                          std::vector<double>* tcFractions       = 0);
+                                          std::vector<double>* fluidFractions    = nullptr,
+                                          std::vector<double>* tcFractions       = nullptr);
         /// @brief  Copy constructs this Multi-Separator model input data.
         GunnsFluidMultiSeparatorInputData(const GunnsFluidMultiSeparatorInputData& that);
         /// @brief  Default destructs this Multi-Separator model input data.

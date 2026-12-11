@@ -48,7 +48,7 @@ class GunnsResistiveLoadConfigData : public GunnsElectricalResistorConfigData
                                                     that a series of switches trip in the correct order */
         /// @brief Default constructs this resistive load configuration data.
         GunnsResistiveLoadConfigData(const std::string& name                  = "",
-                                      GunnsNodeList*     nodes                = 0,
+                                      GunnsNodeList*     nodes                = nullptr,
                                       const double       loadResistance       = 0.0,
                                       const double       electricalEfficiency = 0.0,
                                       const double       underVoltageLimit    = 0.0,

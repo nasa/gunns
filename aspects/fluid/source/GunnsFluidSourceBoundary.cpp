@@ -116,12 +116,12 @@ GunnsFluidSourceBoundary::GunnsFluidSourceBoundary()
     mOverrideMode(false),
     mOverrideTemperature(0.0),
     mOverrideHeat(0.0),
-    mOverrideFlowRates(0),
-    mOverrideTcFlowRates(0),
+    mOverrideFlowRates(nullptr),
+    mOverrideTcFlowRates(nullptr),
     mFlipFlowSign(false),
     mTraceCompoundsOnly(false),
     mFlowDemand(0.0),
-    mTraceCompoundRates(0)
+    mTraceCompoundRates(nullptr)
 {
     // nothing to do
 }

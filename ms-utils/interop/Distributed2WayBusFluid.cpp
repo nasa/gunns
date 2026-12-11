@@ -19,8 +19,8 @@ LIBRARY DEPENDENCY:
 FluidDistributedMixtureData::FluidDistributedMixtureData()
     :
     mEnergy(0.0),
-    mMoleFractions(0),
-    mTcMoleFractions(0),
+    mMoleFractions(nullptr),
+    mTcMoleFractions(nullptr),
     mNumFluid(0),
     mNumTc(0)
 {
@@ -86,7 +86,7 @@ void FluidDistributedMixtureData::initialize(const unsigned int nBulk,
     /// - Delete & re-allocate fractions arrays in case of repeated calls to this function.
     if (mMoleFractions) {
         delete [] mMoleFractions;
-        mMoleFractions = 0;
+        mMoleFractions = nullptr;
     }
     if (nBulk > 0) {
         mMoleFractions = new double[nBulk];
@@ -96,7 +96,7 @@ void FluidDistributedMixtureData::initialize(const unsigned int nBulk,
     }
     if (mTcMoleFractions) {
         delete [] mTcMoleFractions;
-        mTcMoleFractions = 0;
+        mTcMoleFractions = nullptr;
     }
     if (nTc > 0) {
         mTcMoleFractions = new double[nTc];

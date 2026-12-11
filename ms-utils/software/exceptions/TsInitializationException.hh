@@ -54,13 +54,13 @@ class TsInitializationException: public TsBaseException
         ///         root cause.
         TsInitializationException(const std::string& message = "",
                                   const std::string& thrower = "",
-                                  const std::string& cause   = "") throw ();
+                                  const std::string& cause   = "") noexcept;
         /// @brief  Copy constructs this exception.
-        TsInitializationException(const TsInitializationException &that) throw ();
+        TsInitializationException(const TsInitializationException &that) noexcept;
         /// @brief  Default destructs this exception.
-        virtual ~TsInitializationException() throw ();
+        virtual ~TsInitializationException() noexcept;
         /// @brief  Assigns this exception.
-        TsInitializationException& operator =(const TsInitializationException& that) throw ();
+        TsInitializationException& operator =(const TsInitializationException& that) noexcept;
 };
 
 /// @}

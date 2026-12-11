@@ -42,6 +42,25 @@ GunnsOptimGradientDescentState::GunnsOptimGradientDescentState(const unsigned in
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+/// @param[in] that (--) The object to be copied.
+///
+/// @details  Copy constructs this GUNNS Gradient Descent Optimizer State.  Unlike the assignment
+///           operator, this copies all of the given state's variables, not just the state vector.
+////////////////////////////////////////////////////////////////////////////////////////////////////
+GunnsOptimGradientDescentState::GunnsOptimGradientDescentState(
+        const GunnsOptimGradientDescentState& that)
+    :
+    mState(that.mState),
+    mDeltaState(that.mDeltaState),
+    mCost(that.mCost),
+    mDeltaCost(that.mDeltaCost),
+    mCostGradient(that.mCostGradient),
+    mRunId(that.mRunId)
+{
+    // nothing to do
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @param[in] that (--) The object to be assigned equal to.
 ///
 /// @returns  GunnsOptimGradientDescentState& (--) Reference to this object.
@@ -65,7 +84,7 @@ GunnsOptimGradientDescentConfigData::GunnsOptimGradientDescentConfigData()
     mNumVars(0),
     mMaxEpoch(0),
     mPropagationGain(0.0),
-    mInitialState(0)
+    mInitialState(nullptr)
 {
     // nothing to do
 }
@@ -105,7 +124,7 @@ GunnsOptimGradientDescent::GunnsOptimGradientDescent()
     GunnsOptimBase(),
     mConfigData(),
     mGradients(),
-    mActiveState(0),
+    mActiveState(nullptr),
     mState()
 {
     mName = "GunnsOptimGradientDescent";
@@ -153,12 +172,12 @@ void GunnsOptimGradientDescent::initialize(const std::vector<GunnsOptimMonteCarl
 
     /// - Create the 2*N gradient objects, an increase & decrease for each MC variable N.
     for (unsigned int i=0; i<mInStatesMaster->size(); ++i) {
-        mGradients.push_back(GunnsOptimGradientDescentState(mInStatesMaster->size()));
-        mGradients.push_back(GunnsOptimGradientDescentState(mInStatesMaster->size()));
+        mGradients.push_back(GunnsOptimGradientDescentState(static_cast<unsigned int>(mInStatesMaster->size())));
+        mGradients.push_back(GunnsOptimGradientDescentState(static_cast<unsigned int>(mInStatesMaster->size())));
     }
 
     /// - Create the global state object.
-    mState = new GunnsOptimGradientDescentState(mInStatesMaster->size());
+    mState = new GunnsOptimGradientDescentState(static_cast<unsigned int>(mInStatesMaster->size()));
 
     /// - Point the active MC state to the first gradient object.
     mActiveState = &mGradients.at(0);

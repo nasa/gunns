@@ -77,7 +77,7 @@ class GunnsFluidAccumConfigData : public GunnsFluidLinkConfigData
         double mEffCondScaleOneWayRate;        /**< (--)  trick_chkpnt_io(**) Fraction/sec, "One way" mEffConductivityScale ramping. Used if mFillModePressureThreshold > 0 */
         /// @brief Default constructs this accumulator configuration data.
         GunnsFluidAccumConfigData(const std::string& name = "",
-                                      GunnsNodeList* nodeList = 0,
+                                      GunnsNodeList* nodeList = nullptr,
                                       const double maxConductivity = 0.0,
                                       const double minConductivityScale = 0.0,
                                       const double accumVolume = 0.0,
@@ -122,7 +122,7 @@ class GunnsFluidAccumInputData : public GunnsFluidLinkInputData
         GunnsFluidAccumInputData(const bool   malfBlockageFlag  = false,
                                  const double malfBlockageValue = 0.0,
                                  const double initialBellowsPosition = 0.0,
-                                 PolyFluidInputData* liquidFluidInputData = 0,
+                                 PolyFluidInputData* liquidFluidInputData = nullptr,
                                  const double initialLiquidHousingQ = 0.0);
         /// @brief    Copy constructs this accumulator input data.
         GunnsFluidAccumInputData(const GunnsFluidAccumInputData& that);

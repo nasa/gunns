@@ -67,7 +67,7 @@ class SensorAnalogConfigData : public SensorBaseConfigData
                                const float                nominalScale      = 1.0,
                                const float                nominalNoiseScale = 0.0,
                                const float                nominalResolution = 0.0,
-                               fctnPtr                    noiseFunction     = 0,
+                               fctnPtr                    noiseFunction     = nullptr,
                                const UnitConversion::Type unitConversion    = UnitConversion::NO_CONVERSION,
                                const float                nominalNoiseMult  = 0.0);
 

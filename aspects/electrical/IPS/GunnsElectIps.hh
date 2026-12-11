@@ -59,7 +59,7 @@ class GunnsElectIpsConfigData : public GunnsBasicLinkConfigData {
         double mUnselectedInputConductance;         /**< (1/ohm) trick_chkpnt_io(**) Conductance on un-selected input channels. */
         /// @brief Default constructs this IPS configuration data.
         GunnsElectIpsConfigData(const std::string& name                               = "",
-                                GunnsNodeList*     nodes                              = 0,
+                                GunnsNodeList*     nodes                              = nullptr,
                                 const bool         backUpPowerImplemented             = false,
                                 const double       powerConsumedOn                    = 0.0,
                                 const double       auxillaryOnePowerOn                = 0.0,

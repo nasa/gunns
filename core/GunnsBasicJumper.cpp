@@ -133,8 +133,8 @@ GunnsBasicJumper::GunnsBasicJumper()
     mSelfSealing0(false),
     mSelfSealing1(false)
 {
-    mPlug[0] = 0;
-    mPlug[1] = 0;
+    mPlug[0] = nullptr;
+    mPlug[1] = nullptr;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -215,7 +215,7 @@ void CombustCH4::solveElemPotEqns(double* ratios, double* moles, double temp){
     double lagrangeO;
     double lagrangeC;
     double lagrangeH;
-    double ratioHold[mNCompounds - 1];
+    double ratioHold[CombustCH4::NCompounds - 1];
 
     /// - Calculate Lagrange multipliers
         /// - Fuel rich case

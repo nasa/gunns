@@ -52,7 +52,7 @@ class GunnsDynSingleRigidMassProps
         double mIzz;   /**< (kg*m2) Body Z moment of inertia about the center of mass in the body frame. */
         /// @brief Default constructor.
         GunnsDynSingleRigidMassProps(const double  mass = 0.0,
-                                     const double* cm   = 0,
+                                     const double* cm   = nullptr,
                                      const double  ixx  = 0.0,
                                      const double  ixy  = 0.0,
                                      const double  ixz  = 0.0,

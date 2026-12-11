@@ -45,8 +45,8 @@ GunnsFluidAdsorptionCompound::GunnsFluidAdsorptionCompound()
     mTraceCompound(false),
     mIndex(-1),
     mMWeight(0.0),
-    mFluid(0),
-    mDependentCompound(0)
+    mFluid(nullptr),
+    mDependentCompound(nullptr)
 {
     // nothing to do
 }
@@ -88,8 +88,8 @@ GunnsFluidAdsorptionCompound::GunnsFluidAdsorptionCompound(const GunnsFluidAdsor
      mTraceCompound(false),
      mIndex(-1),
      mMWeight(0.0),
-     mFluid(0),
-     mDependentCompound(0)
+     mFluid(nullptr),
+     mDependentCompound(nullptr)
 {
     // nothing to do
 }
@@ -126,8 +126,8 @@ GunnsFluidAdsorptionCompound& GunnsFluidAdsorptionCompound::operator=(const Gunn
         mTraceCompound         = false;
         mIndex                 = -1;
         mMWeight               = 0.0;
-        mFluid                 = 0;
-        mDependentCompound     = 0;
+        mFluid                 = nullptr;
+        mDependentCompound     = nullptr;
     }
     return *this;
 }

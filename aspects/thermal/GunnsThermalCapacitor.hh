@@ -66,7 +66,7 @@ class GunnsThermalCapacitorConfigData : public GunnsBasicCapacitorConfigData
         int mEditCapacitanceGroup;  /**< (--) trick_chkpnt_io(**) Identifier for capacitance edit grouping */
         /// @brief   Default constructs this GunnsThermalCapacitor configuration data.
         GunnsThermalCapacitorConfigData(const std::string& name        = "unnamed capacitor",
-                                        GunnsNodeList* nodes           = 0,
+                                        GunnsNodeList* nodes           = nullptr,
                                         const int editCapacitanceGroup = -1);
 
         /// @brief   Default destructs this GunnsThermalCapacitor configuration data.

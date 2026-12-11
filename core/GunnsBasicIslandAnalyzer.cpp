@@ -64,7 +64,7 @@ GunnsBasicIslandAnalyzer::GunnsBasicIslandAnalyzer(GunnsNodeList& nodeList)
     mNodeList          (nodeList),
     mAttachedNode      (0),
     mIslandSize        (0),
-    mIslandNodes       (0),
+    mIslandNodes       (nullptr),
     mIslandNetFlux     (0.0),
     mHiPotential       (0.0),
     mHiPotentialNode   (0),

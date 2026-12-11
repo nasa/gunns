@@ -54,7 +54,7 @@ class GunnsFluidMetabolic2ConfigData : public GunnsFluidSourceConfigData
     public:
         /// @brief    Default constructs this Metabolic configuration data with arguments.
         GunnsFluidMetabolic2ConfigData(const std::string& name  = "",
-                                       GunnsNodeList*     nodes = 0);
+                                       GunnsNodeList*     nodes = nullptr);
         /// @brief    Default destructs this Metabolic configuration data.
         virtual ~GunnsFluidMetabolic2ConfigData();
         /// @brief    Copy constructs this Metabolic configuration data.

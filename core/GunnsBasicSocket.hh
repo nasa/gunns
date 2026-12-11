@@ -47,7 +47,7 @@ class GunnsBasicSocketConfigData : public GunnsBasicConductorConfigData
         bool mSelfSealing;             /**< (--) trick_chkpnt_io(**) Self-seals when disconnected */
         /// @brief Default constructs this Basic Socket configuration data.
         GunnsBasicSocketConfigData(const std::string& name                = "",
-                                   GunnsNodeList*     nodes               = 0,
+                                   GunnsNodeList*     nodes               = nullptr,
                                    const double       defaultConductivity = 0.0,
                                    const bool         selfSealing         = false);
         /// @brief Default destructs this Basic Socket configuration data.

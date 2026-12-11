@@ -158,7 +158,7 @@ GunnsFluidExternalDemand::GunnsFluidExternalDemand()
     GunnsFluidPotential   (),
     mFilterMinConductivity(0),
     mFilterMinDeltaP      (0),
-    mTransformMap         (0),
+    mTransformMap         (nullptr),
     mAvgDemand            (0.0),
     mAvgSupplyP           (0.0),
     mAvgSupplyDeltaP      (0.0),
@@ -167,12 +167,12 @@ GunnsFluidExternalDemand::GunnsFluidExternalDemand()
     mSupplyCapacitance    (0.0),
     mSupplyPressure       (0.0),
     mSupplyTemperature    (0.0),
-    mSupplyMassFractions  (0),
-    mSupplyTcMoleFractions(0),
+    mSupplyMassFractions  (nullptr),
+    mSupplyTcMoleFractions(nullptr),
     mDemandFlux           (0.0),
     mDemandTemperature    (0.0),
-    mDemandMassFractions  (0),
-    mDemandTcMoleFractions(0)
+    mDemandMassFractions  (nullptr),
+    mDemandTcMoleFractions(nullptr)
 {
     // nothing to do
 }
@@ -187,7 +187,7 @@ GunnsFluidExternalDemand::~GunnsFluidExternalDemand()
     TS_DELETE_ARRAY(mSupplyMassFractions);
     {
         delete [] mTransformMap;
-        mTransformMap = 0;
+        mTransformMap = nullptr;
     }
 }
 

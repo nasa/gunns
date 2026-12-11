@@ -44,7 +44,7 @@ class GunnsElectShortConfigData : public GunnsBasicConductorConfigData
     public:
         /// @brief Default constructs this Electrical Short configuration data.
         GunnsElectShortConfigData(const std::string& name  = "",
-                                  GunnsNodeList*     nodes = 0);
+                                  GunnsNodeList*     nodes = nullptr);
         /// @brief Default destructs this Electrical Short configuration data.
         virtual ~GunnsElectShortConfigData();
         /// @brief Copy constructs this Electrical Short configuration data.

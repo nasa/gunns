@@ -45,7 +45,7 @@ class GunnsFluidSourceConfigData : public GunnsFluidLinkConfigData
     public:
         /// @brief Default constructs this Fluid Source configuration data.
         GunnsFluidSourceConfigData(const std::string& name  = "",
-                                   GunnsNodeList*     nodes = 0);
+                                   GunnsNodeList*     nodes = nullptr);
 
         /// @brief Default destructs this Fluid Source configuration data.
         virtual ~GunnsFluidSourceConfigData();

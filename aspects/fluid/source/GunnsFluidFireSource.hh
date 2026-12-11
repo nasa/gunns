@@ -48,12 +48,12 @@ class GunnsFluidFireSourceConfigData : public GunnsFluidLinkConfigData
         double* mFireTraceCompoundRates; /**< (kg/J) trick_chkpnt_io(**) Array of trace compound mass production per Joule of fire energy output. */
         /// @brief Default constructs this Fluid Fire Source configuration data.
         GunnsFluidFireSourceConfigData(const std::string& name                   = "",
-                                       GunnsNodeList*     nodes                  = 0,
+                                       GunnsNodeList*     nodes                  = nullptr,
                                        const double       fireO2ConsumpRate      = 0.0,
                                        const double       fireCO2ProductRate     = 0.0,
                                        const double       fireH2OProductRate     = 0.0,
                                        const double       fireMinReqO2           = 0.0,
-                                       double*            fireTraceCompoundRates = 0);
+                                       double*            fireTraceCompoundRates = nullptr);
         /// @brief Default destructs this Fluid Fire Source configuration data.
         virtual ~GunnsFluidFireSourceConfigData();
         /// @brief Copy constructs this Fluid Fire Source configuration data.

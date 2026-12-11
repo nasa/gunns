@@ -23,7 +23,7 @@ LIBRARY DEPENDENCY:
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 TsUnknownException::TsUnknownException(const std::string& message,
                                        const std::string& thrower,
-                                       const std::string& cause) throw ()
+                                       const std::string& cause) noexcept
     :
     TsBaseException("TsUnknownException", message, thrower, cause)
 {
@@ -35,7 +35,7 @@ TsUnknownException::TsUnknownException(const std::string& message,
 ///
 /// @details    Copy constructs this unknown exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsUnknownException::TsUnknownException(const TsUnknownException& that) throw ()
+TsUnknownException::TsUnknownException(const TsUnknownException& that) noexcept
     :
     TsBaseException(that)
 {
@@ -45,7 +45,7 @@ TsUnknownException::TsUnknownException(const TsUnknownException& that) throw ()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @details    Default destructs this unknown exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsUnknownException::~TsUnknownException() throw ()
+TsUnknownException::~TsUnknownException() noexcept
 {
     // nothing to do
 }
@@ -57,7 +57,7 @@ TsUnknownException::~TsUnknownException() throw ()
 ///
 /// @details    Assigns this unknown exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsUnknownException& TsUnknownException::operator =(const TsUnknownException& that) throw ()
+TsUnknownException& TsUnknownException::operator =(const TsUnknownException& that) noexcept
 {
     if (this != &that) {
         this->TsBaseException::operator=(that);

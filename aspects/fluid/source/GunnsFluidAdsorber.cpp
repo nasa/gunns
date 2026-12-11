@@ -181,11 +181,11 @@ GunnsFluidAdsorber::GunnsFluidAdsorber()
     mWallHeatFlux(0.0),
     mMass(0.0),
     mSorbtionFlowRate(0.0),
-    mSorbtionFluid(0),
+    mSorbtionFluid(nullptr),
     mGasIndex(0),
-    mTcEfficiency(0),
-    mTcMaxAdsorbedMass(0),
-    mTcAdsorbedMass(0)
+    mTcEfficiency(nullptr),
+    mTcMaxAdsorbedMass(nullptr),
+    mTcAdsorbedMass(nullptr)
 {
     // nothing to do
 }

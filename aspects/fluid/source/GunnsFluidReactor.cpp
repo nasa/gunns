@@ -48,26 +48,26 @@ GunnsFluidReactorConfigData::GunnsFluidReactorConfigData(const std::string&     
     :
     GunnsFluidConductorConfigData(name, nodes, maxConductivity, expansionScaleFactor),
     mReactions(reactions),
-    mReactionTypes(0),
+    mReactionTypes(nullptr),
     mNReactions(nReactions),
     mCompounds(compounds),
-    mCompoundTypes(0),
+    mCompoundTypes(nullptr),
     mNCompounds(nCompounds),
     mThermalLength(thermalLength),
     mThermalDiameter(thermalDiameter),
     mSurfaceRoughness(surfaceRoughness),
-    mReactantEfficiency(0),
-    mReagentEfficiency(0)
+    mReactantEfficiency(nullptr),
+    mReagentEfficiency(nullptr)
 {
     /// - Allocate and initialize the array of reaction types.
-    if (nReactions > 0 && reactionTypes != 0) {
+    if (nReactions > 0 && reactionTypes != nullptr) {
         TS_NEW_PRIM_ARRAY_EXT(mReactionTypes, nReactions, ChemicalReaction::Type, name + ".mReactionTypes");
         for (int i = 0; i < nReactions; ++i) {
             mReactionTypes[i] = reactionTypes[i];
         }
     }
     /// - Allocate and initialize the array of compound types.
-    if (nCompounds > 0 && compoundTypes != 0) {
+    if (nCompounds > 0 && compoundTypes != nullptr) {
         TS_NEW_PRIM_ARRAY_EXT(mCompoundTypes, nCompounds, ChemicalCompound::Type, name + ".mCompoundTypes");
         for (int i = 0; i < nCompounds; ++i) {
             mCompoundTypes[i] = compoundTypes[i];
@@ -144,7 +144,7 @@ GunnsFluidReactorInputData::~GunnsFluidReactorInputData()
 ReactionState::ReactionState()
     :
     mType(),
-    mReaction(0),
+    mReaction(nullptr),
     mReactantIndex(0),
     mReagentIndex(0),
     mProduct1Index(0),
@@ -169,7 +169,7 @@ ReactionState::~ReactionState()
 CompoundState::CompoundState()
     :
     mType(),
-    mCompound(0),
+    mCompound(nullptr),
     mIndex(0),
     mTotalMass(0.0),
     mMass(0.0)
@@ -194,9 +194,9 @@ CompoundState::~CompoundState()
 GunnsFluidReactor::GunnsFluidReactor()
     :
     GunnsFluidConductor(),
-    mReactions(0),
+    mReactions(nullptr),
     mNReactions(0),
-    mCompounds(0),
+    mCompounds(nullptr),
     mNCompounds(0),
     mThermalDiameter(0.0),
     mThermalSurfaceArea(0.0),
@@ -206,8 +206,8 @@ GunnsFluidReactor::GunnsFluidReactor()
     mWallHeatFlux(0.0),
     mReactantsFlowRate(0.0),
     mProductsFlowRate(0.0),
-    mReactantsFluid(0),
-    mProductsFluid(0),
+    mReactantsFluid(nullptr),
+    mProductsFluid(nullptr),
     mProducedHeat(0.0)
 {
     // nothing to do
@@ -305,7 +305,7 @@ void GunnsFluidReactor::validate(const GunnsFluidReactorConfigData& configData,
                                  const GunnsFluidReactorInputData&  inputData)
 {
     /// - Throw an exception on null pointer to compounds.
-    if (0 == configData.mCompounds) {
+    if (nullptr == configData.mCompounds) {
         GUNNS_ERROR(TsInitializationException, "Invalid Configuration Data", "Null pointer to compounds.");
     }
 
@@ -322,7 +322,7 @@ void GunnsFluidReactor::validate(const GunnsFluidReactorConfigData& configData,
     }
 
     /// - Throw an exception on null pointer to reactions.
-    if (0 == configData.mReactions) {
+    if (nullptr == configData.mReactions) {
         GUNNS_ERROR(TsInitializationException, "Invalid Configuration Data", "Null pointer to reactions.");
     }
 

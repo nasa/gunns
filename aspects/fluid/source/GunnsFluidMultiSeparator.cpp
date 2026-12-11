@@ -170,19 +170,19 @@ GunnsFluidMultiSeparator::GunnsFluidMultiSeparator()
     mMaxConductance(0.0),
     mNumSepTypes(0),
     mNumTcTypes(0),
-    mSepIndex(0),
-    mTcIndex(0),
-    mSepPort(0),
-    mTcPort(0),
-    mSepFraction(0),
-    mTcFraction(0),
+    mSepIndex(nullptr),
+    mTcIndex(nullptr),
+    mSepPort(nullptr),
+    mTcPort(nullptr),
+    mSepFraction(nullptr),
+    mTcFraction(nullptr),
     mEffectiveConductance(0.0),
     mSystemConductance(0.0),
-    mSepBufferThru(0),
-    mSepBufferExit(0),
-    mSepFluid(0),
-    mWorkTcMassFlowRates(0),
-    mWorkMoleFractions(0)
+    mSepBufferThru(nullptr),
+    mSepBufferExit(nullptr),
+    mSepFluid(nullptr),
+    mWorkTcMassFlowRates(nullptr),
+    mWorkMoleFractions(nullptr)
 {
     // nothing to do
 }
@@ -234,12 +234,7 @@ void GunnsFluidMultiSeparator::initialize(const GunnsFluidMultiSeparatorConfigDa
 
     /// - Initialize the base class with initial node map from ports vector.
     mNumPorts = static_cast<int>(portsVector->size());
-    int ports[mNumPorts];
-    for(int i=0; i<mNumPorts; ++i)
-    {
-        ports[i] = portsVector->at(i);
-    }
-    GunnsFluidLink::initialize(configData, inputData, networkLinks, ports);
+    GunnsFluidLink::initialize(configData, inputData, networkLinks, portsVector->data());
 
     /// - Validate the config & input data.  It's split into separate functions to keep the function
     ///   lengths reasonable.
@@ -514,7 +509,7 @@ void GunnsFluidMultiSeparator::initializeFluids()
                                       0.0,
                                       0.0,
                                       massFractions,
-                                      0);
+                                      nullptr);
         mSepFluid[i].initialize(fluidConfig, fluidInput);
         delete [] massFractions;
     }

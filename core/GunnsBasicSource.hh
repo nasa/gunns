@@ -49,7 +49,7 @@ class GunnsBasicSourceConfigData : public GunnsBasicLinkConfigData
     public:
         /// @brief Default constructs this Basic Source configuration data.
         GunnsBasicSourceConfigData(const std::string& name  = "",
-                                   GunnsNodeList*     nodes = 0);
+                                   GunnsNodeList*     nodes = nullptr);
 
         /// @brief Default destructs this Basic Source configuration data.
         virtual ~GunnsBasicSourceConfigData();

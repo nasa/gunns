@@ -135,7 +135,7 @@ GunnsElectIpsInputData::~GunnsElectIpsInputData() {
 GunnsElectIps::GunnsElectIps()
     :
     GunnsBasicLink(1),
-    mMalfPowerInput(0),
+    mMalfPowerInput(nullptr),
     mMalfAllPowerInputs(false),
     mMalfBiasPowerConsumedFlag(false),
     mMalfBiasPowerConsumedValue(0.0),
@@ -155,11 +155,11 @@ GunnsElectIps::GunnsElectIps()
     mUnselectedInputConductance(0.0),
     mHeatGeneratedOn(0.0),
     mHeatGenerated(0.0),
-    mConductance(0),
-    mActiveConductance(0),
-    mOutputPower(0),
+    mConductance(nullptr),
+    mActiveConductance(nullptr),
+    mOutputPower(nullptr),
     mPowerValid(false),
-    mPowerSupplyVoltage(0),
+    mPowerSupplyVoltage(nullptr),
     mActivePowerSource(0),
     mLastActivePowerSource(0),
     mPowerConsumedOn(0.0),
@@ -172,8 +172,8 @@ GunnsElectIps::GunnsElectIps()
     mControlInputPowerInUse(false),
     mCommandOn(false),
     mVerbose(false),
-    mInputCurrent(0),
-    mInputVoltage(0)
+    mInputCurrent(nullptr),
+    mInputVoltage(nullptr)
 {
     // nothing to do here
 }
@@ -231,7 +231,7 @@ void GunnsElectIps::initialize(GunnsElectIpsConfigData       &configData,
                                std::vector<int>*             portsVector)
 {
     /// - set the number of ports
-    mNumberOfPowerSources = portsVector->size();
+    mNumberOfPowerSources = static_cast<int>(portsVector->size());
     mNumPorts             = mNumberOfPowerSources;
 
     if (mNumberOfPowerSources < 1) {
@@ -239,16 +239,8 @@ void GunnsElectIps::initialize(GunnsElectIpsConfigData       &configData,
                     "Number of power sources < 1.");
     }
 
-    /// - Declare temporary ports array.
-    int ports[mNumPorts];
-
-    /// - Set members of ports array.
-    for (int i = 0; i < mNumPorts; ++i) {
-        ports[i] = portsVector->at(i);
-    }
-
     /// - Call BasicLink::initialize to set up ports.
-    GunnsBasicLink::initialize(configData, inputData, networkLinks, ports);
+    GunnsBasicLink::initialize(configData, inputData, networkLinks, portsVector->data());
 
     // Initialize the Power Supply voltage values from the PotentialVector gunns which can
     // be initialized to a voltage at startup

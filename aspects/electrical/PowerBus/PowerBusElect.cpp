@@ -144,7 +144,7 @@ PowerBusElectInputData::PowerBusElectInputData(const PowerBusElectInputData& tha
 PowerBusElect::PowerBusElect()
 :
                         GunnsBasicLink(1),
-                        mLoad(0),
+                        mLoad(nullptr),
                         mLoadChangeTolerance(DBL_EPSILON),        // by how many mhos a load conductance has to change before it affects the GUNNS network
                         mNumLoads(0),                             // PowerBus should always have at least one load
                         mBusVoltage(0.0),
@@ -161,7 +161,7 @@ PowerBusElect::PowerBusElect()
                         mSelfSealing0(false),
                         mSealed(false)
 {
-    mPlug[0] = 0;
+    mPlug[0] = nullptr;
 }
 
 
@@ -290,7 +290,7 @@ void PowerBusElect::validateData(const PowerBusElectConfigData &configData,
     }
 
     //check for a null load pointer
-    if (0 == loads){
+    if (nullptr == loads){
         GUNNS_ERROR(TsInitializationException, "Invalid Initialization Data",
                 "Initialize:  Invalid pointer. **Loads is empty. ")
     }

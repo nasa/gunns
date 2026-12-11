@@ -75,7 +75,7 @@ class GunnsThermalPhaseChangeBatteryConfigData : public GunnsBasicLinkConfigData
         double mStructureCapacitance;   /**< (J/K)   trick_chkpnt_io(**) Thermal capacitance of non-phase changing structure. */
         /// @brief Default constructs this Thermal Phase Change Battery link configuration data.
         GunnsThermalPhaseChangeBatteryConfigData(const std::string& name                   = "",
-                                                 GunnsNodeList*     nodes                  = 0,
+                                                 GunnsNodeList*     nodes                  = nullptr,
                                                  const double       phaseChangeTemperature = 0.0,
                                                  const double       phaseChangeHeat        = 0.0,
                                                  const double       hotPhaseSpecificHeat   = 0.0,

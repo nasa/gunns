@@ -54,7 +54,7 @@ class SwitchElectConfigData: public GunnsBasicConductorConfigData {
 
     /// @brief Default SwitchElect Configuration Data Constructor
     SwitchElectConfigData(const std::string name = "Unnamed Link",
-            GunnsNodeList* nodes = 0,
+            GunnsNodeList* nodes = nullptr,
             const GunnsElectSwitchUtilConfigData& config = 0);
 
     /// @brief Default SwitchElect Configuration Data Destructor

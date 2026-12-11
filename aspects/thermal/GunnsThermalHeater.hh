@@ -54,9 +54,9 @@ class GunnsThermalHeaterConfigData: public GunnsThermalSourceConfigData
     public:
         /// @brief  Default constructs this Thermal Heater configuration data.
         GunnsThermalHeaterConfigData(const std::string& name = "unnamed heater",
-                                        GunnsNodeList* nodes =   0,
+                                        GunnsNodeList* nodes =   nullptr,
                                    const double tuningScalar = 1.0,
-              std::vector<double>* fluxDistributionFractions =   0);
+              std::vector<double>* fluxDistributionFractions =   nullptr);
 
         /// @brief  Default destructs this Thermal Heater configuration data.
         virtual ~GunnsThermalHeaterConfigData();

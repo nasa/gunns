@@ -130,7 +130,7 @@ GunnsElectPvRegConv::GunnsElectPvRegConv()
     mMalfVoltageBiasValue(0.0),
     mVoltageConvLimit(0.0),
     mVoltageConvEfficiency(0.0),
-    mArray(0),
+    mArray(nullptr),
     mVoltageSetpoint(0.0),
     mVoltageSetpointDelta(0.0),
     mPowered(false),

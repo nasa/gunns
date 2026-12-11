@@ -345,8 +345,10 @@ void ParseTool::parseLines(std::vector<std::string>& linesVector,
     /// - Open the file for parsing.
     openFile(theIfstream, fileName);
 
-    /// - Declare a temporary char array to hold the contents of a line.
-    char charLine[maxLineWidth];
+    /// - Declare a temporary char array to hold the contents of a line.  It is sized at least 1 so
+    ///   that it always holds a null-terminated string, even for an invalid maxLineWidth < 1, which
+    ///   getline() handles by setting failbit.
+    std::vector<char> charLine(static_cast<std::size_t>(std::max(1, maxLineWidth)), '\0');
 
     /// - Declare a line counter to report an error at a specific line.
     int lineCounter = 0;
@@ -358,7 +360,7 @@ void ParseTool::parseLines(std::vector<std::string>& linesVector,
         lineCounter++;
 
         /// - Extract a line from the ifstream into the charLine array.
-        theIfstream.getline(charLine, maxLineWidth);
+        theIfstream.getline(charLine.data(), maxLineWidth);
 
         /// - Make sure no errors were encountered from the getline() call.
         if (theIfstream.bad())
@@ -385,7 +387,7 @@ void ParseTool::parseLines(std::vector<std::string>& linesVector,
         }
 
         /// - Store the char array into a string for better functionality.
-        std::string line = charLine;
+        std::string line = charLine.data();
 
         /// - Trim the whitespace and remove the 'removeChar' from the line.
         line = trim(line, removeChars);

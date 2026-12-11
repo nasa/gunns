@@ -30,7 +30,7 @@ LIBRARY DEPENDENCY:
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 GunnsOptimMonteCarlo::GunnsOptimMonteCarlo(const std::string& name)
     :
-    mOptimizer(0),
+    mOptimizer(nullptr),
     mRunId(0),
     mName(name),
     mIsMaster(false),

@@ -34,7 +34,7 @@ GunnsNetworkBase::GunnsNetworkBase(const std::string& name, int numNodes, GunnsB
     netSuperNodesOffset(0),
     netJointIndex(-1),
     netNumLocalNodes(numNodes),
-    netSuperNetwork(0),
+    netSuperNetwork(nullptr),
     netMutex(),
     netMutexEnabled(false)
 {

@@ -60,13 +60,13 @@ class GunnsFluidShadowConfigData : public GunnsFluidPotentialConfigData
         /// @brief Default constructs this Fluid Shadow configuration data.
         GunnsFluidShadowConfigData(
                 const std::string&            name                 = "",
-                GunnsNodeList*                nodes                = 0,
+                GunnsNodeList*                nodes                = nullptr,
                 const double                  maxConductivity      = 0.0,
                 const double                  expansionScaleFactor = 0.0,
                 const int                     controlTarget        = 0,
                 GunnsFluidUtils::MixtureTypes inputMixtureType     = GunnsFluidUtils::MASS_FRACTION,
                 GunnsFluidUtils::MixtureTypes outputMixtureType    = GunnsFluidUtils::MASS_FRACTION,
-                PolyFluidConfigData*          externalConfig       = 0,
+                PolyFluidConfigData*          externalConfig       = nullptr,
                 FluidProperties::FluidType    convertToType        = FluidProperties::NO_FLUID);
 
         /// @brief Default destructs this Fluid Shadow configuration data.

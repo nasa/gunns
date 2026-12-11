@@ -147,8 +147,8 @@ GunnsFluidJumper::GunnsFluidJumper()
     mPreviousLeakRate(0.0),
     mLeakConductivity(0.0)
 {
-    mPlug[0] = 0;
-    mPlug[1] = 0;
+    mPlug[0] = nullptr;
+    mPlug[1] = nullptr;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

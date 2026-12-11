@@ -98,7 +98,7 @@ class GunnsFluidUtils
                                      const double  inTemperature,
                                      const double* inMassFractions,
                                      const int*    transformMap,
-                                     const double* inTcMoleFractions = 0);
+                                     const double* inTcMoleFractions = nullptr);
 
         /// @brief    Computes the fluid convective heat transfer coefficient.
         static double computeConvectiveHeatTransferCoefficient(const double     flowRate,

@@ -27,7 +27,7 @@ LIBRARY DEPENDENCY:
 GunnsFluidSuperNetwork::GunnsFluidSuperNetwork(const std::string& name)
     :
     GunnsSuperNetworkBase(name),
-    netNodes(0)
+    netNodes(nullptr)
 {
     // nothing to do
 }
@@ -65,7 +65,7 @@ void GunnsFluidSuperNetwork::freeNodes()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool GunnsFluidSuperNetwork::isNullNodes() const
 {
-    return (0 == netNodes);
+    return (nullptr == netNodes);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -84,7 +84,7 @@ void GunnsFluidSuperNetwork::initGroundNode()
         }
     }
 
-    netNodes[netNodeList.mNumNodes-1].initialize(mName + ".VACUUM", config, 0);
+    netNodes[netNodeList.mNumNodes-1].initialize(mName + ".VACUUM", config, nullptr);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -151,7 +151,7 @@ bool GunnsFluidSuperNetwork::compareFluidConfigs(const PolyFluidConfigData* conf
     }
 
     /// - Trace Compounds are optional, so fail if only one is present.
-    if ( (0 != config1->mTraceCompounds) xor (0 != config2->mTraceCompounds) ) {
+    if ( (nullptr != config1->mTraceCompounds) xor (nullptr != config2->mTraceCompounds) ) {
         return false;
     }
 

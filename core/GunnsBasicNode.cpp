@@ -59,8 +59,8 @@ GunnsBasicNode::GunnsBasicNode()
     mNetworkCapacitance       (0.0),
     mNetworkCapacitanceRequest(0.0),
     mScheduledOutflux         (0.0),
-    mIslandVector             (0),
-    mNetCapDeltaPotential     (0),
+    mIslandVector             (nullptr),
+    mNetCapDeltaPotential     (nullptr),
     mInitFlag                 (false)
 {
     // nothing to do
@@ -96,8 +96,8 @@ void GunnsBasicNode::initialize(const std::string& name, const double potential)
     mNetworkCapacitance        = 0.0;
     mNetworkCapacitanceRequest = 0.0;
     mScheduledOutflux          = 0.0;
-    mIslandVector              = 0;
-    mNetCapDeltaPotential      = 0;
+    mIslandVector              = nullptr;
+    mNetCapDeltaPotential      = nullptr;
     mInitFlag                  = false;
 }
 
@@ -113,7 +113,7 @@ void GunnsBasicNode::restart()
     mFluxThrough               = 0.0;
     mNetworkCapacitanceRequest = 0.0;
     mScheduledOutflux          = 0.0;
-    mIslandVector              = 0;
+    mIslandVector              = nullptr;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

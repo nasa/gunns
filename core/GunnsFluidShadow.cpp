@@ -133,20 +133,20 @@ GunnsFluidShadowInputData::~GunnsFluidShadowInputData()
 GunnsFluidShadow::GunnsFluidShadow()
     :
     GunnsFluidPotential (),
-    mTransformMap       (0),
+    mTransformMap       (nullptr),
     mShadowActiveControl(0),
     mControlTarget      (0),
     mShadowIsActive     (false),
     mFirstPassFlag      (false),
-    mExternalConfig     (0),
+    mExternalConfig     (nullptr),
     mInputMixtureType   (GunnsFluidUtils::MASS_FRACTION),
     mOutputMixtureType  (GunnsFluidUtils::MASS_FRACTION),
     mInputPressure      (0.0),
     mInputTemperature   (0.0),
-    mInputMixture       (0),
+    mInputMixture       (nullptr),
     mOutputPressure     (0.0),
     mOutputTemperature  (0.0),
-    mOutputMixture      (0)
+    mOutputMixture      (nullptr)
 {
     // nothing to do
 }
@@ -160,7 +160,7 @@ GunnsFluidShadow::~GunnsFluidShadow()
     TS_DELETE_ARRAY(mInputMixture);
     {
         delete [] mTransformMap;
-        mTransformMap = 0;
+        mTransformMap = nullptr;
     }
 }
 

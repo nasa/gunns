@@ -65,10 +65,10 @@ GunnsFluidIslandAnalyzer::GunnsFluidIslandAnalyzer(GunnsNodeList& nodeList)
     mNodeList             (nodeList),
     mAttachedNode         (0),
     mIslandSize           (0),
-    mIslandNodes          (0),
+    mIslandNodes          (nullptr),
     mIslandVolume         (0.0),
     mIslandMass           (0.0),
-    mIslandConstituentMass(0),
+    mIslandConstituentMass(nullptr),
     mIslandEnergy         (0.0),
     mHiPressure           (0.0),
     mHiPressureNode       (0),
@@ -78,15 +78,15 @@ GunnsFluidIslandAnalyzer::GunnsFluidIslandAnalyzer(GunnsNodeList& nodeList)
     mHiTemperatureNode    (0),
     mLoTemperature        (0.0),
     mLoTemperatureNode    (0),
-    mHiMoleFraction       (0),
-    mHiMoleFractionNode   (0),
-    mLoMoleFraction       (0),
-    mLoMoleFractionNode   (0),
-    mIslandTcMass         (0),
-    mHiTcMoleFraction     (0),
-    mHiTcMoleFractionNode (0),
-    mLoTcMoleFraction     (0),
-    mLoTcMoleFractionNode (0)
+    mHiMoleFraction       (nullptr),
+    mHiMoleFractionNode   (nullptr),
+    mLoMoleFraction       (nullptr),
+    mLoMoleFractionNode   (nullptr),
+    mIslandTcMass         (nullptr),
+    mHiTcMoleFraction     (nullptr),
+    mHiTcMoleFractionNode (nullptr),
+    mLoTcMoleFraction     (nullptr),
+    mLoTcMoleFractionNode (nullptr)
 {
     // nothing to do
 }
@@ -285,7 +285,7 @@ void GunnsFluidIslandAnalyzer::analyze()
     if (island) {
 
         /// - Store the number of nodes in the island.
-        mIslandSize = island->size();
+        mIslandSize = static_cast<int>(island->size());
 
         /// - Set search parameters to initial limits.
         mHiPressure        = -1.0E15;

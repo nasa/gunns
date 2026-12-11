@@ -146,7 +146,7 @@ const char* TsMemoryManager::tsAllocSpec(const std::string type, const std::stri
                                 // other items in linked list, use the prev full name + "_LIST<prev number+1>"
                                     int prevnum = atoi(baseName.substr(findit+5).c_str());
                                     char numstr[21];
-                                    sprintf(numstr, "%d", prevnum+1);
+                                    snprintf(numstr, sizeof(numstr), "%d", prevnum+1);
                                     tsName = baseName.substr(0,findit) + "_LIST" + numstr;
                                     //fprintf(stderr, "       LINKED LIST %s\n", numstr); //DEBUG
                                 }

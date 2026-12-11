@@ -272,7 +272,7 @@ inline void GunnsSuperNetworkBase::stepSpottersPost(const double timeStep __attr
 inline void GunnsSuperNetworkBase::empty()
 {
     netNodeList.mNumNodes = 0;
-    netNodeList.mNodes = 0;
+    netNodeList.mNodes = nullptr;
     freeNodes();
     mSubnets.clear();
 }

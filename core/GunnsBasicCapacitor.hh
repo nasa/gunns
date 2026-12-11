@@ -47,7 +47,7 @@ class GunnsBasicCapacitorConfigData : public GunnsBasicLinkConfigData
     public:
         /// @brief Default constructs this Basic Capacitor configuration data.
         GunnsBasicCapacitorConfigData(const std::string& name         = "",
-                                      GunnsNodeList*     nodes        = 0);
+                                      GunnsNodeList*     nodes        = nullptr);
 
         /// @brief Default destructs this Basic Capacitor configuration data.
         virtual ~GunnsBasicCapacitorConfigData();

@@ -46,7 +46,7 @@ class GunnsFluidFlowControllerConfigData : public GunnsFluidConductorConfigData
         bool   mEnableReverseControl;   /**< (--) trick_chkpnt_io(**) Flag to enable control in reverse flow direction. */
         /// @brief    Default constructs this Flow Controller configuration data.
         GunnsFluidFlowControllerConfigData(const std::string& name                   = "",
-                                           GunnsNodeList*     nodes                  = 0,
+                                           GunnsNodeList*     nodes                  = nullptr,
                                            const double       maxConductivity        = 0.0,
                                            const double       expansionScaleFactor   = 0.0,
                                            const double       filterProportionalGain = 0.0,

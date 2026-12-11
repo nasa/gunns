@@ -73,7 +73,7 @@ struct GunnsOptimMonteCarloConstraint
         /// @param[in] addressX (--) The X independent variable into the constraint function.
         /// @param[in] addressY (--) The optional Y independent variable into the constraint function.
         /// @brief  Custom constructor for this constraint.
-        GunnsOptimMonteCarloConstraint(TsApproximation* function, const double* addressX, const double* addressY = 0)
+        GunnsOptimMonteCarloConstraint(TsApproximation* function, const double* addressX, const double* addressY = nullptr)
             : mAddressX(addressX), mAddressY(addressY), mFunction(function) {;}
         /// @returns double (--) The result of the constraint function for the current input values.
         /// @brief  Computes and returns the constraint function Z = f(X, Y);
@@ -101,7 +101,7 @@ struct GunnsOptimMonteCarloInput
         /// @param[out] state (--) Model variable to be updated with the constraint value.
         /// @brief  Sets the given variable equal to the sum of the constraint functions.
         /// @details  If there are no constraints, this doesn't change the state argument.
-        void applyConstraints(double* state = 0) const {
+        void applyConstraints(double* state = nullptr) const {
             double output = 0.0;
             for (unsigned int i=0; i<mConstraints.size(); ++i) {
                 output += mConstraints.at(i)->evaluate();

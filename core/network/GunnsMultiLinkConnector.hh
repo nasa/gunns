@@ -71,7 +71,7 @@ class GunnsMultiLinkConnectorInputData : public GunnsNetworkSpotterInputData
         int             mPort; /**< (--) trick_chkpnt_io(**) The link's port number to connect. */
         int             mNode; /**< (--) trick_chkpnt_io(**) The joint network node number to connect to. */
         /// @brief  Default constructs this GUNNS Multiple Links Connector Spotter input data.
-        GunnsMultiLinkConnectorInputData(      GunnsBasicLink* link = 0,
+        GunnsMultiLinkConnectorInputData(      GunnsBasicLink* link = nullptr,
                                          const int             port = 0,
                                          const int             node = 0);
         /// @brief  Default destructs this GUNNS Multiple Links Connector Spotter input data.

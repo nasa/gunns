@@ -48,7 +48,7 @@ const double GunnsFluidNode::mErrorThreshold = 1.0E-11;
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 GunnsFluidNode::GunnsFluidNode()
     :
-    mFluidConfig         (0),
+    mFluidConfig         (nullptr),
     mNumFluidTypes       (0),
     mContent             (),
     mInflow              (),

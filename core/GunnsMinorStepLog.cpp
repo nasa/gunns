@@ -217,7 +217,7 @@ GunnsMinorStepLog::GunnsMinorStepLog()
     mSize(0),
     mHeadIndex(0),
     mNumValidSteps(0),
-    mLinks(0),
+    mLinks(nullptr),
     mLogHeader(""),
     mFilename("")
 {

@@ -27,8 +27,8 @@ LIBRARY DEPENDENCY:
 GunnsFluidFlowOrchestrator::GunnsFluidFlowOrchestrator(const int& numLinks, const int& numNodes)
     :
     GunnsBasicFlowOrchestrator(numLinks, numNodes),
-    mLinkStates(0),
-    mNodeStates(0),
+    mLinkStates(nullptr),
+    mNodeStates(nullptr),
     mNumIncompleteLinks(0)
 {
     // nothing to do
@@ -40,9 +40,9 @@ GunnsFluidFlowOrchestrator::GunnsFluidFlowOrchestrator(const int& numLinks, cons
 GunnsFluidFlowOrchestrator::~GunnsFluidFlowOrchestrator()
 {
     delete [] mNodeStates;
-    mNodeStates = 0;
+    mNodeStates = nullptr;
     delete [] mLinkStates;
-    mLinkStates = 0;
+    mLinkStates = nullptr;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -42,13 +42,13 @@ class TsOutOfBoundsException: public TsBaseException
         ///         root cause.
         TsOutOfBoundsException(const std::string& message = "",
                                const std::string& thrower = "",
-                               const std::string& cause   = "") throw ();
+                               const std::string& cause   = "") noexcept;
         /// @brief  Copy constructs this exception.
-        TsOutOfBoundsException(const TsOutOfBoundsException &that) throw ();
+        TsOutOfBoundsException(const TsOutOfBoundsException &that) noexcept;
         /// @brief  Default destructs this exception.
-        virtual ~TsOutOfBoundsException() throw ();
+        virtual ~TsOutOfBoundsException() noexcept;
         /// @brief  Assigns this exception.
-        TsOutOfBoundsException& operator =(const TsOutOfBoundsException& that) throw ();
+        TsOutOfBoundsException& operator =(const TsOutOfBoundsException& that) noexcept;
 };
 
 /// @}

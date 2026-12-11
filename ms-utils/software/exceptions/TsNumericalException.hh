@@ -41,13 +41,13 @@ class TsNumericalException: public TsBaseException
         ///         root cause.
         TsNumericalException(const std::string& message = "",
                              const std::string& thrower = "",
-                             const std::string& cause   = "") throw ();
+                             const std::string& cause   = "") noexcept;
         /// @brief  Copy constructs this exception.
-        TsNumericalException(const TsNumericalException &that) throw ();
+        TsNumericalException(const TsNumericalException &that) noexcept;
         /// @brief  Default destructs this exception.
-        virtual ~TsNumericalException() throw ();
+        virtual ~TsNumericalException() noexcept;
         /// @brief  Assigns this exception.
-        TsNumericalException& operator =(const TsNumericalException& that) throw ();
+        TsNumericalException& operator =(const TsNumericalException& that) noexcept;
 };
 
 /// @}

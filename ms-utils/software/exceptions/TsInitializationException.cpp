@@ -23,7 +23,7 @@ LIBRARY DEPENDENCY:
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 TsInitializationException::TsInitializationException(const std::string& message,
                                                      const std::string& thrower,
-                                                     const std::string& cause) throw ()
+                                                     const std::string& cause) noexcept
     :
     TsBaseException("TsInitializationException", message, thrower, cause)
 {
@@ -35,7 +35,7 @@ TsInitializationException::TsInitializationException(const std::string& message,
 ///
 /// @details    Copy constructs this initialization exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsInitializationException::TsInitializationException(const TsInitializationException& that) throw ()
+TsInitializationException::TsInitializationException(const TsInitializationException& that) noexcept
     :
     TsBaseException(that)
 {
@@ -45,7 +45,7 @@ TsInitializationException::TsInitializationException(const TsInitializationExcep
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @details    Default destructs this initialization exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsInitializationException::~TsInitializationException() throw ()
+TsInitializationException::~TsInitializationException() noexcept
 {
     // nothing to do
 }
@@ -57,7 +57,7 @@ TsInitializationException::~TsInitializationException() throw ()
 ///
 /// @details    Assigns this initialization exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsInitializationException& TsInitializationException::operator =(const TsInitializationException& that) throw ()
+TsInitializationException& TsInitializationException::operator =(const TsInitializationException& that) noexcept
 {
     if (this != &that) {
         this->TsBaseException::operator=(that);

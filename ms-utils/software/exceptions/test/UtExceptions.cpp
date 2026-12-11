@@ -27,14 +27,14 @@
  ( ((Jeff Wilson) (L3) (May 2008) (CxTF)) )
  ***************************************************************************************************/
 
-#include "TsConfigurationException.hh"
-#include "TsHsException.hh"
-#include "TsInitializationException.hh"
-#include "TsInvalidStateException.hh"
-#include "TsNumericalException.hh"
-#include "TsOutOfBoundsException.hh"
-#include "TsParseException.hh"
-#include "TsUnknownException.hh"
+#include "software/exceptions/TsConfigurationException.hh"
+#include "software/exceptions/TsHsException.hh"
+#include "software/exceptions/TsInitializationException.hh"
+#include "software/exceptions/TsInvalidStateException.hh"
+#include "software/exceptions/TsNumericalException.hh"
+#include "software/exceptions/TsOutOfBoundsException.hh"
+#include "software/exceptions/TsParseException.hh"
+#include "software/exceptions/TsUnknownException.hh"
 #include "UtExceptions.hh"
 
 /**
@@ -57,7 +57,7 @@ void UtExceptions::tearDown()
     // nothing to do
 }
 
-void UtExceptions::getException(int flag) throw (TsBaseException)
+void UtExceptions::getException(int flag)
 {
     std::string mesg;
     std::string mesg2;

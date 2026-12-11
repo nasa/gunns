@@ -23,7 +23,7 @@ LIBRARY DEPENDENCY:
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 TsInvalidStateException::TsInvalidStateException(const std::string& message,
                                                  const std::string& thrower,
-                                                 const std::string& cause) throw ()
+                                                 const std::string& cause) noexcept
     :
     TsBaseException("TsInvalidStateException", message, thrower, cause)
 {
@@ -35,7 +35,7 @@ TsInvalidStateException::TsInvalidStateException(const std::string& message,
 ///
 /// @details    Copy constructs this invalid state exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsInvalidStateException::TsInvalidStateException(const TsInvalidStateException& that) throw ()
+TsInvalidStateException::TsInvalidStateException(const TsInvalidStateException& that) noexcept
     :
     TsBaseException(that)
 {
@@ -45,7 +45,7 @@ TsInvalidStateException::TsInvalidStateException(const TsInvalidStateException& 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @details    Default destructs this invalid state exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsInvalidStateException::~TsInvalidStateException() throw ()
+TsInvalidStateException::~TsInvalidStateException() noexcept
 {
     // nothing to do
 }
@@ -57,7 +57,7 @@ TsInvalidStateException::~TsInvalidStateException() throw ()
 ///
 /// @details    Assigns this invalid state exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsInvalidStateException& TsInvalidStateException::operator =(const TsInvalidStateException& that) throw ()
+TsInvalidStateException& TsInvalidStateException::operator =(const TsInvalidStateException& that) noexcept
 {
     if (this != &that) {
         this->TsBaseException::operator=(that);

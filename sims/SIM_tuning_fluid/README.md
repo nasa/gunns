@@ -1,6 +1,11 @@
 # Tuning Fluid Tutorial
-<ins>Note: This turotial assume you have already cloned and built Trick and have a basic understanding of trick sim objects.</ins>
+## <ins>Prerequisites</ins>
+This tutorial assumes
+- You have already cloned and built Trick.
+- Have a basic understanding of Trick sim objects.
+- You have set the GUNNS_HOME evironment variable.
 
+## <ins>Introduction</ins>
 The purpose of this tutorial is for the user (i.e. you) to walkthrough various fluid tuning techniques using an applicable GUNNS link. This tutorial is split up into the following phases<br>
 - Phase 1 - Tuning Fluid Conductors
     - Part a - Tune several in series [GunnsFluidConductor](https://github.com/nasa/gunns/wiki/GunnsFluidConductor)

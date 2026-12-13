@@ -8,12 +8,6 @@
 // Needed for H&S multithreading
 #include "../S_modules/ChildThreadHandler.sm"
 
-// // Needed for sim bus multithreading
-// #include "thread_safe_bus/thread_map.sm"
-
-// // Simbus sim object
-// #include "thread_safe_bus/simbus_simobj.sm"
-
 // Default system classes
 #include "sim_objects/default_trick_sys.sm"
 

@@ -58,23 +58,12 @@ The goal of this phase is to walkthrough how to tune the mass flow rate of any G
     - $\color{red}{\text{Are all valve positions locked to fully open?}}$<br>No. Locking valves to fully open is typically only needed when tuning pressure sensitive valves (i.e. Phase 2). For now it is enough for you to verify that the position is set to 1.0 (i.e. fully open) for the O2ManualIsolationVlv and O2LineIsolationVlv.
 
 #### **Step 3 - Decide on Desired Mass Flow Rate and Desired Presure Drops**
-<!-- - To recap, heres what we currently have
-    - $T_{\text{initial}} = 293.15\text{K} = 68\text{F}$
-    - $P_{\text{initial}} = 13789.52\text{kPa} = 2000\text{psi} $ -->
 - We will choose a desired mass flow rate of 0.0025kg/sec through both fluid conductors.
 - We also need to decide on the desired pressure drops, so that we know what pressure value to constrain each node to. For example, this picture below shows a desired pressure drop of 2.5 psi from node1 to node2. Also a desired pressure drop of 7.5 psi from node2 to node0. 
 ![v](images/Phase1_PartA/Phase1_PartA_GenericEclssPcsFluid_Incomplete_GUNNS_Drawing_ExpectedValues.png)
 
 #### **Step 4 - Reduce to one Fluid Conductor**
 - We know our desired net pressure drop from node1 to node0 is 10 psi with the same mass flowrate through both conductors. Therefore, we will reduce our two in series fluid conductors to one equivalent fluid conductor. The conductance, $G_{Eq}$, of this one equivalent fluid conductor will be given to us automatically after we tune it to our desired mass flowrate of 0.0025kg/sec.
-
-
-<!-- Therefore, the only unknown variables we have left are the conductances of our two fluid conductors.
-However, the conductances of both conductors is uknown.
-
-will reduce our two in series fluid conductors to one equivalent fluid conductor.  -->
-
-<!-- Rather than tuning the O2ManualIsolationVlv and O2LineIsolationVlv independently, we will save time by tuning their combined effect as one equivalent fluid conductor. As you may have noticed, the pressure drop across O2ManualIsolationVlv is $1/4$ of the pressure drop across the O2LineIsolationVlv. In other words we will reduce our two in series fluid conductors to one fluid conductor and tune just that one fluid conductor. Mathematically this looks like the following -->
 
 #### **Step 5 - Constrain Pressure at Nodes, then Tune Mass FlowRate**
 - This network shown below contains spare GUNNS links for testing. For now, all we really care about are the two spare potentials.

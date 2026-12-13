@@ -3,8 +3,7 @@
 #
 # List of all GunnsDraw network drawings that are to be exported at build time:
 GUNNSDRAWINGS := \
- $(GUNNS_HOME)/sims/networks/tuning_fluid/eclss/fluid/GenericEclssPcsFluid.xml \
- $(GUNNS_HOME)/sims/networks/tuning_fluid/eclss/fluid/GenericEclssCabinFluid.xml
+ $(GUNNS_HOME)/sims/networks/tuning_fluid/eclss/fluid/Phase1_PartA_Incomplete/GenericEclssPcsFluid.xml
 ####################################################################################################
 # Don't touch the rest of this...
 # Make a list of network class headers from the drawing files.  Note this requires that the exported

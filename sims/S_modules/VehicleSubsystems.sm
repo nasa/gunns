@@ -1,17 +1,14 @@
 /* @copyright Copyright 2024 United States Government as represented by the Administrator of the
               National Aeronautics and Space Administration.  All Rights Reserved. */
 
-##include "sims/networks/tuning_fluid/eclss/fluid/GenericEclssPcsFluid.hh"
-##include "sims/networks/tuning_fluid/eclss/fluid/GenericEclssCabinFluid.hh"
+##include "sims/networks/tuning_fluid/eclss/fluid/Phase1_PartA_Incomplete/GenericEclssPcsFluid.hh"
 
 class GenericEclss {
     public:
         GenericEclssPcsFluid      pcsFluid;       /**< (--) Generic ECLSS PCS fluid aspect. */
-        GenericEclssCabinFluid    cabinFluid;     /**< (--) Generic ECLSS CABIN fluid aspect. */
         GenericEclss(const std::string& name)
             :
-            pcsFluid(name + ".pcsFluid"),
-            cabinFluid(name + ".cabinFluid") {;}
+            pcsFluid(name + ".pcsFluid") {;}
         virtual ~GenericEclss() {;}
 
     private:
@@ -41,12 +38,10 @@ class VehicleSubsystemsSimObject : public Trick::SimObject
             /*---------------------------------- Initialization ------------------------------*/
             // ECLSS
             ("initialization")                     eclss.pcsFluid.initialize();
-            ("initialization")                     eclss.cabinFluid.initialize();
 
             /*---------------------------------- Scheduled Jobs ------------------------------*/
             // ECLSS
             CthreadEclss   (ECLSS_RATE,   "scheduled") eclss.pcsFluid.update(ECLSS_RATE);
-            CthreadEclss   (ECLSS_RATE,   "scheduled") eclss.cabinFluid.update(ECLSS_RATE);
         }
         virtual ~VehicleSubsystemsSimObject() {;}
 

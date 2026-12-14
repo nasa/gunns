@@ -107,10 +107,9 @@ The goal of this phase is to walkthrough how to tune the mass flow rate of any G
 #### **Step 6 - Expand Back to Two Fluid Conductors**
 - Now that we know our $G_{Eq} \approx 6.791\text{E}^{-7}\text{m}^2$, we may solve for our two uknown conductances, $G_{\text{O2ManualIsolationVlv}}$ and $G_{\text{O2LineIsolationVlv}}$. 
 - First, put $G_{\text{O2ManualIsolationVlv}}$ in terms of $G_{\text{O2LineIsolationVlv}}$.
-<table>
-  <tr>
-    <td width="180"></td>
-    <td>
+
+<div style="padding-left: 100px;">
+
 Recall the GunnsFluidConductor flow equation:
 
 $$
@@ -118,35 +117,39 @@ $$
 $$
 
 Same mass flow rate through both fluid conductors:
+
 $$
 \dot{m}_{\text{O2ManualIsolationVlv}} = \dot{m}_{\text{O2LineIsolationVlv}}
 $$
 
 Assume approximately equal average densities:
+
 $$
 G_{\text{O2ManualIsolationVlv}} \sqrt{\Delta P_{\text{O2ManualIsolationVlv}}}  = G_{\text{O2LineIsolationVlv}} \sqrt{\Delta P_{\text{O2LineIsolationVlv}}}
 $$
 
 Substitute values:
+
 $$
 G_{\text{O2ManualIsolationVlv}} \sqrt{2.5}  = G_{\text{O2LineIsolationVlv}} \sqrt{{7.5}}
 $$
 
 Simplify:
+
 $$ 
 G_{\text{O2ManualIsolationVlv}} = G_{\text{O2LineIsolationVlv}} \sqrt{{3}}
 $$
+
 $$ 
 G_{\text{O2ManualIsolationVlv}} = 1.732 G_{\text{O2LineIsolationVlv}}
 $$
-  </tr>
-</table>
+
+</div>
 
 - Second, lets solve for $G_{\text{O2LineIsolationVlv}}$ in terms of $G_{Eq}$.
-<table>
-  <tr>
-    <td width="180"></td>
-    <td>
+
+<div style="padding-left: 100px;">
+
 Recall the in series conductance equation
 
 $$
@@ -154,31 +157,34 @@ G_{Eq} = \frac{1}{\sqrt{\frac{1}{G_{\text{O2ManualIsolationVlv}}^2} + \frac{1}{G
 $$
 
 Create like terms on right side
+
 $$
 G_{Eq} = \frac{1}{\sqrt{\frac{1}{\left(1.732G_{\text{O2LineIsolationVlv}}\right)^2} + \frac{1}{G_\text{O2LineIsolationVlv}^2}}}
 $$
 
 Simplify
+
 $$
 G_{\text{O2LineIsolationVlv}} = \frac{1}{0.866}G_{Eq}
 $$
 
 Substitute values
+
 $$
 G_{\text{O2LineIsolationVlv}} = \frac{6.791\text{E}^{-7}\text{m}^2}{0.866}
 $$
+
 $$
 G_{\text{O2LineIsolationVlv}} \approx 7.842\text{E}^{-7}\text{m}^2
 $$
-  </tr>
-</table>
+
+</div>
 
 
 - Third, lets solve for $G_{\text{O2ManualIsolationVlv}}$.
-<table>
-  <tr>
-    <td width="180"></td>
-    <td>
+
+<div style="padding-left: 100px;">
+
 Recall our previous equation
 
 $$
@@ -186,6 +192,7 @@ G_{\text{O2ManualIsolationVlv}} = 1.732 G_{\text{O2LineIsolationVlv}}
 $$
 
 Substitute values
+
 $$
 G_{\text{O2ManualIsolationVlv}} = (1.732)(7.842\text{E}^{-7}\text{m}^2)
 $$
@@ -193,8 +200,9 @@ $$
 $$
 G_{\text{O2ManualIsolationVlv}} \approx 1.358\text{E}^{-6}\text{m}^2
 $$
-</tr>
-</table>
+
+</div>
+
 
 #### **Step 7 - Write solved Conductances into GUNNS Fluid Circuit Drawing**
 - First, open our GUNNS fluid circuit drawing `/Phase1_PartA_Incomplete/GenericEclssPcsFluid.xml`

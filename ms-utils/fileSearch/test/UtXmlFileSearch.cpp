@@ -4,7 +4,7 @@
 
  LIBRARY DEPENDENCY:
  (
-    (XmlFileSearch.o)
+    (fileSearch/XmlFileSearch.o)
  )
  PROGRAMMERS:
  (

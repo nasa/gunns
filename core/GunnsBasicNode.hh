@@ -377,7 +377,7 @@ class GunnsBasicNode
 /// @code
 ///           LIBRARY DEPENDENCY:
 ///               ((simulation/hs/TsHsMsg.o)
-///                (software/exceptions/TsInitializtionException.o))
+///                (software/exceptions/TsInitializationException.o))
 ///           ...
 ///           #include "core/GunnsMacros.hh"
 ///           #include "software/exceptions/TsInitializationException.hh"

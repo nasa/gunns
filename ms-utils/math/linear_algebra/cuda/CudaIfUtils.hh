@@ -29,7 +29,7 @@ ASSUMPTIONS AND LIMITATIONS:
 - (TBD)
 
 LIBRARY_DEPENDENCY:
-- ((math/linear_algebra/CudaIfUtils.o))
+- ((math/linear_algebra/cuda/CudaIfUtils.o))
 
 PROGRAMMERS:
 - (((Jason Harvey) (CACI) (Initial) (2018-10))

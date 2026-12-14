@@ -5,7 +5,7 @@
  LIBRARY DEPENDENCY:
  (
      (TsHsStringMngr.o)
-     (TsHsMsg.o)
+     (simulation/hs/TsHsMsg.o)
  )
  *******************************************************************************/
 #include <iostream>

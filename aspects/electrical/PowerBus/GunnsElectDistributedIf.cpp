@@ -9,7 +9,7 @@ LIBRARY DEPENDENCY:
     ((core/GunnsBasicLink.o)
      (software/exceptions/TsInitializationException.o)
      (software/exceptions/TsOutOfBoundsException.o)
-     (interop/GunnsElectDistributed2WayBus.o))
+     (interop/Distributed2WayBusElect.o))
 */
 
 #include "GunnsElectDistributedIf.hh"

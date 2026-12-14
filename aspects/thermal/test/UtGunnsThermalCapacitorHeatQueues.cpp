@@ -3,7 +3,7 @@
            National Aeronautics and Space Administration.  All Rights Reserved.
 
 LIBRARY DEPENDENCY:
- ((core/GunnsThermalCapacitorHeatQueues.o))
+ ((aspects/thermal/GunnsThermalCapacitorHeatQueues.o))
 ***************************************************************************************************/
 
 #include "software/exceptions/TsInitializationException.hh"

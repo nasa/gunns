@@ -3,7 +3,7 @@
            National Aeronautics and Space Administration.  All Rights Reserved.
 
 LIBRARY DEPENDENCY:
-  ((aspects/electrical/TripLogic/GunnsElectPvRegTrips.o))
+  ((aspects/electrical/SolarArray/GunnsElectPvRegTrips.o))
 */
 
 #include <iostream>

@@ -3,7 +3,7 @@
            National Aeronautics and Space Administration.  All Rights Reserved.
 
 LIBRARY DEPENDENCY:
- ((aspects/dynamics/GunnsDynUtilsFactory.o))
+ ((aspects/dynamics/GunnsDynUtils.o))
 */
 
 #include "software/exceptions/TsOutOfBoundsException.hh"

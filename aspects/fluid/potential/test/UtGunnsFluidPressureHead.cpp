@@ -3,7 +3,7 @@
            National Aeronautics and Space Administration.  All Rights Reserved.
 
 LIBRARY DEPENDENCY:
- ((core/GunnsFluidPressureHead.o))
+ ((aspects/fluid/potential/GunnsFluidPressureHead.o))
 */
 
 #include "software/exceptions/TsInitializationException.hh"

@@ -8,7 +8,7 @@ PURPOSE:
 LIBRARY DEPENDENCY:
 (
     (TsHsStringMngr.o)
-    (TSHsMsg.o)
+    (simulation/hs/TsHsMsg.o)
     (simulation/hs/TsHsMsgFilter.o)
     (simulation/hs/TsHsMsgStdFilter.o)
 )

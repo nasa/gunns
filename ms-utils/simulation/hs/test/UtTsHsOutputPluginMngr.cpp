@@ -5,8 +5,8 @@
 LIBRARY DEPENDENCY:
 (
     (TsHsStringPlugin.o)
-    (TsHsOutputPlugin.o)
-    (TsHsPluginConfig.o)
+    (simulation/hs/TsHsOutputPlugin.o)
+    (simulation/hs/TsHsPluginConfig.o)
 )
 *******************************************************************************/
 

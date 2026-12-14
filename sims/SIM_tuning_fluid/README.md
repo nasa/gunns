@@ -97,7 +97,7 @@ The goal of this phase is to walkthrough how to tune the mass flow rate of any G
 - Fourth, tune the mass flow rate to $2.5\text{E}^{-3}\text{kg/s}$
     - Set mTuneMassFlow of O2ManualIsolationVlv to 0.0025
     - Set mTuneMassFlow ot O2ManualIsolationVlv to GunnsFluidUtils::MASS
-    - By now you should see O2ManualIsolationVlv have a mFlowRate value of $2.5\text{E}^{-3}\text{kg/s}$. Furthermore, the mMaxConductivity automatically updated to $ \approx 6.791\text{E}^{-7}\text{m}^2$. This is the mass flowrate and conductivity of the one equivalent fluid conductor we reduced down to.  <br>(Note: We used O2ManualIsolationVlv as our temporary one equivalent fluid conductor, but could have used a different fluid conductor.)
+    - By now you should see O2ManualIsolationVlv have a mFlowRate value of $2.5\text{E}^{-3}\text{kg/s}$. Furthermore, the mMaxConductivity automatically updated to $\approx 6.791\text{E}^{-7}\text{m}^2$. This is the mass flowrate and conductivity of the one equivalent fluid conductor we reduced down to.  <br>(Note: We used O2ManualIsolationVlv as our temporary one equivalent fluid conductor, but could have used a different fluid conductor.)
 <p align="center">
   <img src="images/Phase1_PartA/Phase1_PartA_GenericEclssPcsFluid_Incomplete_GUNNS_Drawing_AFTER_TuningO2ManualIsolationVlv10psi.png" alt="v" width="800">
 </p>

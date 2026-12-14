@@ -1,24 +1,26 @@
 # Tuning Fluid Tutorial
 ## <ins>Prerequisites</ins>
 This tutorial assumes
+- You have set the follwing environment variables:
+    - GUNNS_HOME
+    - TRICK_HOME
 - You have already cloned and built Trick.
 - Have a basic understanding of Trick sim objects.
-- You have set the GUNNS_HOME evironment variable.
 
 ## <ins>Introduction</ins>
 The purpose of this tutorial is for the user (i.e. you) to walkthrough various fluid tuning techniques using an applicable GUNNS link. This tutorial is split up into the following phases<br>
 - Phase 1 - Tuning Fluid Conductors
-    - Part a - Tune several in series [GunnsFluidConductor](https://github.com/nasa/gunns/wiki/GunnsFluidConductor)
+    - Part A - Tune several in series [GunnsFluidConductor](https://github.com/nasa/gunns/wiki/GunnsFluidConductor)
 - Phase 2 - Tuning Pressure-Sensitive Valves
-    - Part a - Tune two in series (i.e. Two Stage Regulator) [GunnsFluidRegulatorValve](https://github.com/nasa/gunns/wiki/GunnsFluidRegulatorValve)
-    - Part b - Tune a single [GunnsFluidCheckValve](https://github.com/nasa/gunns/wiki/GunnsFluidCheckValve)
-    - Part c - Tune a single [GunnsFluidReliefValve](https://github.com/nasa/gunns/wiki/GunnsFluidReliefValve)
+    - Part A - Tune two in series (i.e. Two Stage Regulator) [GunnsFluidRegulatorValve](https://github.com/nasa/gunns/wiki/GunnsFluidRegulatorValve)
+    - Part B - Tune a single [GunnsFluidCheckValve](https://github.com/nasa/gunns/wiki/GunnsFluidCheckValve)
+    - Part C - Tune a single [GunnsFluidReliefValve](https://github.com/nasa/gunns/wiki/GunnsFluidReliefValve)
 - Phase 3 - Tuning Pumps & Fans
-    - Part a - Tune a single [GunnsGasFan](https://github.com/nasa/gunns/wiki/GunnsGasFan)
-    - Part b - Tune two [GunnsGasFan](https://github.com/nasa/gunns/wiki/GunnsGasFan) in parallel
+    - Part A - Tune a single [GunnsGasFan](https://github.com/nasa/gunns/wiki/GunnsGasFan)
+    - Part B - Tune two [GunnsGasFan](https://github.com/nasa/gunns/wiki/GunnsGasFan) in parallel
 - Phase 4 - Tuning Thermal
-    - Part a - Tune a single [GunnsFluidCondensingHxSeparator](https://github.com/nasa/gunns/wiki/GunnsFluidCondensingHxSeparator)
-    - Part b - Tune a single [GunnsFluidValve](https://github.com/nasa/gunns/wiki/GunnsFluidValve)
+    - Part A - Tune a single [GunnsFluidCondensingHxSeparator](https://github.com/nasa/gunns/wiki/GunnsFluidCondensingHxSeparator)
+    - Part B - Tune a single [GunnsFluidValve](https://github.com/nasa/gunns/wiki/GunnsFluidValve)
 
 As you complete each phase, you will get closer to completing a generic Environmental Control and Life Support Subsystem (ECLSS). If you immediately want to learn how to implement a specific tuning technique, you may skip to that specific phase.<br>
 Before proceeding further it would be useful to briefly read these sections on general tuning advice
@@ -103,49 +105,96 @@ The goal of this phase is to walkthrough how to tune the mass flow rate of any G
 - Terminate sim using the Trick panel and close Trick View.
 
 #### **Step 6 - Expand Back to Two Fluid Conductors**
-- Now that we know our $G_{Eq} \approx 6.791E^{-7}\text{m}^2$, we may solve for our two uknown conductances, $G_{\text{O2ManualIsolationVlv}}$ and $G_{\text{O2LineIsolationVlv}}$. 
+- Now that we know our $G_{Eq} \approx 6.791\text{E}^{-7}\text{m}^2$, we may solve for our two uknown conductances, $G_{\text{O2ManualIsolationVlv}}$ and $G_{\text{O2LineIsolationVlv}}$. 
 - First, put $G_{\text{O2ManualIsolationVlv}}$ in terms of $G_{\text{O2LineIsolationVlv}}$.
+<table>
+  <tr>
+    <td width="180"></td>
+    <td>
+Recall the GunnsFluidConductor flow equation:
+
 $$
-\begin{aligned}
-        &\text{Recall the GunnsFluidConductor flow equation} \\
-\dot{m} &= G \sqrt{\Delta P \rho_{avg}} \\
-        &\text{Same mass flow rate through both fluid conductors} \\
-\dot{m}_{\text{O2ManualIsolationVlv}} &= \dot{m}_{\text{O2LineIsolationVlv}} \\ 
-        &\text{Approximately equal average density for both fluid conductors} \\
-G_{\text{O2ManualIsolationVlv}} \sqrt{\Delta P_{\text{O2ManualIsolationVlv}}}  &= G_{\text{O2LineIsolationVlv}} \sqrt{\Delta P_{\text{O2LineIsolationVlv}}} \\
-        &\text{Substitute values} \\
-G_{\text{O2ManualIsolationVlv}} \sqrt{2.5}  &= G_{\text{O2LineIsolationVlv}} \sqrt{{7.5}} \\
-        &\text{Simplify} \\
-G_{\text{O2ManualIsolationVlv}} &= G_{\text{O2LineIsolationVlv}} \sqrt{{3}} \\
-G_{\text{O2ManualIsolationVlv}} &= 1.732 G_{\text{O2LineIsolationVlv}} \\
-\end{aligned}
+\dot{m} = G \sqrt{\Delta P \rho_{avg}}
 $$
+
+Same mass flow rate through both fluid conductors:
+$$
+\dot{m}_{\text{O2ManualIsolationVlv}} = \dot{m}_{\text{O2LineIsolationVlv}}
+$$
+
+Assume approximately equal average densities:
+$$
+G_{\text{O2ManualIsolationVlv}} \sqrt{\Delta P_{\text{O2ManualIsolationVlv}}}  = G_{\text{O2LineIsolationVlv}} \sqrt{\Delta P_{\text{O2LineIsolationVlv}}}
+$$
+
+Substitute values:
+$$
+G_{\text{O2ManualIsolationVlv}} \sqrt{2.5}  = G_{\text{O2LineIsolationVlv}} \sqrt{{7.5}}
+$$
+
+Simplify:
+$$ 
+G_{\text{O2ManualIsolationVlv}} = G_{\text{O2LineIsolationVlv}} \sqrt{{3}}
+$$
+$$ 
+G_{\text{O2ManualIsolationVlv}} = 1.732 G_{\text{O2LineIsolationVlv}}
+$$
+  </tr>
+</table>
 
 - Second, lets solve for $G_{\text{O2LineIsolationVlv}}$ in terms of $G_{Eq}$.
+<table>
+  <tr>
+    <td width="180"></td>
+    <td>
+Recall the in series conductance equation
+
 $$
-\begin{aligned}
-        &\text{Recall the in series conductance equation} \\
-G_{Eq} &= \frac{1}{\sqrt{\frac{1}{G_{\text{O2ManualIsolationVlv}}^2} + \frac{1}{G_\text{O2LineIsolationVlv}^2}}} \\
-        &\text{Create like terms on right side} \\
-G_{Eq} &= \frac{1}{\sqrt{\frac{1}{\left(1.732G_{\text{O2LineIsolationVlv}}\right)^2} + \frac{1}{G_\text{O2LineIsolationVlv}^2}}} \\
-        &\text{Simplify} \\
-G_{\text{O2LineIsolationVlv}} &= \frac{1}{0.866}G_{Eq} \\
-        &\text{Substitute values} \\
-G_{\text{O2LineIsolationVlv}} &= \frac{6.791E^{-7}\text{m}^2}{0.866} \\
-G_{\text{O2LineIsolationVlv}} &\approx 7.842E^{-7}\text{m}^2 \\
-\end{aligned}
+G_{Eq} = \frac{1}{\sqrt{\frac{1}{G_{\text{O2ManualIsolationVlv}}^2} + \frac{1}{G_\text{O2LineIsolationVlv}^2}}}
 $$
 
+Create like terms on right side
+$$
+G_{Eq} = \frac{1}{\sqrt{\frac{1}{\left(1.732G_{\text{O2LineIsolationVlv}}\right)^2} + \frac{1}{G_\text{O2LineIsolationVlv}^2}}}
+$$
+
+Simplify
+$$
+G_{\text{O2LineIsolationVlv}} = \frac{1}{0.866}G_{Eq}
+$$
+
+Substitute values
+$$
+G_{\text{O2LineIsolationVlv}} = \frac{6.791\text{E}^{-7}\text{m}^2}{0.866}
+$$
+$$
+G_{\text{O2LineIsolationVlv}} \approx 7.842\text{E}^{-7}\text{m}^2
+$$
+  </tr>
+</table>
+
+
 - Third, lets solve for $G_{\text{O2ManualIsolationVlv}}$.
+<table>
+  <tr>
+    <td width="180"></td>
+    <td>
+Recall our previous equation
+
 $$
-\begin{aligned}
-        &\text{Recall our previous equation} \\
-G_{\text{O2ManualIsolationVlv}} &= 1.732 G_{\text{O2LineIsolationVlv}} \\
-        &\text{Substitute values} \\
-G_{\text{O2ManualIsolationVlv}} &= (1.732)(7.842E^{-7}\text{m}^2) \\
-G_{\text{O2ManualIsolationVlv}} &\approx 1.358E^{-6}\text{m}^2 \\
-\end{aligned}
+G_{\text{O2ManualIsolationVlv}} = 1.732 G_{\text{O2LineIsolationVlv}}
 $$
+
+Substitute values
+$$
+G_{\text{O2ManualIsolationVlv}} = (1.732)(7.842\text{E}^{-7}\text{m}^2)
+$$
+
+$$
+G_{\text{O2ManualIsolationVlv}} \approx 1.358\text{E}^{-6}\text{m}^2
+$$
+</tr>
+</table>
 
 #### **Step 7 - Write solved Conductances into GUNNS Fluid Circuit Drawing**
 - First, open our GUNNS fluid circuit drawing `/Phase1_PartA_Incomplete/GenericEclssPcsFluid.xml`
@@ -172,10 +221,10 @@ $$
 </p>
 
 #### Final Thoughts
-- Upon running the sim you will notice that our intial mass flowrate across both fluid conductors is $\approx 0.024\text{kg/sec}$, rather than $0.025\text{kg/sec}$. This is primarily due us rounding and only using the first four significant digits in $G_{\text{O2ManualIsolationVlv}}$ and $G_{\text{LineIsolationVlv}}$.
-- As mentioned in Step 6, O2ManualIsolationVlv and O2LineIsolationVlv have approximately (within 1%) the same average density, $\rho_{avg}$. However, increasing your desired potential drops or increasing your absolute pressures at the nodes may cause an increase in the difference bewteen the average density across O2ManualIsolationVlv and average density across LineIsolationVlv. In this scenario it would be more accurate to use the average density of both fluid conductors in Step 6.
-- A pressure drop of 2.5psi across O2ManualIsolationVlv and 7.5psi across LineIsolationVlv was chosen in Step 3 to demonstrate a more thorough example. This in turn caused us to create two new (i.e. node2Pressure and node0Pressure) initial fluid states in our drawing. This is fine for our example, however, as we increase the number of nodes and desired expected pressure drops, we may bloat our fluid network drawing with many initial fluid states. Therefore, we could have instead used the same pressure drop of 5psi across both fluid conductors and have $G_{\text{O2ManualIsolationVlv}} = G_{\text{LineIsolationVlv}}$, which would eliminate the need for the node2Pressure initial fluid state. Or, also consider that in a more complicated GUNNS fluid network, there will typically be other GUNNS links that drive the system and will therefore not require specific intiial pressure drops at the start of the sim.
-- For a completed example, feel free to use the `/Phase1_PartA_Complete/GenericEclssPcsFluid.xml` GUNNS fluid drawing.
+- Upon running the sim you will notice that our intial mass flowrate across both fluid conductors is $\approx 0.024\text{kg/sec}$, rather than $0.025\text{kg/sec}$. This is primarily due to only using the first four significant digits in the Step 6 calculations and only using the first four significant digits of $G_{\text{Eq}}$, $G_{\text{O2ManualIsolationVlv}}$ and $G_{\text{LineIsolationVlv}}$ in the GUNNS drawing. To get closer to the $0.025\text{kg/sec}$ value, you may increase your precision.
+- As mentioned in Step 6, O2ManualIsolationVlv and O2LineIsolationVlv have approximately (within 1%) the same average density, $\rho_{avg}$. However, increasing your desired potential drops or increasing your absolute pressures at the nodes may cause an increase in the difference bewteen the average density across O2ManualIsolationVlv and average density across LineIsolationVlv. In this scenario it would be more accurate to include the average density of both fluid conductors in Step 6.
+- A pressure drop of 2.5psi across O2ManualIsolationVlv and 7.5psi across LineIsolationVlv was chosen in Step 3 to demonstrate a more thorough example. This in turn caused us to create two new (i.e. node2Pressure and node0Pressure) initial fluid states in our drawing. This is fine for our example, however, as we increase the number of nodes and desired expected pressure drops, we may bloat our fluid network drawing with many initial fluid states. Therefore, we could have instead used the same pressure drop of 5psi across both fluid conductors and have $G_{\text{O2ManualIsolationVlv}} = G_{\text{LineIsolationVlv}}$, which would eliminate the need for the node2Pressure initial fluid state. Or, also consider that in a more complicated GUNNS fluid network, there will typically be other GUNNS links that drive the system and may therefore not require specific intiial pressure drops at the start of the sim.
+- For a completed example of this tutorial section (i.e. Tune several in series GunnsFluidConductor), feel free to use the `/Phase1_PartA_Complete/GenericEclssPcsFluid.xml` GUNNS fluid drawing.
 
 ## <ins>Phase 2 - Tuning Pressure-Sensitive Valves</ins>
 For background information review this section, [Fluid Aspect Course 5.4: Tuning Pressure-Sensitive Valves](https://github.com/nasa/gunns/wiki/Fluid_Aspect_Course_5_4).

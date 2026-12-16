@@ -147,6 +147,12 @@ $$
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Recall the in series conductance equation
 
 $$
+G_{\text{Eq}} = \frac{1}{\sqrt{\frac{1}{G_{\text{1}}^2} + \frac{1}{G_\text{2}^2} + \text{...} + \frac{1}{G_{\text{n}}^2}}}
+$$
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Replace variables
+
+$$
 G_{\text{Eq}} = \frac{1}{\sqrt{\frac{1}{G_{\text{O2ManualIsolationVlv}}^2} + \frac{1}{G_\text{O2LineIsolationVlv}^2}}}
 $$
 

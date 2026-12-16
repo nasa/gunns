@@ -49,8 +49,8 @@ The goal of this phase is to walkthrough how to tune the mass flow rate of any G
 #### **Step 2 - Removing External Effects**
 - First, use draw.io to open `/Phase1_PartA_Incomplete/GenericEclssPcsFluid.xml`, you should see this GUNNS fluid drawing, ![v](images/Phase1_PartA/Phase1_PartA_GenericEclssPcsFluid_Incomplete_GUNNS_Drawing.png)
 - Second, go through this checklist to remove all external effects that may interfere with our tuning.
-    - $\color{red}{\text{Does this drawing have any aspect (i.e. fluid, electric, thermal) interfaces via simbus?}}$ <br>None! There are no icds needed for this part of the tutorial.
-    - $\color{red}{\text{Are all thermal and mixture effects turned off?}}$<br>    Yes! We maintain a constant and controlled temperature by zeroing heat transfer coeeficients. We turn off mixture effects by maintaining the same constituents throughout the lifetime of the sim. As a sanity check, do the following:
+    1. $\color{red}{\text{Does this drawing have any aspect (i.e. fluid, electric, thermal) interfaces via simbus?}}$ <br>No. This drawing does not exchange data with another drawing via simbus.
+    2. $\color{red}{\text{Are all thermal and mixture effects turned off?}}$<br>    Yes. We maintain a constant and controlled temperature by zeroing heat transfer coeeficients. We turn off mixture effects by maintaining the same constituents throughout the lifetime of the sim. As a sanity check, do the following:
         - Verify thermal effects for O2ManualIsolationVlv and O2LineIsolationVlv are turned off by zeroing the following variables
             - thermalLength
             - thermalDiameter
@@ -60,9 +60,9 @@ The goal of this phase is to walkthrough how to tune the mass flow rate of any G
             - shellRadius
             - biasHeatFlux
         - Verify the initial fluid state temperature is the same for all nodes and capacitive links (i.e. O2Tank, vol0, vol1). This ensures there is no thermal difference across different nodes. Because we only have one fluid state, fluidO2Tank, we by default have the same temperature across the system.
-        - Verify the initial fluid state constituents are the same for all nodes and capacitive links. Because we only have one fluid state, fluidO2Tank, we by default have the same constituents across the system. Our fluid is made up of only one constituent, GUNNS_O2_REAL_GAS. The reason our Oxygen non-ideal gas has mass fraction of 1.0 is because it makes up 100% of our fluid.
-    - $\color{red}{\text{Are all centrifugal fans/pumps replaced with GunnsFluidPotential?}}$<br>This does not apply to the current drawing because we do not have any fans.
-    - $\color{red}{\text{Are all valve positions locked to fully open?}}$<br>No. Locking valves to fully open is typically only needed when tuning pressure sensitive valves (i.e. Phase 2). For now it is enough for you to verify that the position is set to 1.0 (i.e. fully open) for the O2ManualIsolationVlv and O2LineIsolationVlv.
+        - Verify the initial fluid state constituents are the same for all nodes and capacitive links. Because we only have one fluid state, fluidO2Tank, we by default have the same constituents across the system. Our fluid is made up of only one constituent, GUNNS_O2_REAL_GAS. The Oxygen non-ideal gas makes up 100% of the fluid, therefore it has mass fraction 1.0.
+    3. $\color{red}{\text{Are all centrifugal fans/pumps replaced with GunnsFluidPotential?}}$<br>This does not apply to the current drawing because we do not have any fans.
+    4. $\color{red}{\text{Are all valve positions locked to fully open?}}$<br>No. Locking valves to fully open is typically only needed when tuning pressure sensitive valves (i.e. Phase 2). For now it is enough for you to verify that the position is set to 1.0 (i.e. fully open) for the O2ManualIsolationVlv and O2LineIsolationVlv.
 
 #### **Step 3 - Decide on Desired Mass Flow Rate and Desired Presure Drops**
 - We will choose a desired mass flow rate of $2.5\text{E}^{-3}\text{kg/s}$ through both fluid conductors.
@@ -97,7 +97,7 @@ The goal of this phase is to walkthrough how to tune the mass flow rate of any G
 - Fourth, tune the mass flow rate to $2.5\text{E}^{-3}\text{kg/s}$
     - Set mTuneMassFlow of O2ManualIsolationVlv to 0.0025
     - Set mTuneMassFlow ot O2ManualIsolationVlv to GunnsFluidUtils::MASS
-    - By now you should see O2ManualIsolationVlv have a mFlowRate value of $2.5\text{E}^{-3}\text{kg/s}$. Furthermore, the mMaxConductivity automatically updated to $\approx 6.791\text{E}^{-7}\text{m}^2$. This is the mass flowrate and conductivity of the one equivalent fluid conductor we reduced down to.  <br>(Note: We used O2ManualIsolationVlv as our temporary one equivalent fluid conductor, but could have used a different fluid conductor.)
+    - By now you should see O2ManualIsolationVlv have a mFlowRate value of $2.5\text{E}^{-3}\text{kg/s}$. Furthermore, the mMaxConductivity automatically updated to $G_{\text{Eq}} \approx 6.791\text{E}^{-7}\text{m}^2$. This is the mass flowrate and conductivity of the one equivalent fluid conductor we reduced down to.  <br>(Note: We used O2ManualIsolationVlv as our temporary one equivalent fluid conductor, but could have used a different fluid conductor.)
 <p align="center">
   <img src="images/Phase1_PartA/Phase1_PartA_GenericEclssPcsFluid_Incomplete_GUNNS_Drawing_AFTER_TuningO2ManualIsolationVlv10psi.png" alt="v" width="800">
 </p>
@@ -206,7 +206,7 @@ $$
 
 - Fourth, save the changes, then cleanup any potential lingering files, `make clean`
 - Fifth, build the sim, `trick-CP`
-- Sixth, run the sim, `./S_main_Linux_8.5_x86_64.exe RUN_phase1_partA/input.py`<br>As you see, the mass flowrate (kg/sec) through our two fluid conductors decreases to zero at the exact same time our pressures (kPa) on all three nodes equalize.
+- Sixth, run the sim, `./S_main_Linux_8.5_x86_64.exe RUN_phase1_partA/input.py`<br>As you see, the initial $2.5\text{E}^{-3}\text{kg/s}$ mass flowrate through our two fluid conductors decreases to zero at the same time the pressures $\text{(kPa)}$ on all three nodes equalize.
 <p align="center">
   <img src="images/Phase1_PartA/Phase1_PartA_GenericEclssPcsFluid_Incomplete_GUNNS_Drawing_FINAL_MassFlowrates.png" alt="v" width="700">
 </p>
@@ -214,11 +214,11 @@ $$
   <img src="images/Phase1_PartA/Phase1_PartA_GenericEclssPcsFluid_Incomplete_GUNNS_Drawing_FINAL_Pressures.png" alt="v" width="700">
 </p>
 
-#### Final Thoughts
-- Upon running the sim you will notice that our intial mass flowrate across both fluid conductors is $\approx 2.4\text{E}^{-3}\text{kg/s}$, rather than $2.5\text{E}^{-3}\text{kg/s}$. This is primarily due to only using the first four significant digits in the Step 6 calculations and only using the first four significant digits of $G_{\text{Eq}}$, $G_{\text{O2ManualIsolationVlv}}$ and $G_{\text{LineIsolationVlv}}$ in the GUNNS drawing. To get closer to the $2.5\text{E}^{-3}\text{kg/s}$ value, you may increase your precision.
+#### **Final Thoughts**
+- We only used the first four significant digits in the Step 6 calculations and only used the first four significant digits of $G_{\text{O2ManualIsolationVlv}}$ and $G_{\text{LineIsolationVlv}}$ in the GUNNS drawing. You may need more or less precision depending on your use case.
 - As mentioned in Step 6, O2ManualIsolationVlv and O2LineIsolationVlv have approximately (within 1%) the same average density, $\rho_{\text{avg}}$. However, increasing your desired potential drops or increasing your absolute pressures at the nodes may cause an increase in the difference bewteen the average density across O2ManualIsolationVlv and average density across LineIsolationVlv. In this scenario it would be more accurate to include the average density of both fluid conductors in Step 6.
-- A pressure drop of $2.5\text{psi}$ across O2ManualIsolationVlv and $7.5\text{psi}$ across LineIsolationVlv was chosen in Step 3 to demonstrate a more thorough example. This in turn caused us to create two new (i.e. node2Pressure and node0Pressure) initial fluid states in our drawing. This is fine for our example, however, as we increase the number of nodes and desired expected pressure drops, we may bloat our fluid network drawing with many initial fluid states. Therefore, we could have instead used the same pressure drop of $5\text{psi}$ across both fluid conductors and have $G_{\text{O2ManualIsolationVlv}} = G_{\text{LineIsolationVlv}}$, which would eliminate the need for the node2Pressure initial fluid state. Or, also consider that in a more complicated GUNNS fluid network, there will typically be other GUNNS links that drive the system and may therefore not require specific intiial pressure drops at the start of the sim.
-- For a completed example of this tutorial section (i.e. Tune several in series GunnsFluidConductor), feel free to use the `/Phase1_PartA_Complete/GenericEclssPcsFluid.xml` GUNNS fluid drawing.
+- A pressure drop of $2.5\text{psi}$ across O2ManualIsolationVlv and $7.5\text{psi}$ across LineIsolationVlv was chosen in Step 3 to demonstrate a more thorough example. This in turn caused us to create two new (i.e. node2Pressure and node0Pressure) initial fluid states in our drawing. This is fine for our example, however, as we increase the number of nodes and desired expected pressure drops, we may bloat our fluid network drawing with many initial fluid states. Therefore, we could have instead used the same pressure drop of $5\text{psi}$ across both fluid conductors and have $G_{\text{O2ManualIsolationVlv}} = G_{\text{LineIsolationVlv}}$, which would eliminate the need for the node2Pressure initial fluid state. Or, also consider that in a more complicated GUNNS fluid network, there will typically be other GUNNS links that also drive the system, therefore we may not need to create different initial fluid states (i.e. with different pressures) for every node.
+- For a completed example of this tutorial section (i.e. "Tune several in series GunnsFluidConductor"), feel free to use the `/Phase1_PartA_Complete/GenericEclssPcsFluid.xml` GUNNS fluid drawing.
 
 ## <ins>Phase 2 - Tuning Pressure-Sensitive Valves</ins>
 For background information review this section, [Fluid Aspect Course 5.4: Tuning Pressure-Sensitive Valves](https://github.com/nasa/gunns/wiki/Fluid_Aspect_Course_5_4).

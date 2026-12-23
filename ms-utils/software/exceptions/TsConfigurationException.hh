@@ -39,13 +39,13 @@ class TsConfigurationException: public TsBaseException
         ///         root cause.
         TsConfigurationException(const std::string& message = "",
                                  const std::string& thrower = "",
-                                 const std::string& cause   = "") throw ();
+                                 const std::string& cause   = "") noexcept;
         /// @brief  Copy constructs this exception.
-        TsConfigurationException(const TsConfigurationException &that) throw ();
+        TsConfigurationException(const TsConfigurationException &that) noexcept;
         /// @brief  Default destructs this exception.
-        virtual ~TsConfigurationException() throw ();
+        virtual ~TsConfigurationException() noexcept;
         /// @brief  Assigns this exception.
-        TsConfigurationException& operator =(const TsConfigurationException& that) throw ();
+        TsConfigurationException& operator =(const TsConfigurationException& that) noexcept;
 };
 
 /// @}

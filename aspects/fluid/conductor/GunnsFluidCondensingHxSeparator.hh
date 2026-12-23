@@ -58,7 +58,7 @@ class GunnsFluidCondensingHxSeparatorConfigData: public GunnsFluidCondensingHxCo
         double mWsEvaporationCoeff;  /**< (kg/s/kPa)        trick_chkpnt_io(**) Water separator evaporation coefficient             */
         /// @brief  Default constructs this Condensing Heat Exchanger & Separator configuration data.
         GunnsFluidCondensingHxSeparatorConfigData(const std::string& name                = "",
-                                                  GunnsNodeList*     nodes               = 0,
+                                                  GunnsNodeList*     nodes               = nullptr,
                                                   const double       maxConductivity     = 0.0,
                                                   const int          hxNumSegments       = 0,
                                                   const double       hxDryHtc            = 0.0,

@@ -84,7 +84,7 @@ GunnsFluidHeatExchangerInputData::GunnsFluidHeatExchangerInputData(
     GunnsFluidConductorInputData(malfBlockageFlag, malfBlockageValue),
     mHeatTransferCoefficient(heatTransferCoefficient),
     mInitialSegmentTemperature(initialSegmentTemperature),
-    mSegmentHtcOverrides(0),
+    mSegmentHtcOverrides(nullptr),
     mTemperatureOverride(0.0)
 {
     // nothing to do
@@ -126,13 +126,13 @@ GunnsFluidHeatExchanger::GunnsFluidHeatExchanger()
     GunnsFluidConductor(),
     mMalfHxDegradeFlag(false),
     mMalfHxDegradeValue(0.0),
-    mMalfSegDegradeFlag(0),
-    mMalfSegDegradeValue(0),
+    mMalfSegDegradeFlag(nullptr),
+    mMalfSegDegradeValue(nullptr),
     mNumSegs(0),
-    mSegHtcDefault(0),
-    mSegHtc(0),
-    mSegTemperature(0),
-    mSegEnergyGain(0),
+    mSegHtcDefault(nullptr),
+    mSegHtc(nullptr),
+    mSegTemperature(nullptr),
+    mSegEnergyGain(nullptr),
     mTotalEnergyGain(0.0),
     mDeltaTemperature(0.0),
     mTemperatureOverride(0.0)

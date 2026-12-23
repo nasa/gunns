@@ -19,8 +19,8 @@
 TsLinearInterpolator::TsLinearInterpolator()
     :
     TsApproximation(),
-    mX(0),
-    mZ(0),
+    mX(nullptr),
+    mZ(nullptr),
     mM(0),
     mI(0)
 {
@@ -46,8 +46,8 @@ TsLinearInterpolator::TsLinearInterpolator(const double* x,   const double* z,  
                                            const std::string &name)
         :
         TsApproximation(),
-        mX(0),
-        mZ(0),
+        mX(nullptr),
+        mZ(nullptr),
         mM(n),
         mI(0)
 {
@@ -71,10 +71,10 @@ void TsLinearInterpolator::cleanup()
 {
     {
         delete [] mX;
-        mX = 0;
+        mX = nullptr;
     } {
         delete [] mZ;
-        mZ = 0;
+        mZ = nullptr;
     }
 }
 
@@ -93,7 +93,7 @@ void TsLinearInterpolator::validateOrdered(const int n, const double x[])
                         "Invalid Input Argument", "independent variable (x) array length (n) < 2.");
 
     /// - Throw a TsInitializationException exception on null pointer to independent variable (x) array.
-    TS_GENERIC_IF_ERREX((0 == x), TsInitializationException,
+    TS_GENERIC_IF_ERREX((nullptr == x), TsInitializationException,
                         "Invalid Input Argument", "null pointer to independent variable (x) array.");
 
     for (int i = 0; i < (n - 2); ++i) {
@@ -134,7 +134,7 @@ void TsLinearInterpolator::init(const double *x, const double *z, const int n,
     validateOrdered(n, x);
 
     /// - Throw a TsInitializationException exception on null pointer to dependent variable (z) array.
-    TS_GENERIC_IF_ERREX((0 == z), TsInitializationException,
+    TS_GENERIC_IF_ERREX((nullptr == z), TsInitializationException,
                         "Invalid Input Argument", "null pointer to dependent variable (z) array.");
 
     mM = n;

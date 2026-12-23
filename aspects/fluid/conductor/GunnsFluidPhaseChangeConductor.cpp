@@ -117,8 +117,8 @@ GunnsFluidPhaseChangeConductor::GunnsFluidPhaseChangeConductor()
     GunnsFluidConductor(),
     mLiquidType(FluidProperties::NO_FLUID),
     mGasType(FluidProperties::NO_FLUID),
-    mLiquidFluid(0),
-    mGasFluid(0),
+    mLiquidFluid(nullptr),
+    mGasFluid(nullptr),
     mEfficiency(0.0),
     mWallHeatFlux(0.0),
     mWallTemperature(0.0)

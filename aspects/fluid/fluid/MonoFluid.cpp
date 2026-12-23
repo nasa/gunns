@@ -93,7 +93,7 @@ MonoFluid::MonoFluid()
     mFlowRate(0.0),
     mMass(0.0),
     mMole(0.0),
-    mProperties(0)
+    mProperties(nullptr)
 {
     // nothing to do
 }
@@ -184,7 +184,7 @@ void MonoFluid::initialize(const FluidProperties* properties, const MonoFluidInp
 void MonoFluid::validate()
 {
     /// - Throw  exception if null pointer to properties.
-     if (0 == mProperties) {
+     if (nullptr == mProperties) {
          TS_HS_EXCEPTION(TS_HS_ERROR, "GUNNS", "Null pointer to predefined fluid properties.",
                          TsInitializationException, "Invalid Configuration Data", "MonoFluid");
     }

@@ -48,7 +48,7 @@ TsHsMsgQueueNode::TsHsMsgQueueNode() :
     mText(),
     mMet(),
     mTimestamp(0L),
-    mNext(0)
+    mNext(nullptr)
 {
 }
 
@@ -56,10 +56,10 @@ TsHsMsgQueueNode::TsHsMsgQueueNode() :
 /// @details   Default constructor.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 TsHsMsgQueue::TsHsMsgQueue(void) :
-    mAllocation(0),
+    mAllocation(nullptr),
     mAllocatedSize(0),
-    mTail(0),
-    mHead(0),
+    mTail(nullptr),
+    mHead(nullptr),
     mMutex(),
     mBlocking(false),
     mTryLockFailures(0),
@@ -74,10 +74,10 @@ TsHsMsgQueue::TsHsMsgQueue(void) :
 /// @param[in] blocking (--) True if user is willing to allow insertMsg to block.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 TsHsMsgQueue::TsHsMsgQueue(int size, bool blocking) :
-    mAllocation(0),
+    mAllocation(nullptr),
     mAllocatedSize(0),
-    mTail(0),
-    mHead(0),
+    mTail(nullptr),
+    mHead(nullptr),
     mMutex(),
     mBlocking(blocking),
     mTryLockFailures(0),
@@ -112,13 +112,13 @@ int TsHsMsgQueue::getCapacity() const
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 int TsHsMsgQueue::getSize() const
 {
-    if (mHead == 0 || mTail == 0 || mAllocatedSize == 0)
+    if ( (nullptr == mHead) || (nullptr == mTail) || (0 == mAllocatedSize) )
        return 0;
 
     if (mHead <= mTail)
-       return mTail-mHead;
+       return static_cast<int>(mTail-mHead);
     else
-       return mAllocatedSize - (mHead-mTail);
+       return mAllocatedSize - static_cast<int>(mHead-mTail);
 }
 
 
@@ -306,10 +306,10 @@ void TsHsMsgQueue::reallocQueue(int size)
     temp_queue.clone(*this);
 
     // Transform the original queue into a new queue, preserving most of the non-pointer fields.
-    mAllocation      = 0;
+    mAllocation      = nullptr;
     mAllocatedSize   = 0;
-    mTail            = 0;
-    mHead            = 0;
+    mTail            = nullptr;
+    mHead            = nullptr;
     allocQueue(size);
 
     //cout << "reallocating queue physical size= " << mAllocatedSize << endl;

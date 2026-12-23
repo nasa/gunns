@@ -136,8 +136,8 @@ GunnsFluidFireSource::GunnsFluidFireSource()
     mFlowO2(0.0),
     mFlowCO2(0.0),
     mFlowH2O(0.0),
-    mTraceCompoundRates(0),
-    mTraceCompoundMassRates(0),
+    mTraceCompoundRates(nullptr),
+    mTraceCompoundMassRates(nullptr),
     mFireMinReqO2(0)
 {
     // nothing to do

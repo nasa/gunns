@@ -51,7 +51,7 @@ PROGRAMMERS:
 bool TsHsMsg::mEnabled = true;
 
 // Static variable used to retrive subsys string based on SimObject::id
-std::vector<const char*> SubSysStringVector(20, static_cast<const char*>(0) );
+std::vector<const char*> SubSysStringVector(20, static_cast<const char*>(nullptr) );
 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -76,7 +76,7 @@ void tsHsRegisterSubsys(const int id, const char* subsys)
     try {
          //std::cout << id << " " << subsys << " " << SubSysStringVector.size() << std::endl;
          if(id >= static_cast<int>(SubSysStringVector.size())) {
-            SubSysStringVector.resize(id+10, static_cast<const char*>(0) );
+            SubSysStringVector.resize(id+10, static_cast<const char*>(nullptr) );
          }
          SubSysStringVector.at(id) = subsys;
     } catch (...) {
@@ -133,7 +133,7 @@ std::string tsStackTrace()
     char** stackStrings = backtrace_symbols(array, size);
 
     // We're out of memory, so just get a message out in a way that most likely to succeed.
-    if (0 == stackStrings) {
+    if (nullptr == stackStrings) {
         std::cerr << "malloc failed in function tsStackTrace()" << std::endl;
         return ("");
     }
@@ -146,9 +146,9 @@ std::string tsStackTrace()
 
     // Skip the first stack frame, it points here
     for (int i = 1; i < size; ++i) {
-        char* mangledName = 0;
-        char* offsetBegin = 0;
-        char* offsetEnd   = 0;
+        char* mangledName = nullptr;
+        char* offsetBegin = nullptr;
+        char* offsetEnd   = nullptr;
 
         // Find parentheses and +address offset surrounding mangled name
         for (char *p = stackStrings[i]; *p; ++p) {
@@ -168,9 +168,9 @@ std::string tsStackTrace()
             *offsetBegin++  = '\0';
             *offsetEnd++    = '\0';
             int status;
-            char* realName  = abi::__cxa_demangle(mangledName, 0, 0, &status);
+            char* realName  = abi::__cxa_demangle(mangledName, nullptr, nullptr, &status);
             // if demangling is successful, output the demangled function name
-            if (0 == status && 0 != realName) {
+            if (0 == status && nullptr != realName) {
                 if (0 == std::string(realName).compare("Trick::JobData::call()")) {
                     // quit at Trick task call
                     free(realName);
@@ -316,7 +316,7 @@ void TsHsMsg::send(const std::string& file, unsigned line, const std::string& fu
 {
     // Note tsGlobalHsMngr can be 0 when running unit tests because some unit tests code calls the
     // HS macro w/o creating a HS sim object. Ignore such requests.
-    if (!mEnabled  || tsGlobalHsMngr == 0)
+    if (!mEnabled  || tsGlobalHsMngr == nullptr)
         return;
 
 #ifdef no_TRICK_ENV
@@ -340,7 +340,7 @@ void TsHsMsg::send(const std::string& file, unsigned line, const std::string& fu
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void TsHsMsg::send(const std::string& file, unsigned line, const std::string& function, const std::string& mtext)
 {
-    if (!mEnabled  || tsGlobalHsMngr == 0)
+    if (!mEnabled  || tsGlobalHsMngr == nullptr)
         return;
 
     setMessageText(mtext);
@@ -358,7 +358,7 @@ void TsHsMsg::send(const std::string& file, unsigned line, const std::string& fu
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void tsHsSendMsgFileLine(const std::string& file, unsigned line, const std::string& function, const TsHsMsg & msg)
 {
-    if (!TsHsMsg::isEnabled() || tsGlobalHsMngr == 0)
+    if (!TsHsMsg::isEnabled() || tsGlobalHsMngr == nullptr)
         return;
 
     std::string mtext = msg.getMessageText();
@@ -385,7 +385,7 @@ void tsHsSendMsgFileLine(const std::string& file, unsigned line, const std::stri
 void tsHsSendMsgFileLine(const std::string& file, unsigned line, const std::string& function,
         TS_HS_MSG_TYPE severity, const std::string& subsys, const std::string& mtext)
 {
-    if (!TsHsMsg::isEnabled() || tsGlobalHsMngr == 0)
+    if (!TsHsMsg::isEnabled() || tsGlobalHsMngr == nullptr)
         return;
 
 #ifdef no_TRICK_ENV

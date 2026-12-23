@@ -64,14 +64,14 @@ void XmlFileSearch::searchDirectory(
 
     DIR *dir = opendir(fileDirectory);
     /// - Throw an exception if directory is null.
-    if(0 == dir)
+    if(nullptr == dir)
     {
         TS_HS_EXCEPTION(TS_HS_ERROR, TS_HS_GENERIC, "Invalid Initialization Data", TsInitializationException,
             "Xml File Search: Unable to load file, check file, file existence, ect.", fileDirectory);
     }
 
     dirent *dirEntry = readdir(dir);
-    while(dirEntry != 0)
+    while(dirEntry != nullptr)
     {
         if(DT_REG == dirEntry->d_type)
         {
@@ -116,10 +116,9 @@ std::string XmlFileSearch::obtainExt(
     std::string ext = "";
 
     //Finds the last period character of the file name
-    if((pathName.compare(".")) != static_cast<int>(std::string::npos))
+    const std::string::size_type period = pathName.find_last_of(".");
+    if (std::string::npos != period)
     {
-        int period = pathName.find_last_of(".");
-
         //Use  + 1 so will not include the period.
         ext = pathName.substr(period + 1);
     }

@@ -41,8 +41,8 @@ PROGRAMMERS:
 ///           exceptions will be useful to ensuring that the code will not break if error conditions
 ///           arise and that error conditions are handled appropriately when they do occur.
 ///
-///           Note that there are several empty "throw" statements: throw(). This means that the
-///           methods are not allowed to throw exceptions. Therefore, if an exception occurs in
+///           Note that several methods are declared noexcept. This means that the methods are
+///           not allowed to throw exceptions. Therefore, if an exception occurs in
 ///           those methods, execution will cease. This is  desired since the exception framework
 ///           defined here is specifically designed to log issues. If it dies, we need to know why
 ///           and fix it before running the sim.
@@ -81,31 +81,31 @@ class TsBaseException: public std::exception
         TsBaseException(const std::string& name    = "",
                         const std::string& message = "",
                         const std::string& thrower = "",
-                        const std::string& cause   = "") throw ();
+                        const std::string& cause   = "") noexcept;
         /// @brief  Copy constructs this exception.
-        TsBaseException(const TsBaseException &that) throw ();
+        TsBaseException(const TsBaseException &that) noexcept;
         /// @brief  Default destructs this exception.
-        virtual ~TsBaseException() throw ();
+        virtual ~TsBaseException() noexcept;
         /// @brief  Assigns this exception.
-        TsBaseException& operator =(const TsBaseException& that) throw ();
+        TsBaseException& operator =(const TsBaseException& that) noexcept;
         /// @brief  Gets the concatenated attributes of this exception.
-        virtual const char* what() const throw();
+        virtual const char* what() const noexcept;
         /// @brief  Gets the name of this exception.
-        std::string getName() const throw ();
+        std::string getName() const noexcept;
         /// @brief  Gets the description or sub-type of this exception.
-        std::string getMessage() const throw ();
+        std::string getMessage() const noexcept;
         /// @brief  Gets the name of the thrower (class, object or function) of this exception.
-        std::string getThrowingEntityName() const throw ();
+        std::string getThrowingEntityName() const noexcept;
         /// @brief  Gets the root cause of this exception.
-        std::string getCause() const throw ();
+        std::string getCause() const noexcept;
         /// @brief  Gets the attributes of this exception.
-        std::string toString() const throw ();
+        std::string toString() const noexcept;
         /// @brief  Sets the description or sub-type of this exception.
-        void setMessage(const std::string& message) throw ();
+        void setMessage(const std::string& message) noexcept;
         /// @brief  Sets the name of the thrower (class, object or function) of this exception.
-        void setThrowingEntityName(const std::string& throwerName) throw ();
+        void setThrowingEntityName(const std::string& throwerName) noexcept;
         /// @brief  Sets the root cause of this exception.
-        void setCause(const std::string& rootCause) throw ();
+        void setCause(const std::string& rootCause) noexcept;
     protected:
         /// @brief  The name of this exception.
         std::string mName;
@@ -126,7 +126,7 @@ class TsBaseException: public std::exception
 ///
 /// @details    Gets the string containing the name of this exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-inline std::string TsBaseException::getName() const throw ()
+inline std::string TsBaseException::getName() const noexcept
 {
     return mName;
 }
@@ -136,7 +136,7 @@ inline std::string TsBaseException::getName() const throw ()
 ///
 /// @details    Gets the string containing the description or sub-type of this exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-inline std::string TsBaseException::getMessage() const throw ()
+inline std::string TsBaseException::getMessage() const noexcept
 {
     return mMessage;
 }
@@ -146,7 +146,7 @@ inline std::string TsBaseException::getMessage() const throw ()
 ///
 /// @details    Gets the string containing the name of the thrower (class, object, function) of this exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-inline std::string TsBaseException::getThrowingEntityName() const throw ()
+inline std::string TsBaseException::getThrowingEntityName() const noexcept
 {
     return mThrower;
 }
@@ -156,7 +156,7 @@ inline std::string TsBaseException::getThrowingEntityName() const throw ()
 ///
 /// @details    Gets the string containing the root cause of this exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-inline std::string TsBaseException::getCause() const throw ()
+inline std::string TsBaseException::getCause() const noexcept
 {
     return mCause;
 }
@@ -168,7 +168,7 @@ inline std::string TsBaseException::getCause() const throw ()
 ///
 /// @details    Sets the string containing the description or sub-type of this exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-inline void TsBaseException::setMessage(const std::string& message) throw ()
+inline void TsBaseException::setMessage(const std::string& message) noexcept
 {
     mMessage = message;
 }
@@ -180,7 +180,7 @@ inline void TsBaseException::setMessage(const std::string& message) throw ()
 ///
 /// @details    Sets the string containing the name of the thrower (class, object, function) of this exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-inline void TsBaseException::setThrowingEntityName(const std::string& thrower) throw ()
+inline void TsBaseException::setThrowingEntityName(const std::string& thrower) noexcept
 {
     mThrower = thrower;
 }
@@ -193,7 +193,7 @@ inline void TsBaseException::setThrowingEntityName(const std::string& thrower) t
 /// @details    Sets the string containing the root cause of this exception and updates the
 ///             concatenated attributes string.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-inline void TsBaseException::setCause(const std::string& cause) throw ()
+inline void TsBaseException::setCause(const std::string& cause) noexcept
 {
     mCause = cause;
     mWhat  = mName + ", " + mMessage + " thrown by " + mThrower + " because " + mCause;
@@ -207,7 +207,7 @@ inline void TsBaseException::setCause(const std::string& cause) throw ()
 /// @details    Gets the const char* containing the concatenated attributes of this exception
 ///             formatted as "<mName>, <mMessage> thrown by <mThrower> because <mCause>"
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-inline const char* TsBaseException::what() const throw ()
+inline const char* TsBaseException::what() const noexcept
 {
     return mWhat.c_str();
 }

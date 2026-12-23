@@ -25,7 +25,7 @@ LIBRARY DEPENDENCY:
 TsBaseException::TsBaseException(const std::string& name,
                                  const std::string& message,
                                  const std::string& thrower,
-                                 const std::string& cause) throw ()
+                                 const std::string& cause) noexcept
     :
     std::exception(),
     mName(name),
@@ -42,7 +42,7 @@ TsBaseException::TsBaseException(const std::string& name,
 ///
 /// @details    Copy constructs this base exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsBaseException::TsBaseException(const TsBaseException &that) throw ()
+TsBaseException::TsBaseException(const TsBaseException &that) noexcept
     :
     std::exception(that),
     mName(that.mName),
@@ -57,7 +57,7 @@ TsBaseException::TsBaseException(const TsBaseException &that) throw ()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @details    Default destructs this base exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsBaseException::~TsBaseException() throw ()
+TsBaseException::~TsBaseException() noexcept
 {
     // nothing to do
 }
@@ -69,7 +69,7 @@ TsBaseException::~TsBaseException() throw ()
 ///
 /// @details    Assigns this base exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsBaseException& TsBaseException::operator =(const TsBaseException& that) throw ()
+TsBaseException& TsBaseException::operator =(const TsBaseException& that) noexcept
 {
     if (this != &that) {
         this->exception::operator =(that);
@@ -88,7 +88,7 @@ TsBaseException& TsBaseException::operator =(const TsBaseException& that) throw 
 /// @details    Gets the string containing the concatenated attributes of this exception
 ///             formatted as "<mName>, <mMessage> thrown by <mThrower> because <mCause>"
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-std::string TsBaseException::toString() const throw ()
+std::string TsBaseException::toString() const noexcept
 {
     return (mName + ", " + mMessage + " thrown by " + mThrower + " because " + mCause);
 }

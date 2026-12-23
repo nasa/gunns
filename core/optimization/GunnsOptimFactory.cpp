@@ -32,7 +32,7 @@ GunnsOptimFactory::~GunnsOptimFactory()
 {
     for (unsigned int i=0; i<mOptimizers.size(); i++){
         delete mOptimizers[i];
-        mOptimizers[i] = 0;
+        mOptimizers[i] = nullptr;
     }
 }
 
@@ -74,5 +74,5 @@ GunnsOptimBase* GunnsOptimFactory::createOptimizer(const OptimizerType type)
             break;
         }
     }
-    return 0;
+    return nullptr;
 }

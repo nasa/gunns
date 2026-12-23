@@ -193,7 +193,7 @@ inline double SolidProperties::getRoughness() const
 inline SolidProperties* DefinedSolidProperties::getProperties(
                                                         const SolidProperties::SolidType type) const
 {
-    SolidProperties* result = 0;
+    SolidProperties* result = nullptr;
 
     if (0 <= type && type < SolidProperties::NO_SOLID) {
         result =  mProperties[type];

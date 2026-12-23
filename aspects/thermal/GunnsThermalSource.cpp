@@ -37,7 +37,7 @@ GunnsThermalSourceConfigData::GunnsThermalSourceConfigData(
     cFluxDistributionFractions.clear();
 
     /// - Check for null pointer.
-    if (0 != fluxDistributionFractions)
+    if (nullptr != fluxDistributionFractions)
     {
         /// - Set the flux-distribution-fraction vector.
         cFluxDistributionFractions = *fluxDistributionFractions;
@@ -65,7 +65,7 @@ GunnsThermalSourceConfigData::GunnsThermalSourceConfigData(const GunnsThermalSou
 ///           Intended to be called from input file.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 void GunnsThermalSourceConfigData::overrideFluxDistributionFractions(double* fractions, const int numFractions) {
-    if (fractions != 0 && numFractions > 0) {
+    if (fractions != nullptr && numFractions > 0) {
         cFluxDistributionFractions.clear();
         cFluxDistributionFractions.resize(numFractions);
         cFluxDistributionFractions.assign(fractions, fractions + numFractions);
@@ -144,7 +144,7 @@ GunnsThermalSource::GunnsThermalSource()
     mTemperatureOverrideValue(0.0),  // (K)  Value used for the all-ports temperature override
     mDemandedFlux(0.0),           // (W)  demanded heat flux through the link
     mTuningScalar(1.0),           // (--) default source tuning scalar value assumed equal to 1
-    mFluxDistributionFractions(0),// (--) array of fractions of the distribution of power b/t nodes
+    mFluxDistributionFractions(nullptr),// (--) array of fractions of the distribution of power b/t nodes
     mAvgPortTemperature(0.0)      // (K)  Average temperature of ports
 {
     // nothing to do
@@ -174,19 +174,12 @@ void GunnsThermalSource::initialize(const GunnsThermalSourceConfigData& configDa
     /// - Set number of ports based on portsVector parameter.
     ///   This will coincide with the network drawing.
     mNumPorts = static_cast<int>(portsVector->size());
-    /// - Declare temporary ports array.
-    int ports[mNumPorts];
-    /// - Set members of ports array.
-    for(int i = 0; i < mNumPorts; ++i)
-    {
-        ports[i] = portsVector->at(i);
-    }
 
     /// - Override the number of ports.
     ///   In the case where a super network contains more ports for a
     ///   GunnsThermalSource than are in the subnetwork, we override the
-    ///   number of ports. The "ports" array (set above) will contain the node
-    ///   mapping from the original network drawing.
+    ///   number of ports. The portsVector will contain the node mapping from
+    ///   the original network drawing.
     ///
     ///   the super network modification is three-fold:
     ///   ConfigData.cNumPortsOverride, ConfigData.cFluxDistributionFractions,
@@ -200,7 +193,7 @@ void GunnsThermalSource::initialize(const GunnsThermalSourceConfigData& configDa
     }
 
     /// - Call BasicLink::initialize to set up ports.
-    GunnsBasicLink::initialize(configData, inputData, networkLinks, ports);
+    GunnsBasicLink::initialize(configData, inputData, networkLinks, portsVector->data());
 
     /// - Reset init flag.
     mInitFlag = false;

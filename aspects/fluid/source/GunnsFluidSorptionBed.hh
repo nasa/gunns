@@ -222,7 +222,7 @@ class GunnsFluidSorptionBedConfigData : public GunnsFluidConductorConfigData
         std::vector<GunnsFluidSorptionBedSegmentConfigData> mSegments; /**< (1) trick_chkpnt_io(**) Configuration data for each of the bed segments. */
         /// @brief  Default constructs this Sorption Bed configuration data.
         GunnsFluidSorptionBedConfigData(const std::string& name            = "",
-                                        GunnsNodeList*     nodes           = 0,
+                                        GunnsNodeList*     nodes           = nullptr,
                                         const double       maxConductivity = 0.0);
         /// @brief  Default destructs this Sorption Bed configuration data.
         virtual ~GunnsFluidSorptionBedConfigData();

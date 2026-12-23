@@ -51,7 +51,7 @@ class GunnsFluidMetabolicConfigData : public GunnsFluidSourceConfigData
         double mExerciseScaleFactor; /**< (--)   trick_chkpnt_io(**) Exercise production/consumption scale factor. */
         /// @brief    Default constructs this Metabolic configuration data with arguments.
         GunnsFluidMetabolicConfigData(const std::string& name                = "",
-                                      GunnsNodeList*     nodes               = 0,
+                                      GunnsNodeList*     nodes               = nullptr,
                                       const double       consumptionRateO2   = 0.0,
                                       const double       productionRateCO2   = 0.0,
                                       const double       productionRateH2O   = 0.0,

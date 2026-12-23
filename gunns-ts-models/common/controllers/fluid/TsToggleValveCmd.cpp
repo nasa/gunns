@@ -23,8 +23,8 @@ TsToggleValveCmd::TsToggleValveCmd(const bool  enable, const bool  toggle)
     :
     mEnable(enable),
     mToggle(toggle),
-    mEnable_queue(0),
-    mToggle_queue(0),
+    mEnable_queue(nullptr),
+    mToggle_queue(nullptr),
     mEnable_queue_size(0),
     mToggle_queue_size(0),
     mArmed(true),

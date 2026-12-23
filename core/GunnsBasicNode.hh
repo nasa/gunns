@@ -73,7 +73,7 @@ struct GunnsNodeList {
 
         /// @brief Default Constructor
         GunnsNodeList(int             numNodes = 0,
-                      GunnsBasicNode* nodes    = 0);
+                      GunnsBasicNode* nodes    = nullptr);
 };
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -208,7 +208,7 @@ class GunnsBasicNode
         virtual PolyFluid* getOutflow();
 
         /// @brief For fluid networks only, collect flow into the node
-        virtual void       collectInflux(const double fluxRate, const PolyFluid* fluid = 0);
+        virtual void       collectInflux(const double fluxRate, const PolyFluid* fluid = nullptr);
 
         /// @brief For fluid networks only, collect heat flux into the node
         virtual void       collectHeatFlux(const double heatFlux);
@@ -723,7 +723,7 @@ inline void GunnsBasicNode::updateMass()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 inline PolyFluid* GunnsBasicNode::getContent()
 {
-    return 0;
+    return nullptr;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -733,7 +733,7 @@ inline PolyFluid* GunnsBasicNode::getContent()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 inline PolyFluid* GunnsBasicNode::getInflow()
 {
-    return 0;
+    return nullptr;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -743,7 +743,7 @@ inline PolyFluid* GunnsBasicNode::getInflow()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 inline PolyFluid* GunnsBasicNode::getOutflow()
 {
-    return 0;
+    return nullptr;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -811,7 +811,7 @@ inline void GunnsBasicNode::resetContentState()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 inline const PolyFluidConfigData* GunnsBasicNode::getFluidConfig() const
 {
-    return 0;
+    return nullptr;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

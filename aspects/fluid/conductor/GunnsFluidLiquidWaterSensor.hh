@@ -41,7 +41,7 @@ class GunnsFluidLiquidWaterSensorConfigData : public GunnsFluidConductorConfigDa
     public:
         /// @brief    Default constructs this Sensor configuration data.
         GunnsFluidLiquidWaterSensorConfigData(const std::string& name                 = "",
-                                              GunnsNodeList*     nodes                = 0,
+                                              GunnsNodeList*     nodes                = nullptr,
                                               const double       maxConductivity      = 0.0,
                                               const double       expansionScaleFactor = 0.0);
         /// @brief    Copy constructs this Sensor configuration data.

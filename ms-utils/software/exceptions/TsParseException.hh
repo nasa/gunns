@@ -41,13 +41,13 @@ class TsParseException: public TsBaseException
         ///         root cause.
         TsParseException(const std::string& message = "",
                          const std::string& thrower = "",
-                         const std::string& cause   = "") throw ();
+                         const std::string& cause   = "") noexcept;
         /// @brief  Copy constructs this exception.
-        TsParseException(const TsParseException &that) throw ();
+        TsParseException(const TsParseException &that) noexcept;
         /// @brief  Default destructs this exception.
-        virtual ~TsParseException() throw ();
+        virtual ~TsParseException() noexcept;
         /// @brief  Assigns this exception.
-        TsParseException& operator =(const TsParseException& that) throw ();
+        TsParseException& operator =(const TsParseException& that) noexcept;
 };
 
 /// @}

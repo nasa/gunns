@@ -131,11 +131,11 @@ GunnsFluidTank::GunnsFluidTank()
     mEditTemperatureFlag(false),
     mEditTemperaturePressureFlag(false),
     mEditTemperaturePartialPressureFlag(false),
-    mEditPartialPressureRateFlag(0),
+    mEditPartialPressureRateFlag(nullptr),
     mEditTemperatureValue(0.0),
     mEditPressureValue(0.0),
-    mEditPartialPressureValue(0),
-    mEditPartialPressureRateValue(0),
+    mEditPartialPressureValue(nullptr),
+    mEditPartialPressureRateValue(nullptr),
     mEditFluxTarget(0.0),
     mBiasHeatFlux(0.0),
     mHeatFluxFromShell(0.0),
@@ -148,9 +148,9 @@ GunnsFluidTank::GunnsFluidTank()
     mDensity(0.0),
     mDpdt(0.0),
     mDpdtFilterGain(0.0),
-    mPartialPressure(0),
-    mMassFraction(0),
-    mMoleFraction(0)
+    mPartialPressure(nullptr),
+    mMassFraction(nullptr),
+    mMoleFraction(nullptr)
 {
     // nothing to do
 }
@@ -343,7 +343,7 @@ void GunnsFluidTank::updateState(const double dt)
                 GUNNS_WARNING("partial pressure rate edit canceled, zero rate not allowed.");
 
             } else {
-                double partialPressure;
+                double partialPressure = mPartialPressure[i];
                 const double deltaPartial = rate * dt;
                 /// - and if a partial pressure target is not yet achieved,
                 if (mPartialPressure[i] < mEditPartialPressureValue[i] - deltaPartial) {

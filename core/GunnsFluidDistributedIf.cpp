@@ -176,15 +176,15 @@ GunnsFluidDistributedIf::GunnsFluidDistributedIf()
     mUseEnthalpy           (false),
     mDemandOption          (false),
     mSupplyVolume          (0.0),
-    mCapacitorLink         (0),
+    mCapacitorLink         (nullptr),
     mEffectiveConductivity (0.0),
     mSourcePressure        (0.0),
     mDemandFlux            (0.0),
     mDemandFluxGain        (0.0),
     mSuppliedCapacitance   (0.0),
-    mTempMassFractions     (0),
-    mTempMoleFractions     (0),
-    mTempTcMoleFractions   (0),
+    mTempMassFractions     (nullptr),
+    mTempMoleFractions     (nullptr),
+    mTempTcMoleFractions   (nullptr),
     mWorkFluidState        (),
     mWorkFlowState         (),
     mOtherIfs              (),
@@ -199,11 +199,11 @@ GunnsFluidDistributedIf::GunnsFluidDistributedIf()
 GunnsFluidDistributedIf::~GunnsFluidDistributedIf()
 {
     delete [] mTempTcMoleFractions;
-    mTempTcMoleFractions = 0;
+    mTempTcMoleFractions = nullptr;
     delete [] mTempMoleFractions;
-    mTempMoleFractions = 0;
+    mTempMoleFractions = nullptr;
     delete [] mTempMassFractions;
-    mTempMassFractions = 0;
+    mTempMassFractions = nullptr;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -661,7 +661,7 @@ void UtGunnsFluidSimpleH2Redox::testInitializationExceptions()
 
     {
         /// @test    Initialization exception on invalid config data: H2 not in the network.
-        tTypes[0] = FluidProperties::GUNNS_N2;
+        tTypes[0] = FluidProperties::GUNNS_CO2;
         PolyFluidConfigData* fluidConfig = new PolyFluidConfigData(tFluidProperties, tTypes, N_FLUIDS);
 
         double fractions0[N_FLUIDS] = {0.9, 0.0, 0.1, 0.0, 0.0};
@@ -684,7 +684,7 @@ void UtGunnsFluidSimpleH2Redox::testInitializationExceptions()
         tTypes[0] = FluidProperties::GUNNS_H2;
     } {
         /// @test    Initialization exception on invalid config data: O2 not in the network.
-        tTypes[1] = FluidProperties::GUNNS_N2;
+        tTypes[1] = FluidProperties::GUNNS_CO2;
         PolyFluidConfigData* fluidConfig = new PolyFluidConfigData(tFluidProperties, tTypes, N_FLUIDS);
 
         double fractions0[N_FLUIDS] = {0.9, 0.0, 0.1, 0.0, 0.0};
@@ -707,7 +707,7 @@ void UtGunnsFluidSimpleH2Redox::testInitializationExceptions()
         tTypes[1] = FluidProperties::GUNNS_O2;
     } {
         /// @test    Initialization exception on invalid config data: H2O not in the network.
-        tTypes[3] = FluidProperties::GUNNS_N2;
+        tTypes[3] = FluidProperties::GUNNS_CO2;
         PolyFluidConfigData* fluidConfig = new PolyFluidConfigData(tFluidProperties, tTypes, N_FLUIDS);
 
         double fractions0[N_FLUIDS] = {0.9, 0.0, 0.1, 0.0, 0.0};

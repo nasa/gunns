@@ -36,7 +36,7 @@ GunnsElectPvArrayConfigData::GunnsElectPvArrayConfigData(const std::string& name
     GunnsBasicLinkConfigData(name, nodes),
     mNumSections(0),
     mNumStrings(0),
-    mNumStringsBySection(0),
+    mNumStringsBySection(nullptr),
     mSectionConfig()
 {
     // nothing to do
@@ -92,7 +92,7 @@ GunnsElectPvArrayConfigData::GunnsElectPvArrayConfigData(
     GunnsBasicLinkConfigData(name, nodes),
     mNumSections(arrayNumSections),
     mNumStrings(arrayNumStrings),
-    mNumStringsBySection(0),
+    mNumStringsBySection(nullptr),
     mSectionConfig(sectionSourceAngleExponent,
                    sectionBacksideReduction,
                    sectionSourceAngleEdgeOn,
@@ -165,7 +165,7 @@ GunnsElectPvArrayConfigData::GunnsElectPvArrayConfigData(
     GunnsBasicLinkConfigData(name, nodes),
     mNumSections(arrayNumSections),
     mNumStrings(arrayNumStrings),
-    mNumStringsBySection(0),
+    mNumStringsBySection(nullptr),
     mSectionConfig(cellRefVoc,
                    cellRefIsc,
                    cellRefVmp,
@@ -249,7 +249,7 @@ GunnsElectPvArrayInputData::~GunnsElectPvArrayInputData()
 GunnsElectPvArray::GunnsElectPvArray()
     :
     GunnsBasicLink(NPORTS),
-    mSections(0),
+    mSections(nullptr),
     mConfig(),
     mOpenCircuitSide(false),
     mCommonStringsOutput(false),

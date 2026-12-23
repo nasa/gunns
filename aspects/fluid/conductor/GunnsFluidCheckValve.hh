@@ -45,7 +45,7 @@ class GunnsFluidCheckValveConfigData : public GunnsFluidValveConfigData
         double        mOpenPressure;       /**< (kPa)  trick_chkpnt_io(**) Delta pressure at which this Check Valve is fully opened. */
         /// @brief    Default constructs this Check Valve configuration data.
         GunnsFluidCheckValveConfigData(const std::string&        name                 = "",
-                                       GunnsNodeList*            nodes                = 0,
+                                       GunnsNodeList*            nodes                = nullptr,
                                        const double              maxConductivity      = 0.0,
                                        const double              expansionScaleFactor = 0.0,
                                        const double              thermalLength        = 0.0,

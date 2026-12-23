@@ -49,7 +49,7 @@ class GunnsBasicExternalDemandConfigData : public GunnsBasicPotentialConfigData
         /// @brief Default constructs this Basic External Demand configuration data.
         GunnsBasicExternalDemandConfigData(
                 const std::string&         name                  = "",
-                GunnsNodeList*             nodes                 = 0,
+                GunnsNodeList*             nodes                 = nullptr,
                 const double               defaultConductivity   = 0.0,
                 const double               filterMinConductivity = 1.0,
                 const double               filterMinDeltaP       = 1.0E-8,

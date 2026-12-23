@@ -52,7 +52,7 @@ class GunnsFluidAdsorberConfigData : public GunnsFluidConductorConfigData
         double                      mSurfaceRoughness;  /**< (m)     trick_chkpnt_io(**) Tube wall surface roughness for thermal convection. */
         /// @brief    Default constructs this Adsorber configuration data.
         GunnsFluidAdsorberConfigData(const std::string&               name                 = "",
-                                     GunnsNodeList*                   nodes                = 0,
+                                     GunnsNodeList*                   nodes                = nullptr,
                                      const double                     maxConductivity      = 0.0,
                                      const double                     expansionScaleFactor = 0.0,
                                      const FluidProperties::FluidType gasType              = FluidProperties::NO_FLUID,
@@ -100,9 +100,9 @@ class GunnsFluidAdsorberInputData : public GunnsFluidConductorInputData
                                     const bool                         desorbtionCycle     = false,
                                     const double                       adsorbedMass        = 0,
                                     const double                       wallTemperature     = 0.0,
-                                    GunnsFluidTraceCompoundsInputData* tcEfficiency        = 0,
-                                    GunnsFluidTraceCompoundsInputData* tcMaxAdsorbedMass   = 0,
-                                    GunnsFluidTraceCompoundsInputData* tcAdsorbedMass      = 0,
+                                    GunnsFluidTraceCompoundsInputData* tcEfficiency        = nullptr,
+                                    GunnsFluidTraceCompoundsInputData* tcMaxAdsorbedMass   = nullptr,
+                                    GunnsFluidTraceCompoundsInputData* tcAdsorbedMass      = nullptr,
                                     const bool                         malfEfficiencyFlag  = false,
                                     const double                       malfEfficiencyValue = 0.0);
         /// @brief    Copy constructs this Adsorber input data.

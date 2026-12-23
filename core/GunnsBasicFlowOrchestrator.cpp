@@ -25,11 +25,11 @@ GunnsBasicFlowOrchestrator::GunnsBasicFlowOrchestrator(const int& numLinks, cons
     :
     mNumLinks          (numLinks),
     mNumNodes          (numNodes),
-    mLinks             (0),
-    mNodes             (0),
-    mLinkNodeMaps      (0),
-    mLinkNumPorts      (0),
-    mLinkPortDirections(0),
+    mLinks             (nullptr),
+    mNodes             (nullptr),
+    mLinkNodeMaps      (nullptr),
+    mLinkNumPorts      (nullptr),
+    mLinkPortDirections(nullptr),
     mName              (),
     mInitFlag          (false)
 {

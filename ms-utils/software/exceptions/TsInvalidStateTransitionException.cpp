@@ -23,7 +23,7 @@ LIBRARY DEPENDENCY:
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 TsInvalidStateTransitionException::TsInvalidStateTransitionException(const std::string& message,
                                                                      const std::string& thrower,
-                                                                     const std::string& cause) throw ()
+                                                                     const std::string& cause) noexcept
     :
     TsBaseException("TsInvalidStateTransitionException", message, thrower, cause)
 {
@@ -35,7 +35,7 @@ TsInvalidStateTransitionException::TsInvalidStateTransitionException(const std::
 ///
 /// @details    Copy constructs this invalid state transition exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsInvalidStateTransitionException::TsInvalidStateTransitionException(const TsInvalidStateTransitionException& that) throw ()
+TsInvalidStateTransitionException::TsInvalidStateTransitionException(const TsInvalidStateTransitionException& that) noexcept
     :
     TsBaseException(that)
 {
@@ -45,7 +45,7 @@ TsInvalidStateTransitionException::TsInvalidStateTransitionException(const TsInv
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @details    Default destructs this invalid state transition exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsInvalidStateTransitionException::~TsInvalidStateTransitionException() throw ()
+TsInvalidStateTransitionException::~TsInvalidStateTransitionException() noexcept
 {
     // nothing to do
 }
@@ -57,7 +57,7 @@ TsInvalidStateTransitionException::~TsInvalidStateTransitionException() throw ()
 ///
 /// @details    Assigns this invalid state transition exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsInvalidStateTransitionException& TsInvalidStateTransitionException::operator =(const TsInvalidStateTransitionException& that) throw ()
+TsInvalidStateTransitionException& TsInvalidStateTransitionException::operator =(const TsInvalidStateTransitionException& that) noexcept
 {
     if (this != &that) {
         this->TsBaseException::operator=(that);

@@ -323,7 +323,7 @@ inline SorbantProperties::Type SorbantProperties::getType() const
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 inline const SorbantProperties* DefinedSorbantProperties::getSorbant(const SorbantProperties::Type& type) const
 {
-    SorbantProperties* result = 0;
+    SorbantProperties* result = nullptr;
 
     if (0 <= type && type < SorbantProperties::CUSTOM) {
         result = mSorbants[type];

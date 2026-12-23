@@ -40,6 +40,24 @@ GunnsOptimParticleSwarmState::GunnsOptimParticleSwarmState()
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+/// @param[in] that (--) The object to be copied.
+///
+/// @details  Copy constructs this GUNNS Particle Swarm Optimizer particle state.  Unlike the
+///           assignment operator, this copies all of the given state's variables, including the
+///           velocity and acceleration.
+////////////////////////////////////////////////////////////////////////////////////////////////////
+GunnsOptimParticleSwarmState::GunnsOptimParticleSwarmState(const GunnsOptimParticleSwarmState& that)
+    :
+    mState(that.mState),
+    mVelocity(that.mVelocity),
+    mAcceleration(that.mAcceleration),
+    mCost(that.mCost),
+    mRunId(that.mRunId)
+{
+    // nothing to do
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @brief  Default destructs this GUNNS Particle Swarm Optimizer particle state.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 GunnsOptimParticleSwarmState::~GunnsOptimParticleSwarmState()
@@ -139,7 +157,7 @@ GunnsOptimParticleSwarm::GunnsOptimParticleSwarm()
     GunnsOptimBase(),
     mConfigData(),
     mParticles(),
-    mActiveParticle(0),
+    mActiveParticle(nullptr),
     mGlobalBestState(),
     mMaxVelocity()
 {
@@ -191,7 +209,7 @@ void GunnsOptimParticleSwarm::initialize(const std::vector<GunnsOptimMonteCarloI
     /// - Create and initialize the swarm particles.
     for (unsigned int i=0; i<mConfigData.mNumParticles; ++i) {
         mParticles.push_back(GunnsOptimParticleSwarmParticle());
-        mParticles.at(i).initialize(mInStatesMaster->size());
+        mParticles.at(i).initialize(static_cast<unsigned int>(mInStatesMaster->size()));
     }
     mActiveParticle = &mParticles.at(0);
 
@@ -406,7 +424,7 @@ void GunnsOptimParticleSwarm::readFileSwarmState(const bool continuous)
 
         /// - Check the file for correct sizes.
         const unsigned int expectedRows = 3 + mConfigData.mNumParticles;
-        const unsigned int expectedCols = 4 + 3 * mInStatesMaster->size();
+        const unsigned int expectedCols = 4 + 3 * static_cast<unsigned int>(mInStatesMaster->size());
 
         if (expectedRows != fLines.size()) {
             throw std::runtime_error(mName + " file has wrong number of rows: " + pathFile);

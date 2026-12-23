@@ -42,7 +42,7 @@ GunnsDynEulerFactory::~GunnsDynEulerFactory()
 {
     for (unsigned int i=0; i<mCreatedObjects.size(); ++i) {
         delete mCreatedObjects[i];
-        mCreatedObjects[i] = 0;
+        mCreatedObjects[i] = nullptr;
     }
 }
 
@@ -63,7 +63,7 @@ GunnsDynEulerFactory::~GunnsDynEulerFactory()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 GunnsDynEulerBase* GunnsDynEulerFactory::create(const GunnsDynEulerFactory::Sequences sequence)
 {
-    GunnsDynEulerBase* object = 0;
+    GunnsDynEulerBase* object = nullptr;
 
     switch (sequence) {
         case GunnsDynEulerFactory::XYZ:

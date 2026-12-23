@@ -47,10 +47,10 @@ class GunnsFluidTypeChangeConductorConfigData : public GunnsFluidConductorConfig
         /// @brief  Default constructs this Type Change Conductor configuration data.
         GunnsFluidTypeChangeConductorConfigData(
                 const std::string&                       name            = "",
-                GunnsNodeList*                           nodes           = 0,
+                GunnsNodeList*                           nodes           = nullptr,
                 const double                             maxConductivity = 0.0,
-                std::vector<FluidProperties::FluidType>* fluidTypesPort0 = 0,
-                std::vector<FluidProperties::FluidType>* fluidTypesPort1 = 0);
+                std::vector<FluidProperties::FluidType>* fluidTypesPort0 = nullptr,
+                std::vector<FluidProperties::FluidType>* fluidTypesPort1 = nullptr);
         /// @brief  Copy constructs this Type Change Conductor configuration data.
         GunnsFluidTypeChangeConductorConfigData(const GunnsFluidTypeChangeConductorConfigData& that);
         /// @brief  Default destructs this Type Change Conductor configuration data.

@@ -58,9 +58,22 @@ Combust::Combust(int nCompounds, double testTempStep, int maxItEquil, int maxItC
     mGamma(-1.0),
     mCp(-1.0),
     mMW(0.0),
-    mEnt(0.0)
+    mEnt(0.0),
+    mEquilProductMoles(nullptr),
+    mEquilProductRatios(nullptr),
+    mEquilProductRatiosHold(nullptr),
+    mCombustMolesHold(nullptr)
 {
-    /// - Nothing to do
+    /// - Allocate the solver scratch arrays once here, rather than on the stack in every solver
+    ///   call.  These are sized to the number of compounds given to this constructor, so derived
+    ///   classes must not change mNCompounds after construction.  With no compounds, the arrays
+    ///   are left null and the solver loops over the compounds never access them.
+    if (mNCompounds > 0) {
+        mEquilProductMoles      = new double[mNCompounds];
+        mEquilProductRatios     = new double[mNCompounds];
+        mEquilProductRatiosHold = new double[mNCompounds];
+        mCombustMolesHold       = new double[mNCompounds];
+    }
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -69,7 +82,11 @@ Combust::Combust(int nCompounds, double testTempStep, int maxItEquil, int maxItC
 
 Combust::~Combust()
 {
-    /// - Nothing to do
+    /// - Deallocate the solver scratch arrays.
+    delete [] mCombustMolesHold;
+    delete [] mEquilProductRatiosHold;
+    delete [] mEquilProductRatios;
+    delete [] mEquilProductMoles;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -492,10 +509,11 @@ double* Combust::getMoleFractions() const{
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 void Combust::solveEquilibrium(double temp){
-    /// - Create arrays to hold values until output
-    double productMoles[mNCompounds];
-    double productRatios[mNCompounds];
-    double productRatiosHold[mNCompounds];
+    /// - Use the scratch arrays to hold values until output.  These are fully re-initialized below,
+    ///   before they are used.
+    double* productMoles      = mEquilProductMoles;
+    double* productRatios     = mEquilProductRatios;
+    double* productRatiosHold = mEquilProductRatiosHold;
     double changeSum = 10.0;
     int it = 1;
 
@@ -561,9 +579,8 @@ void Combust::solveCombustion(){
     /// - Create variable to hold enthalpy/entropy until output
     int It = 1;
     double testTempStepHold = mTestTempStep;
-    double molesHold[mNCompounds];
     for(int i = 0; i < mNCompounds; i++){
-        molesHold[i] = mMoles[i];
+        mCombustMolesHold[i] = mMoles[i];
     }
 
     /// - Start the loop at the inlet temperature
@@ -610,7 +627,7 @@ void Combust::solveCombustion(){
     }
     else{
         for(int i = 0; i < mNCompounds; i++){
-            mMoles[i] = molesHold[i];
+            mMoles[i] = mCombustMolesHold[i];
         }
     }
 

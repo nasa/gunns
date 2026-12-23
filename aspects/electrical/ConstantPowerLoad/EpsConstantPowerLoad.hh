@@ -51,7 +51,7 @@ class EpsConstantPowerLoadConfigData : public GunnsBasicConductorConfigData {
         double mMinimumVoltageLimit; /**< (V) trick_chkpnt_io(**) Minimum voltage to act like constant power load. */
         /// @brief Default constructs this constant power load configuration data.
         EpsConstantPowerLoadConfigData(const std::string& name                 =  "",
-                                       GunnsNodeList*     nodes                =   0,
+                                       GunnsNodeList*     nodes                =   nullptr,
                                        const double       defaultConductivity  = 0.0,
                                        const double       defaultPower         = 0.0,
                                        const double       minimumVoltageLimit  = 0.0);

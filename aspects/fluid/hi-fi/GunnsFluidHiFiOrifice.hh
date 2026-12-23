@@ -57,7 +57,7 @@ class GunnsFluidHiFiOrificeConfigData : public GunnsFluidLinkConfigData
         static const double mConvertCvToCd; /**< ** (--) trick_chkpnt_io(**) Convert Cv to Cd constant. */
         /// @brief  Default constructs this Hi-Fi Orifice configuration data.
         GunnsFluidHiFiOrificeConfigData(const std::string& name                 = "",
-                                        GunnsNodeList*     nodes                = 0,
+                                        GunnsNodeList*     nodes                = nullptr,
                                         const CoeffTypes   coefficientType      = DISCHARGE_COEFF,
                                         const double       coefficientValue     = 0.0,
                                         const double       throatDiameter       = 0.0,

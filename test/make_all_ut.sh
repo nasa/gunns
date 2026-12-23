@@ -18,7 +18,7 @@ echo '**** make_all_ut summary ****' >> $OUT
 cd $GUNNS_HOME/lib/test; make clean; make;
 
 # Array of partial paths of excluded subfolders
-set excluded_subfolder_partials = ("ThermAspectGenerate/test" "radiation/test" "radiation/network/test" "networks/electrical/test" "networks/fluid/test" "networks/basic/test" "cuda/test" "intersect/test" "hs/test" "software/unit_test/test" "software/exceptions/test" "lib/test")
+set excluded_subfolder_partials = ("ThermAspectGenerate/test" "radiation/test" "radiation/network/test" "networks/electrical/test" "networks/fluid/test" "networks/basic/test" "cuda/test" "intersect/test" "hs/test" "software/unit_test/test" "lib/test")
 
 # Find all "test" folders below the current directory
 set test_folders = `find $GUNNS_HOME -type d -name "test" -exec test -e "{}/Makefile" \; -print`

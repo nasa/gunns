@@ -196,7 +196,7 @@ class ThermalNetwork : public GunnsNetworkBase
         /// @brief Sets the GUNNS solver Island mode to the given value.
         void setIslandMode(const Gunns::IslandMode mode);
         /// @brief Sets and resets the heater miswire malfunction.
-        void setMalfHtrMiswire(const bool flag = false, const int* index = 0);
+        void setMalfHtrMiswire(const bool flag = false, const int* index = nullptr);
 
    protected:
         /// @details  The mHtrPowerElectrical array will be set by the simbus with values from EPS.

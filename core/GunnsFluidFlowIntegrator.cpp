@@ -64,9 +64,9 @@ GunnsFluidFlowIntegrator::GunnsFluidFlowIntegrator(const GunnsFluidLink& link)
     GunnsNetworkSpotter      (),
     mLink                    (link),
     mNumFluidConstituents    (0),
-    mMassFractionsPort0      (0),
-    mMassFractionsPort1      (0),
-    mIntegratedMasses        (0)
+    mMassFractionsPort0      (nullptr),
+    mMassFractionsPort1      (nullptr),
+    mIntegratedMasses        (nullptr)
 {
     // nothing to do
 }

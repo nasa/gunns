@@ -120,28 +120,28 @@ Gunns::Gunns()
     mName                  (),
     mNumLinks              (0),
     mNumNodes              (0),
-    mLinks                 (0),
-    mNodes                 (0),
-    mFlowOrchestrator      (0),
+    mLinks                 (nullptr),
+    mNodes                 (nullptr),
+    mFlowOrchestrator      (nullptr),
     mOwnsFlowOrchestrator  (false),
-    mAdmittanceMatrix      (0),
-    mAdmittanceMatrixIsland(0),
-    mSourceVector          (0),
-    mSourceVectorIsland    (0),
-    mPotentialVector       (0),
-    mPotentialVectorIsland (0),
-    mMinorPotentialVector  (0),
-    mMajorPotentialVector  (0),
-    mSlavePotentialVector  (0),
-    mNetCapDeltaPotential  (0),
+    mAdmittanceMatrix      (nullptr),
+    mAdmittanceMatrixIsland(nullptr),
+    mSourceVector          (nullptr),
+    mSourceVectorIsland    (nullptr),
+    mPotentialVector       (nullptr),
+    mPotentialVectorIsland (nullptr),
+    mMinorPotentialVector  (nullptr),
+    mMajorPotentialVector  (nullptr),
+    mSlavePotentialVector  (nullptr),
+    mNetCapDeltaPotential  (nullptr),
     mIslandVectors         (),
-    mNodeIslandNumbers     (0),
+    mNodeIslandNumbers     (nullptr),
     mIslandCount           (0),
     mIslandMaxSize         (0),
     mIslandMode            (OFF),
-    mSolverCpu             (0),
-    mSolverGpuDense        (0),
-    mSolverGpuSparse       (0),
+    mSolverCpu             (nullptr),
+    mSolverGpuDense        (nullptr),
+    mSolverGpuSparse       (nullptr),
     mGpuEnabled            (false),
     mGpuMode               (NO_GPU),
     mGpuSizeThreshold      (9999999),
@@ -155,13 +155,13 @@ Gunns::Gunns()
     mRunMode               (RUN),
     mInitAttempted         (false),
     mInitFlag              (false),
-    mLinkAdmittanceMatrices(0),
-    mLinkPotentialVectors  (0),
-    mLinkSourceVectors     (0),
-    mLinkOverrideVectors   (0),
-    mLinkNodeMaps          (0),
-    mLinkNumPorts          (0),
-    mLinkAdmittanceMaps    (0),
+    mLinkAdmittanceMatrices(nullptr),
+    mLinkPotentialVectors  (nullptr),
+    mLinkSourceVectors     (nullptr),
+    mLinkOverrideVectors   (nullptr),
+    mLinkNodeMaps          (nullptr),
+    mLinkNumPorts          (nullptr),
+    mLinkAdmittanceMaps    (nullptr),
     mMajorStepCount        (0),
     mConvergenceFailCount  (0),
     mLinkResetStepFailCount(0),
@@ -177,10 +177,10 @@ Gunns::Gunns()
     mSolveTime             (0.0),
     mStepTime              (0.0),
     mWorstCaseTiming       (false),
-    mLinksConvergence      (0),
-    mNodesConvergence      (0),
-    mDebugSavedSlice       (0),
-    mDebugSavedNode        (0),
+    mLinksConvergence      (nullptr),
+    mNodesConvergence      (nullptr),
+    mDebugSavedSlice       (nullptr),
+    mDebugSavedNode        (nullptr),
     mDebugDesiredSlice     (0),
     mDebugDesiredStep      (0),
     mDebugDesiredNode      (-1),
@@ -209,23 +209,23 @@ Gunns::~Gunns()
     {
         if (mFlowOrchestrator and mOwnsFlowOrchestrator) {
             delete mFlowOrchestrator;
-            mFlowOrchestrator     = 0;
+            mFlowOrchestrator     = nullptr;
             mOwnsFlowOrchestrator = false;
         }
     } {
         delete [] mNodes;
-        mNodes = 0;
+        mNodes = nullptr;
     }
     if (mSolverGpuSparse) {
         delete mSolverGpuSparse;
-        mSolverGpuSparse = 0;
+        mSolverGpuSparse = nullptr;
     }
     if (mSolverGpuDense) {
         delete mSolverGpuDense;
-        mSolverGpuDense = 0;
+        mSolverGpuDense = nullptr;
     } {
         delete mSolverCpu;
-        mSolverCpu = 0;
+        mSolverCpu = nullptr;
     }
 }
 
@@ -236,31 +236,31 @@ void Gunns::cleanup()
 {
     {
         delete [] mLinkNumPorts;
-        mLinkNumPorts = 0;
+        mLinkNumPorts = nullptr;
     } {
         delete [] mLinkAdmittanceMaps;
-        mLinkAdmittanceMaps = 0;
+        mLinkAdmittanceMaps = nullptr;
     } {
         delete [] mLinkNodeMaps;
-        mLinkNodeMaps = 0;
+        mLinkNodeMaps = nullptr;
     } {
         delete [] mLinkOverrideVectors;
-        mLinkOverrideVectors = 0;
+        mLinkOverrideVectors = nullptr;
     } {
         delete [] mLinkSourceVectors;
-        mLinkSourceVectors = 0;
+        mLinkSourceVectors = nullptr;
     } {
         delete [] mLinkPotentialVectors;
-        mLinkPotentialVectors = 0;
+        mLinkPotentialVectors = nullptr;
     } {
         delete [] mLinkAdmittanceMatrices;
-        mLinkAdmittanceMatrices = 0;
+        mLinkAdmittanceMatrices = nullptr;
     }
     TS_DELETE_ARRAY(mLinksConvergence);
     TS_DELETE_ARRAY(mNodesConvergence);
     {
         delete [] mLinks;
-        mLinks = 0;
+        mLinks = nullptr;
     }
     TS_DELETE_ARRAY(mDebugSavedNode);
     TS_DELETE_ARRAY(mDebugSavedSlice);
@@ -273,16 +273,16 @@ void Gunns::cleanup()
     TS_DELETE_ARRAY(mSourceVector);
     {
         delete [] mPotentialVectorIsland;
-        mPotentialVectorIsland = 0;
+        mPotentialVectorIsland = nullptr;
     } {
         delete [] mSourceVectorIsland;
-        mSourceVectorIsland = 0;
+        mSourceVectorIsland = nullptr;
     } {
         delete [] mAdmittanceMatrixIsland;
-        mAdmittanceMatrixIsland = 0;
+        mAdmittanceMatrixIsland = nullptr;
     } {
         delete [] mAdmittanceMatrix;
-        mAdmittanceMatrix = 0;
+        mAdmittanceMatrix = nullptr;
     }
 }
 

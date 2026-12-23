@@ -45,7 +45,7 @@ class GunnsBasicExternalSupplyConfigData: public GunnsBasicSourceConfigData
     public:
         /// @brief Default constructs this Basic External Supply configuration data.
         GunnsBasicExternalSupplyConfigData(const std::string& name  = "",
-                                           GunnsNodeList*     nodes = 0);
+                                           GunnsNodeList*     nodes = nullptr);
 
         /// @brief Default destructs this Basic External Supply configuration data.
         virtual ~GunnsBasicExternalSupplyConfigData();

@@ -47,7 +47,7 @@ class GunnsFluidCapacitorConfigData : public GunnsFluidLinkConfigData
 
         /// @brief Default constructs this Fluid Capacitor configuration data.
         GunnsFluidCapacitorConfigData(const std::string& name                 = "",
-                                      GunnsNodeList*     nodes                = 0,
+                                      GunnsNodeList*     nodes                = nullptr,
                                       const double       expansionScaleFactor = 0.0);
 
         /// @brief Default destructs this Fluid Capacitor configuration data.
@@ -79,7 +79,7 @@ class GunnsFluidCapacitorInputData : public GunnsFluidLinkInputData
         GunnsFluidCapacitorInputData(const bool          malfBlockageFlag  = false,
                                      const double        malfBlockageValue = 0.0,
                                      const double        initialVolume     = 0.0,
-                                     PolyFluidInputData* initialFluidState = 0);
+                                     PolyFluidInputData* initialFluidState = nullptr);
 
         /// @brief Default destructs this Fluid Capacitor input data.
         virtual ~GunnsFluidCapacitorInputData();

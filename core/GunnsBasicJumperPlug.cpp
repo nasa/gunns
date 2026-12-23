@@ -43,7 +43,7 @@ PROGRAMMERS:
 GunnsBasicJumperPlug::GunnsBasicJumperPlug(const std::string& name, const int listSize)
     :
     mName(),
-    mSockets(0),
+    mSockets(nullptr),
     mNumSockets(0),
     mConnectedNode(0),
     mDirectConnectionRequest(0),
@@ -60,7 +60,7 @@ GunnsBasicJumperPlug::~GunnsBasicJumperPlug()
 {
     {
         delete [] mSockets;
-        mSockets = 0;
+        mSockets = nullptr;
     }
 }
 
@@ -172,7 +172,7 @@ GunnsBasicLink* GunnsBasicJumperPlug::getSocket(const int index) const
     if (index < 0 or index >= mNumSockets) {
         GUNNS_ERROR(TsOutOfBoundsException, "Input Argument Out Of Range",
                     "a link attempted to retrieve a bad socket index.");
-    } else if (0 == mSockets[index]) {
+    } else if (nullptr == mSockets[index]) {
         GUNNS_ERROR(TsOutOfBoundsException, "Input Argument Out Of Range",
                     "a requested socket index has null pointer.");
     } else {

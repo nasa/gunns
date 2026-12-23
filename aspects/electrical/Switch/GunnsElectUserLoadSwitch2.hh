@@ -263,7 +263,7 @@ inline GunnsElectUserLoad* GunnsElectUserLoadSwitch2::getUserLoad(const unsigned
     if (index < mUserLoads.size()) {
         return mUserLoads.at(index);
     }
-    return 0;
+    return nullptr;
 }
 
 #endif

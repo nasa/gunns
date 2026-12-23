@@ -50,7 +50,7 @@ class GunnsFluidTankConfigData : public GunnsFluidCapacitorConfigData
 
         /// @brief    Default constructs this Tank configuration data.
         GunnsFluidTankConfigData(const std::string& name                 = "",
-                                 GunnsNodeList*     nodes                = 0,
+                                 GunnsNodeList*     nodes                = nullptr,
                                  const double       expansionScaleFactor = 0.0,
                                  const double       dpdtFilterGain       = 0.0,
                                  const double       thermalDampingMass   = 0.0,
@@ -86,7 +86,7 @@ class GunnsFluidTankInputData : public GunnsFluidCapacitorInputData
         GunnsFluidTankInputData(const bool          malfBlockageFlag        = false,
                                 const double        malfBlockageValue       = 0.0,
                                 const double        initialVolume           = 0.0,
-                                PolyFluidInputData* initialFluidState       = 0,
+                                PolyFluidInputData* initialFluidState       = nullptr,
                                 const float         initialShellTemperature = 0.0,
                                 const float         biasHeatFlux            = 0.0);
         /// @brief    Copy constructs this Tank input data.
@@ -153,7 +153,7 @@ class GunnsFluidTank : public  GunnsFluidCapacitor
         /// @brief  Sets the temperature and partial pressure edit controls.
         void           editTemperaturePartialPressure(const bool    flag             = false,
                                                       const double  temperature      = 0.0,
-                                                      const double* partialPressures = 0);
+                                                      const double* partialPressures = nullptr);
         /// @brief  Sets an individual constituent's partial pressure rate edit controls.
         void           editPartialPressureRate(const FluidProperties::FluidType type = FluidProperties::NO_FLUID,
                                                const bool   flag                     = false,

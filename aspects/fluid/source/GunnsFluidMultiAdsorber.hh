@@ -54,7 +54,7 @@ class GunnsFluidMultiAdsorberConfigData : public GunnsFluidConductorConfigData
         std::vector<GunnsFluidAdsorptionCompound> mCompounds; /**< (--) trick_chkpnt_io(**) Absorption compunds config & input data. */
         /// @brief  Default constructs this Multiple Constituent Adsorber configuration data.
         GunnsFluidMultiAdsorberConfigData(const std::string& name                 = "",
-                                          GunnsNodeList*     nodes                = 0,
+                                          GunnsNodeList*     nodes                = nullptr,
                                           const double       maxConductivity      = 0.0,
                                           const double       expansionScaleFactor = 0.0,
                                           const double       thermalLength        = 0.0,

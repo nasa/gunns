@@ -54,7 +54,7 @@ class GunnsFluidPressureSensitiveValveConfigData : public GunnsFluidLinkConfigDa
         double      mInletDependencyCoeff1; /**< (1/kPa) trick_chkpnt_io(**) 1st order coefficient of inlet dependency effect on control pressure. */
         /// @brief  Default constructs this Pressure Sensitive Valve configuration data.
         GunnsFluidPressureSensitiveValveConfigData(const std::string& name                  = "",
-                                                   GunnsNodeList*     nodes                 = 0,
+                                                   GunnsNodeList*     nodes                 = nullptr,
                                                    const double       maxConductivity       = 0.0,
                                                    const double       expansionScaleFactor  = 0.0,
                                                    const double       rateLimit             = 0.0,

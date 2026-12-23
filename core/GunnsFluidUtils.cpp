@@ -1188,7 +1188,11 @@ bool GunnsFluidUtils::mixFluidMasses(PolyFluid* outFluid, const double outMass,
         TS_HS_EXCEPTION(TS_HS_ERROR, "GUNNS", "Total mass is <= 0.",
                         TsOutOfBoundsException, "Invalid Calling Arguments", "Unknown");
     }
-    double newMassFractions[numFluidTypes];
+    if (numFluidTypes > FluidProperties::NO_FLUID) {
+        TS_HS_EXCEPTION(TS_HS_ERROR, "GUNNS", "Number of fluid types > FluidProperties::NO_FLUID.",
+                        TsOutOfBoundsException, "Invalid Calling Arguments", "Unknown");
+    }
+    double newMassFractions[FluidProperties::NO_FLUID];
     for (int i = 0; i < numFluidTypes; ++i) {
         const double partialMass = inMass  * inFluid ->getMassFraction(i)
                                  + outMass * outFluid->getMassFraction(i);

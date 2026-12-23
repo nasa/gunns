@@ -82,7 +82,7 @@ class GunnsFluidHxDynHtcConfigData : public GunnsFluidHeatExchangerConfigData
         std::vector<GunnsFluidHxDynHtcSegment> mSegsHtc;     /**< (--)       trick_chkpnt_io(**) Optional segment overrides config data. */
         /// @brief  Default constructs this Heat Exchanger With Dynamic HTC configuration data.
         GunnsFluidHxDynHtcConfigData(const std::string& name                 = "",
-                                     GunnsNodeList*     nodes                = 0,
+                                     GunnsNodeList*     nodes                = nullptr,
                                      const double       maxConductivity      = 0.0,
                                      const double       expansionScaleFactor = 0.0,
                                      const int          numSegs              = 0,

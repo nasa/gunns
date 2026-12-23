@@ -75,7 +75,7 @@ class GunnsFluidSublimatorConfigData : public GunnsFluidLinkConfigData
         double mThermalConductivityGain;     /**< (--)    trick_chkpnt_io(**) (0-1) Recommend 0.01, thermal conductivity filter gain */
         /// @brief Default constructs this Sublimator model configuration data with arguments.
         GunnsFluidSublimatorConfigData(const std::string& name                    = "",
-                                       GunnsNodeList*     nodes                   = 0,
+                                       GunnsNodeList*     nodes                   = nullptr,
                                        const FluidProperties::FluidType gasType   = FluidProperties::NO_FLUID,
                                        const double       heatOfVaporization      = 0.0,
                                        const double       heatOfFusion            = 0.0,

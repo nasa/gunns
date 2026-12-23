@@ -24,7 +24,7 @@ LIBRARY DEPENDENCY:
 GunnsBasicSuperNetwork::GunnsBasicSuperNetwork(const std::string& name)
     :
     GunnsSuperNetworkBase(name),
-    netNodes(0)
+    netNodes(nullptr)
 {
     // nothing to do
 }
@@ -62,7 +62,7 @@ void GunnsBasicSuperNetwork::freeNodes()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 bool GunnsBasicSuperNetwork::isNullNodes() const
 {
-    return (0 == netNodes);
+    return (nullptr == netNodes);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////

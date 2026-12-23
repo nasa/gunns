@@ -60,7 +60,7 @@ GunnsThermalCapacitorHeatQueuesInputData::~GunnsThermalCapacitorHeatQueuesInputD
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 GunnsThermalCapacitorHeatQueueData::GunnsThermalCapacitorHeatQueueData()
     :
-    mHeat_queue(0),
+    mHeat_queue(nullptr),
     mHeat_queue_size(0)
 {
     // nothing to do

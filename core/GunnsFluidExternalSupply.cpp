@@ -142,16 +142,16 @@ GunnsFluidExternalSupply::GunnsFluidExternalSupply()
     :
     GunnsFluidSource      (),
     mUseNetworkCapacitance(0.0),
-    mTransformMap         (0),
+    mTransformMap         (nullptr),
     mSupplyCapacitance    (0.0),
     mSupplyPressure       (0.0),
     mSupplyTemperature    (0.0),
-    mSupplyMassFractions  (0),
-    mSupplyTcMoleFractions(0),
+    mSupplyMassFractions  (nullptr),
+    mSupplyTcMoleFractions(nullptr),
     mDemandFlux           (0.0),
     mDemandTemperature    (0.0),
-    mDemandMassFractions  (0),
-    mDemandTcMoleFractions(0)
+    mDemandMassFractions  (nullptr),
+    mDemandTcMoleFractions(nullptr)
 {
     // nothing to do
 }
@@ -166,7 +166,7 @@ GunnsFluidExternalSupply::~GunnsFluidExternalSupply()
     TS_DELETE_ARRAY(mSupplyMassFractions);
     {
         delete [] mTransformMap;
-        mTransformMap = 0;
+        mTransformMap = nullptr;
     }
 }
 

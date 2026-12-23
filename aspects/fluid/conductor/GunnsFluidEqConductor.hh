@@ -41,7 +41,7 @@ class GunnsFluidEqConductorConfigData : public GunnsFluidLinkConfigData
         bool mUseNetworkCapacitance; /**< (--) trick_chkpnt_io(**) Causes network capacitances to be available for output to external demands */
         /// @brief Default constructs this Fluid Equivalent-Circuit Conductor configuration data.
         GunnsFluidEqConductorConfigData(const std::string& name                  = "",
-                                        GunnsNodeList*     nodes                 = 0,
+                                        GunnsNodeList*     nodes                 = nullptr,
                                         const bool         useNetworkCapacitance = false);
         /// @brief Copy constructs this GUNNS Fluid Equivalent-Circuit Conductor configuration data.
         GunnsFluidEqConductorConfigData(const GunnsFluidEqConductorConfigData& that);

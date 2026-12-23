@@ -326,16 +326,16 @@ DefinedSorbantProperties::DefinedSorbantProperties()
     blockingCompounds.push_back(h2oBlockingCo2);
 
     /// - Load the sorbants with their sorbates.
-    mSilicaGelB125.addSorbate(ChemicalCompound::H2O, 0,                  0, 1.767e+2, 2.787e-5,  1.093e+3, -1.190e-3,  2.213e+1, -50.2, 0.002);
-    mSilicaGelB125.addSorbate(ChemicalCompound::CO2, &blockingCompounds, 0, 7.678e-6, 5.164e-7,  2.330e+3, -3.053e-1,  2.386e+2, -40.0, 0.011375);
-    mSilicaGel40  .addSorbate(ChemicalCompound::H2O, 0,                  0, 1.767e+2, 2.787e-5,  1.093e+3, -1.190e-3,  2.213e+1, -50.2, 0.00125);
-    mSilicaGel40  .addSorbate(ChemicalCompound::CO2, &blockingCompounds, 0, 7.678e-6, 5.164e-7,  2.330e+3, -3.053e-1,  2.386e+2, -40.0, 0.011375);
-    mZeo5aRk38    .addSorbate(ChemicalCompound::H2O, 0,                  0, 1.106e-8, 4.714e-10, 9.955e+3,  3.548e-1, -5.114e+1, -45.0, 0.007);
-    mZeo5aRk38    .addSorbate(ChemicalCompound::CO2, &blockingCompounds, 0, 9.875e-7, 6.761e-8,  5.625e+3,  2.700e-1, -2.002e+1, -38.0, 0.003);
-    mZeo5a522     .addSorbate(ChemicalCompound::H2O, 0,                  0, 1.106e-8, 4.714e-10, 9.955e+3,  3.548e-1, -5.114e+1, -45.0, 0.007);
-    mZeo5a522     .addSorbate(ChemicalCompound::CO2, &blockingCompounds, 0, 9.875e-7, 6.761e-8,  5.625e+3,  2.700e-1, -2.002e+1, -38.0, 0.003);
-    mZeo13x544    .addSorbate(ChemicalCompound::H2O, 0,                  0, 3.634e-6, 2.408e-7,  6.852e+3,  3.974e-1, -4.199e+0, -55.0, 0.007);
-    mZeo13x544    .addSorbate(ChemicalCompound::CO2, &blockingCompounds, 0, 6.509e-3, 4.884e-4,  2.991e+3,  7.487e-2,  3.810e+1, -40.0, 0.00325);
+    mSilicaGelB125.addSorbate(ChemicalCompound::H2O, nullptr,            nullptr, 1.767e+2, 2.787e-5,  1.093e+3, -1.190e-3,  2.213e+1, -50.2, 0.002);
+    mSilicaGelB125.addSorbate(ChemicalCompound::CO2, &blockingCompounds, nullptr, 7.678e-6, 5.164e-7,  2.330e+3, -3.053e-1,  2.386e+2, -40.0, 0.011375);
+    mSilicaGel40  .addSorbate(ChemicalCompound::H2O, nullptr,            nullptr, 1.767e+2, 2.787e-5,  1.093e+3, -1.190e-3,  2.213e+1, -50.2, 0.00125);
+    mSilicaGel40  .addSorbate(ChemicalCompound::CO2, &blockingCompounds, nullptr, 7.678e-6, 5.164e-7,  2.330e+3, -3.053e-1,  2.386e+2, -40.0, 0.011375);
+    mZeo5aRk38    .addSorbate(ChemicalCompound::H2O, nullptr,            nullptr, 1.106e-8, 4.714e-10, 9.955e+3,  3.548e-1, -5.114e+1, -45.0, 0.007);
+    mZeo5aRk38    .addSorbate(ChemicalCompound::CO2, &blockingCompounds, nullptr, 9.875e-7, 6.761e-8,  5.625e+3,  2.700e-1, -2.002e+1, -38.0, 0.003);
+    mZeo5a522     .addSorbate(ChemicalCompound::H2O, nullptr,            nullptr, 1.106e-8, 4.714e-10, 9.955e+3,  3.548e-1, -5.114e+1, -45.0, 0.007);
+    mZeo5a522     .addSorbate(ChemicalCompound::CO2, &blockingCompounds, nullptr, 9.875e-7, 6.761e-8,  5.625e+3,  2.700e-1, -2.002e+1, -38.0, 0.003);
+    mZeo13x544    .addSorbate(ChemicalCompound::H2O, nullptr,            nullptr, 3.634e-6, 2.408e-7,  6.852e+3,  3.974e-1, -4.199e+0, -55.0, 0.007);
+    mZeo13x544    .addSorbate(ChemicalCompound::CO2, &blockingCompounds, nullptr, 6.509e-3, 4.884e-4,  2.991e+3,  7.487e-2,  3.810e+1, -40.0, 0.00325);
 //    mSa9t         .addSorbate(ChemicalCompound::H2O, 0,                  0, 0.0,      0.0,       0.0,       0.0,       0.0,       0.0,  1.0);
 //    mSa9t         .addSorbate(ChemicalCompound::CO2, 0,                  0, 0.0,      0.0,       0.0,       0.0,       0.0,       0.0,  1.0);
     /// - Glass beads are inert and have no sorbates.

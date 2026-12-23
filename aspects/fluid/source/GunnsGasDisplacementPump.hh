@@ -51,7 +51,7 @@ class GunnsGasDisplacementPumpConfigData : public GunnsFluidSourceConfigData
         /// @brief    Default constructs this Gas Displacement Pump model configuration data with
         ///           arguments.
         GunnsGasDisplacementPumpConfigData(const std::string& name             = "",
-                                           GunnsNodeList*     nodes            = 0,
+                                           GunnsNodeList*     nodes            = nullptr,
                                            const double       cycleVolume      = 0.0,
                                            const double       driveRatio       = 1.0,
                                            const double       thermalLength    = 0.0,

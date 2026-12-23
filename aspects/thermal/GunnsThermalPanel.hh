@@ -75,9 +75,9 @@ class GunnsThermalPanelConfigData : public GunnsThermalSourceConfigData
 
         /// @brief  Default constructs this ThermalPanel configuration data.
         GunnsThermalPanelConfigData(const std::string& name   = "unnamed panel",
-                                    GunnsNodeList* nodes      = 0,
+                                    GunnsNodeList* nodes      = nullptr,
                                     const double tuningScalar = 1.0,
-               std::vector<double>* fluxDistributionFractions = 0,
+               std::vector<double>* fluxDistributionFractions = nullptr,
                                     const double absorptivity = 0.5,
                                     const double area         = 1.0);
 

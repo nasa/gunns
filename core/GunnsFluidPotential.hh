@@ -45,7 +45,7 @@ class GunnsFluidPotentialConfigData : public GunnsFluidConductorConfigData
     public:
         /// @brief Default constructs this Fluid Potential configuration data.
         GunnsFluidPotentialConfigData(const std::string& name                 = "",
-                                      GunnsNodeList*     nodes                = 0,
+                                      GunnsNodeList*     nodes                = nullptr,
                                       const double       maxConductivity      = 0.0,
                                       const double       expansionScaleFactor = 0.0);
 

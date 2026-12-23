@@ -47,7 +47,7 @@ class GunnsFluid3WayCheckValveConfigData : public GunnsFluid3WayValveConfigData
         double        mMinPressureDiff;    /**< (kPa)  trick_chkpnt_io(**) Pressure differential range at which valve is stuck at half open. */
         /// @brief Default constructs this Three Way Check Valve configuration data.
         GunnsFluid3WayCheckValveConfigData(const std::string& name                  = "",
-                                           GunnsNodeList*     nodes                 = 0,
+                                           GunnsNodeList*     nodes                 = nullptr,
                                            const bool         positionPathB         = false,
                                            const double       maxConductivityA      = 0.0,
                                            const double       maxConductivityB      = 0.0,

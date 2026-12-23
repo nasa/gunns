@@ -101,8 +101,8 @@ class GunnsElectResistiveUserLoad : public GunnsElectUserLoad
     TS_MAKE_SIM_COMPATIBLE(GunnsElectResistiveUserLoad);
     public:
         /// @brief Default Constructor.
-        GunnsElectResistiveUserLoad(GunnsElectResistiveUserLoadConfigData* configData = 0,
-                                    GunnsElectResistiveUserLoadInputData*  inputData  = 0);
+        GunnsElectResistiveUserLoad(GunnsElectResistiveUserLoadConfigData* configData = nullptr,
+                                    GunnsElectResistiveUserLoadInputData*  inputData  = nullptr);
         /// @brief Default destructor.
         virtual     ~GunnsElectResistiveUserLoad();
         /// @brief Loads the config & input data.

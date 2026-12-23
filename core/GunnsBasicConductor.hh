@@ -47,7 +47,7 @@ class GunnsBasicConductorConfigData : public GunnsBasicLinkConfigData
 
         /// @brief Default constructs this Basic Conductor configuration data.
         GunnsBasicConductorConfigData(const std::string& name                = "",
-                                      GunnsNodeList*     nodes               = 0,
+                                      GunnsNodeList*     nodes               = nullptr,
                                       const double       defaultConductivity = 0.0);
 
         /// @brief Default destructs this Basic Conductor configuration data.

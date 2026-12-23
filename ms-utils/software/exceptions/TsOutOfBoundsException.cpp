@@ -23,7 +23,7 @@ LIBRARY DEPENDENCY:
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 TsOutOfBoundsException::TsOutOfBoundsException(const std::string& message,
                                                const std::string& thrower,
-                                               const std::string& cause) throw ()
+                                               const std::string& cause) noexcept
     :
     TsBaseException("TsOutOfBoundsException", message, thrower, cause)
 {
@@ -35,7 +35,7 @@ TsOutOfBoundsException::TsOutOfBoundsException(const std::string& message,
 ///
 /// @details    Copy constructs this out of bounds exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsOutOfBoundsException::TsOutOfBoundsException(const TsOutOfBoundsException& that) throw ()
+TsOutOfBoundsException::TsOutOfBoundsException(const TsOutOfBoundsException& that) noexcept
     :
     TsBaseException(that)
 {
@@ -45,7 +45,7 @@ TsOutOfBoundsException::TsOutOfBoundsException(const TsOutOfBoundsException& tha
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @details    Default destructs this out of bounds exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsOutOfBoundsException::~TsOutOfBoundsException() throw ()
+TsOutOfBoundsException::~TsOutOfBoundsException() noexcept
 {
     // nothing to do
 }
@@ -57,7 +57,7 @@ TsOutOfBoundsException::~TsOutOfBoundsException() throw ()
 ///
 /// @details    Assigns this out of bounds exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsOutOfBoundsException& TsOutOfBoundsException::operator =(const TsOutOfBoundsException& that) throw ()
+TsOutOfBoundsException& TsOutOfBoundsException::operator =(const TsOutOfBoundsException& that) noexcept
 {
     if (this != &that) {
         this->TsBaseException::operator=(that);

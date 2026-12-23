@@ -56,10 +56,10 @@ class PolyFluidConfigData
         int                                       mNTypes;         /**<    (--) trick_chkpnt_io(**) Number of constituent types */
         const GunnsFluidTraceCompoundsConfigData* mTraceCompounds; /**<    (--) trick_chkpnt_io(**) Optional pointer to the trace compounds config data. */
         /// @brief Constructs this PolyFluid configuration data.
-        PolyFluidConfigData(const DefinedFluidProperties*             properties     = 0,
-                            const FluidProperties::FluidType*         types          = 0,
+        PolyFluidConfigData(const DefinedFluidProperties*             properties     = nullptr,
+                            const FluidProperties::FluidType*         types          = nullptr,
                             const int                                 nTypes         = 0,
-                            const GunnsFluidTraceCompoundsConfigData* traceCompounds = 0);
+                            const GunnsFluidTraceCompoundsConfigData* traceCompounds = nullptr);
         /// @brief Copy constructs this PolyFluid configuration data.
         PolyFluidConfigData(const PolyFluidConfigData& that);
         /// @brief Default destructs this PolyFluid configuration data.
@@ -92,8 +92,8 @@ class PolyFluidInputData : public MonoFluidInputData
                            const double                             pressure       = 0.0,
                            const double                             flowRate       = 0.0,
                            const double                             mass           = 0.0,
-                           double*                                  massFraction   = 0,
-                           const GunnsFluidTraceCompoundsInputData* traceCompounds = 0);
+                           double*                                  massFraction   = nullptr,
+                           const GunnsFluidTraceCompoundsInputData* traceCompounds = nullptr);
         /// @brief Copy constructs this PolyFluid input data.
         PolyFluidInputData(const PolyFluidInputData& that);
         /// @brief Default destructs this PolyFluid input data.

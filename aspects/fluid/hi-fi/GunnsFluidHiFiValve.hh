@@ -44,7 +44,7 @@ class GunnsFluidHiFiValveConfigData : public GunnsFluidHiFiOrificeConfigData
     public:
         /// @brief  Default constructs this Hi-Fi Valve configuration data.
         GunnsFluidHiFiValveConfigData(const std::string& name                 = "",
-                                      GunnsNodeList*     nodes                = 0,
+                                      GunnsNodeList*     nodes                = nullptr,
                                       const CoeffTypes   coefficientType      = DISCHARGE_COEFF,
                                       const double       coefficientValue     = 0.0,
                                       const double       throatDiameter       = 0.0,

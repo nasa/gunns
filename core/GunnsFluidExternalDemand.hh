@@ -51,13 +51,13 @@ class GunnsFluidExternalDemandConfigData : public GunnsFluidPotentialConfigData
         /// @brief Default constructs this Fluid External Demand configuration data.
         GunnsFluidExternalDemandConfigData(
                 const std::string&         name                  = "",
-                GunnsNodeList*             nodes                 = 0,
+                GunnsNodeList*             nodes                 = nullptr,
                 const double               maxConductivity       = 0.0,
                 const double               expansionScaleFactor  = 0.0,
                 const double               filterMinConductivity = 1.0,
                 const double               filterMinDeltaP       = 1.0E-8,
                 const double               filterCapacitanceGain = 0.05,
-                PolyFluidConfigData*       externalConfig        = 0,
+                PolyFluidConfigData*       externalConfig        = nullptr,
                 FluidProperties::FluidType convertToType         = FluidProperties::NO_FLUID);
 
         /// @brief Default destructs this Fluid External Demand configuration data.
@@ -91,8 +91,8 @@ class GunnsFluidExternalDemandInputData : public GunnsFluidPotentialInputData
                                           const double  sourcePressure        = 0.0,
                                           const double  supplyCapacitance     = 0.0,
                                           const double  supplyTemperature     = 0.0,
-                                                double* supplyMassFractions   = 0,
-                                                double* supplyTcMoleFractions = 0);
+                                                double* supplyMassFractions   = nullptr,
+                                                double* supplyTcMoleFractions = nullptr);
 
         /// @brief Copy constructs this Fluid External Demand input data.
         GunnsFluidExternalDemandInputData(const GunnsFluidExternalDemandInputData& that);

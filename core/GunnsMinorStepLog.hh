@@ -84,7 +84,7 @@ class GunnsMinorStepData
         std::vector<double>                 mNodesConvergence; /**< ** (1) trick_chkpnt_io(**) Non-linear network nodes convergence of the minor step. */
         std::vector<GunnsMinorStepLinkData> mLinksData;        /**< ** (1) trick_chkpnt_io(**) Links data for the minor step. */
         /// @brief  Default constructor for the GUNNS Solver Minor Step Log Data.
-        GunnsMinorStepData(const unsigned int networkSize = 0, const unsigned int numLinks = 0, GunnsBasicLink** links = 0);
+        GunnsMinorStepData(const unsigned int networkSize = 0, const unsigned int numLinks = 0, GunnsBasicLink** links = nullptr);
         /// @brief  Default destructor for the GUNNS Solver Minor Step Log Data.
         virtual ~GunnsMinorStepData();
         /// @brief  Copy constructor for the GUNNS Solver Minor Step Log Link Data.

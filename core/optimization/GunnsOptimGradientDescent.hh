@@ -50,6 +50,8 @@ struct GunnsOptimGradientDescentState
         double              mRunId;        /**< (1) MC Slave run ID. */
         /// @brief Default constructor for this Gradient Descent Optimizer state.
         GunnsOptimGradientDescentState(const unsigned int size = 0);
+        /// @brief Copy constructor for this Gradient Descent Optimizer state.
+        GunnsOptimGradientDescentState(const GunnsOptimGradientDescentState& that);
         /// @brief Custom assignment operator for this Gradient Descent Optimizer state.
         GunnsOptimGradientDescentState& operator =(const GunnsOptimGradientDescentState& that);
 };

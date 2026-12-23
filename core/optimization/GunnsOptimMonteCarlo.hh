@@ -66,7 +66,7 @@ class GunnsOptimMonteCarlo
         /// @brief Creates an optimizer of the given type that this Monte Carlo Manager will use.
         void addOptimizer(const GunnsOptimFactory::OptimizerType type);
         /// @brief Adds a MC model input variable, a variable that is to be optimized.
-        void addInput(const std::string& varName, double* address, const double min, const double max, GunnsOptimMonteCarloConstraint* constraint = 0);
+        void addInput(const std::string& varName, double* address, const double min, const double max, GunnsOptimMonteCarloConstraint* constraint = nullptr);
         /// @brief Adds a model output variable that is compared against a target scalar value for the optimization cost function.
         void addOutput(const std::string& varName, double* address, const double targetValue = 0.0, const double costWeight = 1.0);
         /// @brief Adds the set of values of the model output variables for the next time step of the target trajectory.

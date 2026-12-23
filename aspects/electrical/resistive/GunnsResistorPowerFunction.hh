@@ -47,7 +47,7 @@ class GunnsResistorPowerFunctionConfigData : public GunnsBasicLinkConfigData
         bool   mUseTangentLine; /**< (--) trick_chkpnt_io(**) Flag to enable tangent-line approximation. */
         /// @brief Default constructs this Resistor With Power Function configuration data.
         GunnsResistorPowerFunctionConfigData(const std::string& name           = "",
-                                             GunnsNodeList*     nodes          = 0,
+                                             GunnsNodeList*     nodes          = nullptr,
                                              const double       resistance     = 0.0,
                                              const double       exponent       = 0.0,
                                              const bool         useTangentLine = false);

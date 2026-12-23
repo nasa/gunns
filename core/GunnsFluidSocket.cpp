@@ -123,7 +123,7 @@ GunnsFluidSocket::GunnsFluidSocket()
     mMalfLeakRateFlag(false),
     mMalfLeakRateValue(0.0),
     mSelfSealing(false),
-    mConnection(0),
+    mConnection(nullptr),
     mHasConnection(false),
     mPreviousLeakRate(0.0),
     mLeakConductivity(0.0)
@@ -175,7 +175,7 @@ void GunnsFluidSocket::initialize(const GunnsFluidSocketConfigData& configData,
     mMalfLeakRateValue = inputData.mMalfLeakRateValue;
 
     /// - Initialize state data.
-    mConnection        = 0;
+    mConnection        = nullptr;
     mHasConnection     = false;
     mPreviousLeakRate  = 0.0;
     mLeakConductivity  = 0.0;
@@ -279,7 +279,7 @@ int GunnsFluidSocket::requestDisconnection(const GunnsFluidJumperPlug* plug)
     checkInitialization();
 
     if (plug == mConnection) {
-        mConnection    = 0;
+        mConnection    = nullptr;
         mHasConnection = false;
     }
     return mNodeMap[1];

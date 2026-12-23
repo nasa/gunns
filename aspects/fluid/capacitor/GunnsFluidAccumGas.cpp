@@ -174,7 +174,7 @@ GunnsFluidAccumGas::GunnsFluidAccumGas()
     mEditPressureValue(0.0),
     mEditPressureRate(0.0),
     mEditPressureTimer(0.0),
-    mGasInternalFluid(0),
+    mGasInternalFluid(nullptr),
     mMaxForcePressureRate(0.0),
     mPressureMalfSet(false),
     mEditHoldPressure(0.0)
@@ -697,7 +697,7 @@ void GunnsFluidAccumGas::validate(const GunnsFluidAccumGasConfigData& configData
                     "Force pressure Max Rate must be greater than 0.0.");
     }
     /// - Throw an exception on fluid input data pointer being NULL.
-    if (0 == inputData.mGasFluidInputData) {
+    if (nullptr == inputData.mGasFluidInputData) {
         GUNNS_ERROR(TsInitializationException, "Invalid Configuration Data",
                     "Gas fluid input data is NULL.");
     }

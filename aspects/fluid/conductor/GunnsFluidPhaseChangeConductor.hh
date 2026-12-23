@@ -48,7 +48,7 @@ class GunnsFluidPhaseChangeConductorConfigData : public GunnsFluidConductorConfi
         /// @brief  Default constructs this Phase Change Conductor configuration data.
         GunnsFluidPhaseChangeConductorConfigData(
                 const std::string&               name            = "",
-                GunnsNodeList*                   nodes           = 0,
+                GunnsNodeList*                   nodes           = nullptr,
                 const double                     maxConductivity = 0.0,
                 const FluidProperties::FluidType liquidType      = FluidProperties::NO_FLUID,
                 const FluidProperties::FluidType gasType         = FluidProperties::NO_FLUID,

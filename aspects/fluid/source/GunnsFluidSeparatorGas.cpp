@@ -164,7 +164,7 @@ GunnsFluidSeparatorGas::GunnsFluidSeparatorGas()
     mLiquidDeltaP(0.0),
     mRelativeHumidity(0.0),
     mSeparationRate(0.0),
-    mSeparatedLiquid(0),
+    mSeparatedLiquid(nullptr),
     mTransferTemperature(0.0),
     mTransferPressure(0.0),
     mLiquidOverflow(false)

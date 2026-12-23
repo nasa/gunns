@@ -128,10 +128,10 @@ GunnsFluidEvaporation::GunnsFluidEvaporation()
     mGasType(FluidProperties::NO_FLUID),
     mEvaporationCoeff(0.0),
     mPoolMassExponent(0.0),
-    mLiquidPoolAccum(0),
+    mLiquidPoolAccum(nullptr),
     mGasTotalPressure(0.0),
     mGasMWeight(0.0),
-    mEvaporationFluid(0),
+    mEvaporationFluid(nullptr),
     mLiquidPoolMass(0.0)
 {
     // nothing to do

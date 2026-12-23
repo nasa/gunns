@@ -73,7 +73,7 @@ GunnsMultiLinkConnector::GunnsMultiLinkConnector(GunnsNetworkBase* network, cons
     :
     GunnsNetworkSpotter(),
     mNetwork(*network),
-    mJointNetwork(0),
+    mJointNetwork(nullptr),
     mJointType(jointType),
     mConnections()
 {
@@ -87,7 +87,7 @@ GunnsMultiLinkConnector::~GunnsMultiLinkConnector()
 {
     for(unsigned int i=0; i<mConnections.size(); ++i){
         delete mConnections[i];
-        mConnections[i] = 0;
+        mConnections[i] = nullptr;
     }
 }
 

@@ -59,14 +59,14 @@ class GunnsFluidReactorConfigData : public GunnsFluidConductorConfigData
         double*                         mReagentEfficiency;  /**< (1/kg) trick_chkpnt_io(**) Optional array of reaction reagent efficiency per unit mass. */
         /// @brief    Default constructs this Chemical Reactor configuration data.
         GunnsFluidReactorConfigData(const std::string&              name                 = "",
-                                    GunnsNodeList*                  nodes                = 0,
+                                    GunnsNodeList*                  nodes                = nullptr,
                                     const double                    maxConductivity      = 0.0,
                                     const double                    expansionScaleFactor = 0.0,
-                                    const DefinedChemicalReactions* reactions            = 0,
-                                    ChemicalReaction::Type*         reactionTypes        = 0,
+                                    const DefinedChemicalReactions* reactions            = nullptr,
+                                    ChemicalReaction::Type*         reactionTypes        = nullptr,
                                     const int                       nReactions           = 0,
-                                    const DefinedChemicalCompounds* compounds            = 0,
-                                    ChemicalCompound::Type*         compoundTypes        = 0,
+                                    const DefinedChemicalCompounds* compounds            = nullptr,
+                                    ChemicalCompound::Type*         compoundTypes        = nullptr,
                                     const int                       nCompounds           = 0,
                                     const double                    thermalLength        = 0.0,
                                     const double                    thermalDiameter      = 0.0,
@@ -98,7 +98,7 @@ class GunnsFluidReactorInputData : public GunnsFluidConductorInputData
         /// @brief    Default constructs this Chemical Reactor input data with arguments.
         GunnsFluidReactorInputData(const bool   malfBlockageFlag  = false,
                                    const double malfBlockageValue = 0.0,
-                                   double*      totalMasses       = 0,
+                                   double*      totalMasses       = nullptr,
                                    const double wallTemperature   = 0.0);
         /// @brief    Copy constructs this Chemical Reactor input data.
         GunnsFluidReactorInputData(const GunnsFluidReactorInputData& that);

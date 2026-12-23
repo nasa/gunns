@@ -561,19 +561,19 @@ GunnsElectPvString::GunnsElectPvString()
     mMalfDegradeFlag(false),
     mMalfDegradeValue(0.0),
     mName(""),
-    mConfig(0),
-    mInput(0),
+    mConfig(nullptr),
+    mInput(nullptr),
     mShuntVoltageDrop(0.0),
     mSeriesVoltageDrop(0.0),
     mShortCircuitCurrent(0.0),
     mOpenCircuitVoltage(0.0),
-    mEqProps(0),
+    mEqProps(nullptr),
     mMpp(),
     mTerminal(),
     mNumBypassedGroups(0),
     mNumActiveCells(0),
     mShunted(false),
-    mRefCell(0)
+    mRefCell(nullptr)
 {
     // nothing to do
 }
@@ -599,13 +599,13 @@ GunnsElectPvString::GunnsElectPvString(const GunnsElectPvStringConfigData* confi
     mSeriesVoltageDrop(0.0),
     mShortCircuitCurrent(0.0),
     mOpenCircuitVoltage(0.0),
-    mEqProps(0),
+    mEqProps(nullptr),
     mMpp(),
     mTerminal(),
     mNumBypassedGroups(0),
     mNumActiveCells(0),
     mShunted(false),
-    mRefCell(0)
+    mRefCell(nullptr)
 {
     // nothing to do
 }

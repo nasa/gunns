@@ -194,7 +194,7 @@ GunnsFluidHxDynHtcInputData::~GunnsFluidHxDynHtcInputData()
 GunnsFluidHxDynHtc::GunnsFluidHxDynHtc()
     :
     GunnsFluidHeatExchanger(),
-    mSegsDynHtc(0)
+    mSegsDynHtc(nullptr)
 {
     // nothing to do
 }

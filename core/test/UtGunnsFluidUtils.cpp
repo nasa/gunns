@@ -1260,3 +1260,36 @@ void UtGunnsFluidUtils::testMoleToPpFraction()
 
     std::cout << "... Pass";
 }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+/// @details  Tests the mixFluidMasses method in GunnsFluidUtils.
+////////////////////////////////////////////////////////////////////////////////////////////////////
+void UtGunnsFluidUtils::testMixFluidMasses()
+{
+    std::cout << "\n UtGunnsFluidUtils ...... 20: testMixFluidMasses ....................";
+
+    /// - Test nominal mixing of 1 kg of fluid 2 into 2 kg of fluid 1.
+    const double outMass = 2.0;
+    const double inMass  = 1.0;
+    double expected[3];
+    for (int i = 0; i < 3; ++i) {
+        expected[i] = (outMass * tFluid1->getMassFraction(i) + inMass * tFluid2->getMassFraction(i))
+                    / (outMass + inMass);
+    }
+    GunnsFluidUtils::mixFluidMasses(tFluid1, outMass, tFluid2, inMass, 3);
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(outMass + inMass, tFluid1->getMass(),         DBL_EPSILON);
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(expected[0],      tFluid1->getMassFraction(0), DBL_EPSILON);
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(expected[1],      tFluid1->getMassFraction(1), DBL_EPSILON);
+    CPPUNIT_ASSERT_DOUBLES_EQUAL(expected[2],      tFluid1->getMassFraction(2), DBL_EPSILON);
+
+    /// - Test exception on zero total mass.
+    CPPUNIT_ASSERT_THROW(GunnsFluidUtils::mixFluidMasses(tFluid1, 0.0, tFluid2, 0.0, 3),
+                         TsOutOfBoundsException);
+
+    /// - Test exception on number of fluid types > NO_FLUID.
+    CPPUNIT_ASSERT_THROW(GunnsFluidUtils::mixFluidMasses(tFluid1, outMass, tFluid2, inMass,
+                                                         FluidProperties::NO_FLUID + 1),
+                         TsOutOfBoundsException);
+
+    std::cout << "... Pass \n";
+}

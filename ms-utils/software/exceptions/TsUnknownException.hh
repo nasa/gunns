@@ -42,13 +42,13 @@ class TsUnknownException: public TsBaseException
         ///         root cause.
         TsUnknownException(const std::string& message = "",
                            const std::string& thrower = "",
-                           const std::string& cause   = "") throw ();
+                           const std::string& cause   = "") noexcept;
         /// @brief  Copy constructs this exception.
-        TsUnknownException(const TsUnknownException &that) throw ();
+        TsUnknownException(const TsUnknownException &that) noexcept;
         /// @brief  Default destructs this exception.
-        virtual ~TsUnknownException() throw ();
+        virtual ~TsUnknownException() noexcept;
         /// @brief  Assigns this exception.
-        TsUnknownException& operator =(const TsUnknownException& that) throw ();
+        TsUnknownException& operator =(const TsUnknownException& that) noexcept;
 };
 
 /// @}

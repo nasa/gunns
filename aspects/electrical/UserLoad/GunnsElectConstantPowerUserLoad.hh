@@ -103,8 +103,8 @@ class GunnsElectConstantPowerUserLoad : public GunnsElectUserLoad
     TS_MAKE_SIM_COMPATIBLE(GunnsElectConstantPowerUserLoad);
     public:
         /// @brief Default Constructor.
-        GunnsElectConstantPowerUserLoad(GunnsElectConstantPowerUserLoadConfigData* configData = 0,
-                                        GunnsElectConstantPowerUserLoadInputData*  inputData  = 0);
+        GunnsElectConstantPowerUserLoad(GunnsElectConstantPowerUserLoadConfigData* configData = nullptr,
+                                        GunnsElectConstantPowerUserLoadInputData*  inputData  = nullptr);
         /// @brief Default destructor.
         virtual     ~GunnsElectConstantPowerUserLoad();
         /// @brief Loads the config & input data.

@@ -46,7 +46,7 @@ class GunnsFluidHatchConfigData : public GunnsFluidValveConfigData
         double   mLength1;           /**< (m) trick_chkpnt_io(**) Distance from hatch to center of port 1 node volume */
         /// @brief    Default constructs this Hatch configuration data.
         GunnsFluidHatchConfigData(const std::string& name                 = "",
-                                  GunnsNodeList*     nodes                = 0,
+                                  GunnsNodeList*     nodes                = nullptr,
                                   const double       maxConductivity      = 0.0,
                                   const double       expansionScaleFactor = 0.0,
                                   const double       thermalLength        = 0.0,

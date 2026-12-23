@@ -135,7 +135,7 @@ ThermostatInputData::~ThermostatInputData()
 Thermostat::Thermostat()
     :
     HtrControl(),
-    mTempSensor(0),
+    mTempSensor(nullptr),
     mMalfSetptLowFlag(false),
     mMalfSetptHighFlag(false),
     mMalfSetptLowValue(0.0),

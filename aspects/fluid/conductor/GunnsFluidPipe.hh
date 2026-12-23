@@ -44,7 +44,7 @@ class GunnsFluidPipeConfigData : public GunnsFluidConductorConfigData
         double        mSurfaceRoughness;    /**< (m) trick_chkpnt_io(**) Tube wall surface roughness for thermal convection. */
         /// @brief    Default constructs this Pipe configuration data.
         GunnsFluidPipeConfigData(const std::string& name                 = "",
-                                 GunnsNodeList*     nodes                = 0,
+                                 GunnsNodeList*     nodes                = nullptr,
                                  const double       maxConductivity      = 0.0,
                                  const double       expansionScaleFactor = 0.0,
                                  const double       thermalLength        = 0.0,

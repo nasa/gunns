@@ -49,8 +49,8 @@ class GunnsFluidExternalSupplyConfigData : public GunnsFluidSourceConfigData
         /// @brief Default constructs this Fluid External Supply configuration data.
         GunnsFluidExternalSupplyConfigData(
                 const std::string&         name                  = "",
-                GunnsNodeList*             nodes                 = 0,
-                PolyFluidConfigData*       externalConfig        = 0,
+                GunnsNodeList*             nodes                 = nullptr,
+                PolyFluidConfigData*       externalConfig        = nullptr,
                 FluidProperties::FluidType convertToType         = FluidProperties::NO_FLUID,
                 const bool                 useNetworkCapacitance = false);
 
@@ -84,8 +84,8 @@ class GunnsFluidExternalSupplyInputData : public GunnsFluidSourceInputData
                                           const double  malfBlockageValue     = 0.0,
                                           const double  flowDemand            = 0.0,
                                           const double  demandTemperature     = 0.0,
-                                                double* demandMassFractions   = 0,
-                                                double* demandTcMoleFractions = 0);
+                                                double* demandMassFractions   = nullptr,
+                                                double* demandTcMoleFractions = nullptr);
 
         /// @brief    Default destructs this Fluid External Supply input data.
         virtual ~GunnsFluidExternalSupplyInputData();

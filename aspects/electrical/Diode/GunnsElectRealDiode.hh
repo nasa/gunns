@@ -49,7 +49,7 @@ class GunnsElectRealDiodeConfigData : public GunnsBasicPotentialConfigData
         double mVoltageDrop;         /**< (V)     trick_chkpnt_io(**) Diode junction voltage drop in forward bias. */
         /// @brief Default constructs this Real Diode configuration data.
         GunnsElectRealDiodeConfigData(const std::string& name               = "",
-                                      GunnsNodeList*     nodes              = 0,
+                                      GunnsNodeList*     nodes              = nullptr,
                                       const double       forwardConductance = 0.0,
                                       const double       reverseConductance = 0.0,
                                       const double       voltageDrop        = 0.0);

@@ -46,7 +46,7 @@ class GunnsFluidSourceBoundaryConfigData : public GunnsFluidLinkConfigData
         bool mTraceCompoundsOnly; /**< (1) trick_chkpnt_io(**) True only flows trace compounds, not bulk fluid. */
         /// @brief Default constructs this Fluid Source Boundary configuration data.
         GunnsFluidSourceBoundaryConfigData(const std::string& name               = "",
-                                           GunnsNodeList*     nodes              = 0,
+                                           GunnsNodeList*     nodes              = nullptr,
                                            const bool         flipFlowSign       = false,
                                            const bool         traceCompoundsOnly = false);
         /// @brief Default destructs this Fluid Source Boundary configuration data.
@@ -74,7 +74,7 @@ class GunnsFluidSourceBoundaryInputData : public GunnsFluidLinkInputData
         GunnsFluidSourceBoundaryInputData(const bool          malfBlockageFlag  = false,
                                           const double        malfBlockageValue = 0.0,
                                           const double        flowDemand        = 0.0,
-                                          PolyFluidInputData* internalFluid     = 0);
+                                          PolyFluidInputData* internalFluid     = nullptr);
         /// @brief    Default destructs this Fluid Source Boundary input data.
         virtual ~GunnsFluidSourceBoundaryInputData();
         /// @brief    Copy constructs this Fluid Source Boundary input data.

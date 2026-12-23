@@ -58,7 +58,7 @@ class ParseTool
         ////////////////////////////////////////////////////////////////////////////////////////////
         ~ParseTool();
         /// @brief  Trims whitespace and quotes from a string.
-        static const std::string trim(std::string s, const char* removeChars = 0);
+        static const std::string trim(std::string s, const char* removeChars = nullptr);
         /// @brief  Stores data from a character-delimited line into a vector.
         static void splitLineByCharacter(std::vector<std::string>& v,
                                                 const std::string& s,
@@ -75,8 +75,8 @@ class ParseTool
         static void parseLines(std::vector<std::string>& linesVector,
                                              const char* fileName,
                                              const int   maxLineWidth = 50000,
-                                             const char* removeChars  = 0,
-                                             const char* commentChars = 0
+                                             const char* removeChars  = nullptr,
+                                             const char* commentChars = nullptr
                                               );
     protected:
         /// @brief  Checks accessibility of a requested file and opens it for parsing.

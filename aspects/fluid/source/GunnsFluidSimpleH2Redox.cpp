@@ -107,9 +107,9 @@ GunnsFluidSimpleH2Redox::GunnsFluidSimpleH2Redox()
     mH2MoleRate(0.0),
     mO2MoleRate(0.0),
     mH2OMoleRate(0.0),
-    mH2Fluid(0),
-    mO2Fluid(0),
-    mH2OFluid(0)
+    mH2Fluid(nullptr),
+    mO2Fluid(nullptr),
+    mH2OFluid(nullptr)
 {
     // nothing to do
 }

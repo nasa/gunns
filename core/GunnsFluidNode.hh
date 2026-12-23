@@ -61,8 +61,8 @@ class GunnsFluidNode : public GunnsBasicNode
 
         /// @brief Initializes the node
         void           initialize(const std::string&         name              = "",
-                                  const PolyFluidConfigData* fluidConfig       = 0,
-                                  const PolyFluidInputData*  initialFluidState = 0);
+                                  const PolyFluidConfigData* fluidConfig       = nullptr,
+                                  const PolyFluidInputData*  initialFluidState = nullptr);
 
         /// @brief Prepares the node for initial run start
         virtual void   prepareForStart();
@@ -104,7 +104,7 @@ class GunnsFluidNode : public GunnsBasicNode
         virtual double computeCompression();
 
         /// @brief Collect fluid mass flow into the node
-        virtual void   collectInflux(const double fluxRate, const PolyFluid *fluid = 0);
+        virtual void   collectInflux(const double fluxRate, const PolyFluid *fluid = nullptr);
 
         /// @brief Collect trace compounds flows into the node, separate from bulk fluid flows.
         void           collectTc(const int tcIndex, const double rate);

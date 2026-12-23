@@ -46,7 +46,7 @@ class GunnsFluidHeaterConfigData : public GunnsFluidLinkConfigData
         ///           between the nodes.  It is mainly intended as a tuning parameter.
         double mHeaterEfficiency;     /**< (--)  trick_chkpnt_io(**) (0-1) Heater efficiency */
         GunnsFluidHeaterConfigData(const std::string& name             = "",
-                                   GunnsNodeList*     nodes            = 0,
+                                   GunnsNodeList*     nodes            = nullptr,
                                    const double       heaterEfficiency = 1.0);
         /// @brief Default destructs this Heater model configuration data.
         virtual ~GunnsFluidHeaterConfigData();

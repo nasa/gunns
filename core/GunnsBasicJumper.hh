@@ -50,10 +50,10 @@ class GunnsBasicJumperConfigData : public GunnsBasicConductorConfigData
         bool                  mSelfSealing1; /**< (--) trick_chkpnt_io(**) Plug 1 self-seals when un-plugged */
         /// @brief Default constructs this Basic Jumper configuration data.
         GunnsBasicJumperConfigData(const std::string&    name                = "",
-                                   GunnsNodeList*        nodes               = 0,
+                                   GunnsNodeList*        nodes               = nullptr,
                                    const double          defaultConductivity = 0.0,
-                                   GunnsBasicJumperPlug* plug0               = 0,
-                                   GunnsBasicJumperPlug* plug1               = 0,
+                                   GunnsBasicJumperPlug* plug0               = nullptr,
+                                   GunnsBasicJumperPlug* plug1               = nullptr,
                                    const bool            selfSealing0        = false,
                                    const bool            selfSealing1        = false);
         /// @brief Default destructs this Basic Jumper configuration data.

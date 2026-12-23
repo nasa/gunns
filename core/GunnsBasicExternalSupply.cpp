@@ -109,7 +109,7 @@ GunnsBasicExternalSupply::GunnsBasicExternalSupply()
     :
     GunnsBasicSource(),
     mSupplyPotential(0.0),
-    mDemandFlux_queue(0),
+    mDemandFlux_queue(nullptr),
     mDemandFlux_queue_size(0)
 {
     // nothing to do

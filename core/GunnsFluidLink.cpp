@@ -114,7 +114,7 @@ GunnsFluidLinkInputData::~GunnsFluidLinkInputData()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 GunnsFluidLink::GunnsFluidLink(const int numPorts):
     GunnsBasicLink(numPorts),
-    mInternalFluid(0),
+    mInternalFluid(nullptr),
     mFlowRate(0.0),
     mVolFlowRate(0.0)
 {
@@ -329,7 +329,7 @@ void GunnsFluidLink::createInternalFluid(const PolyFluidInputData& initialFluidS
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 const PolyFluid* GunnsFluidLink::getNodeContent(const int port) const
 {
-    const PolyFluid* result = 0;
+    const PolyFluid* result = nullptr;
 
     if (port >= 0 && port < mNumPorts) {
         result = mNodes[port]->getContent();

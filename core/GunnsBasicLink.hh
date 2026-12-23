@@ -56,7 +56,7 @@ class GunnsBasicLinkConfigData
 
         /// @brief Default constructs this Basic Link configuration data.
         GunnsBasicLinkConfigData(const std::string& name     = "",
-                                 GunnsNodeList*     nodeList = 0);
+                                 GunnsNodeList*     nodeList = nullptr);
 
         /// @brief Default destructs this Basic Link configuration data.
         virtual ~GunnsBasicLinkConfigData();

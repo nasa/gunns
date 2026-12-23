@@ -35,7 +35,7 @@ GunnsOptimBaseConfigData::~GunnsOptimBaseConfigData()
 GunnsOptimBase::GunnsOptimBase()
     :
     mName(""),
-    mInStatesMaster(0),
+    mInStatesMaster(nullptr),
     mGlobalRunCounter(0),
     mRunCounter(0),
     mEpoch(0),

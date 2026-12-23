@@ -23,7 +23,7 @@ LIBRARY DEPENDENCY:
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 TsParseException::TsParseException(const std::string& message,
                                    const std::string& thrower,
-                                   const std::string& cause) throw ()
+                                   const std::string& cause) noexcept
     :
     TsBaseException("TsParseException", message, thrower, cause)
 {
@@ -35,7 +35,7 @@ TsParseException::TsParseException(const std::string& message,
 ///
 /// @details    Copy constructs this parse exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsParseException::TsParseException(const TsParseException& that) throw ()
+TsParseException::TsParseException(const TsParseException& that) noexcept
     :
     TsBaseException(that)
 {
@@ -45,7 +45,7 @@ TsParseException::TsParseException(const TsParseException& that) throw ()
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @details    Default destructs this parse exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsParseException::~TsParseException() throw ()
+TsParseException::~TsParseException() noexcept
 {
     // nothing to do
 }
@@ -57,7 +57,7 @@ TsParseException::~TsParseException() throw ()
 ///
 /// @details    Assigns this parse exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsParseException& TsParseException::operator =(const TsParseException& that) throw ()
+TsParseException& TsParseException::operator =(const TsParseException& that) noexcept
 {
     if (this != &that) {
         this->TsBaseException::operator=(that);

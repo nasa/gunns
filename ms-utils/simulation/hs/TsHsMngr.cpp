@@ -30,7 +30,7 @@ PROGRAMMERS:
 //    (TsHsSqlitePlugin.o)
 
 // Global used by message macros to log messages.
-TsHsMngr*  tsGlobalHsMngr = 0;
+TsHsMngr*  tsGlobalHsMngr = nullptr;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @details Constructor.

@@ -37,6 +37,7 @@ PROGRAMMERS:
 #include <unistd.h>  //needed for access() function
 #include <libgen.h>  //needed for dirname() function
 #include <algorithm> //needed for find_if
+#include <cctype>    //needed for isspace
 #include <cstring>   //needed for strerror
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @details  Default destructor required by Trick10 although it should never be used.
@@ -59,7 +60,7 @@ void ParseTool::validateFile(const char* fileName)
     std::ifstream anIfstream;
 
     /// - Check for null pointer.
-    if (fileName == 0 )
+    if (fileName == nullptr )
     {
         /// - Throw exception if file name pointer is null.
         TS_HS_EXCEPTION(TS_HS_ERROR, "Parse", "passed a null fileName char*", TsParseException,
@@ -147,7 +148,7 @@ double ParseTool::convertToDouble(
         const std::string& locationInfo)
 {
     /// - Create a char* indicator, used to determine if string-to-double conversion was successful.
-    char* shouldBeEmpty = 0;
+    char* shouldBeEmpty = nullptr;
 
     /// - Call the strtod() function. This library function converts a string to a double. If the
     ///   string cannot be converted, it returns a "zero" and populates the char** argument
@@ -204,7 +205,7 @@ double ParseTool::convertToDouble(
 const std::string ParseTool::trim(std::string s, const char* removeChars)
 {
     /// - The the char c will default to zero if no trim characters provided.
-    if (removeChars != 0)
+    if (removeChars != nullptr)
     {
         /// - Declare i to be the index of the first occurrence of the 'removeChars' char array.
         std::string::size_type i = s.find_first_of(removeChars);
@@ -222,11 +223,11 @@ const std::string ParseTool::trim(std::string s, const char* removeChars)
 
     /// - Trim whitespace from start.
     s.erase(s.begin(), std::find_if(s.begin(), s.end(),
-            std::not1(std::ptr_fun<int, int>(std::isspace))));
+            [](unsigned char c) { return !std::isspace(c); }));
 
     /// - Trim whitespace from end.
     s.erase(std::find_if(s.rbegin(), s.rend(),
-            std::not1(std::ptr_fun<int, int>(std::isspace))).base(), s.end());
+            [](unsigned char c) { return !std::isspace(c); }).base(), s.end());
 
     /// - Return new and improved string.
     return s;
@@ -344,8 +345,10 @@ void ParseTool::parseLines(std::vector<std::string>& linesVector,
     /// - Open the file for parsing.
     openFile(theIfstream, fileName);
 
-    /// - Declare a temporary char array to hold the contents of a line.
-    char charLine[maxLineWidth];
+    /// - Declare a temporary char array to hold the contents of a line.  It is sized at least 1 so
+    ///   that it always holds a null-terminated string, even for an invalid maxLineWidth < 1, which
+    ///   getline() handles by setting failbit.
+    std::vector<char> charLine(static_cast<std::size_t>(std::max(1, maxLineWidth)), '\0');
 
     /// - Declare a line counter to report an error at a specific line.
     int lineCounter = 0;
@@ -357,7 +360,7 @@ void ParseTool::parseLines(std::vector<std::string>& linesVector,
         lineCounter++;
 
         /// - Extract a line from the ifstream into the charLine array.
-        theIfstream.getline(charLine, maxLineWidth);
+        theIfstream.getline(charLine.data(), maxLineWidth);
 
         /// - Make sure no errors were encountered from the getline() call.
         if (theIfstream.bad())
@@ -384,7 +387,7 @@ void ParseTool::parseLines(std::vector<std::string>& linesVector,
         }
 
         /// - Store the char array into a string for better functionality.
-        std::string line = charLine;
+        std::string line = charLine.data();
 
         /// - Trim the whitespace and remove the 'removeChar' from the line.
         line = trim(line, removeChars);
@@ -394,7 +397,7 @@ void ParseTool::parseLines(std::vector<std::string>& linesVector,
         std::string::size_type j = line.size();
 
         /// - Logic to handle comment character specification.
-        if (commentChars != 0)
+        if (commentChars != nullptr)
         {
             /// - Look for any occurrences of commentChars, a character string that
             ///   designates everything after it as a comment.

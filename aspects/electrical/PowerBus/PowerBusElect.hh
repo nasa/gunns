@@ -62,9 +62,9 @@ class PowerBusElectConfigData : public GunnsBasicLinkConfigData {
 
         ///@brief Default PowerBusElect Configuration Data Constructor
         PowerBusElectConfigData(const std::string& name      = "Unnamed PowerBus",
-                                GunnsNodeList*   nodes       = 0,
+                                GunnsNodeList*   nodes       = nullptr,
                                 const int     numLoads       = 0,
-                                GunnsBasicJumperPlug* plug0  = 0,
+                                GunnsBasicJumperPlug* plug0  = nullptr,
                                 const bool  selfSealing0     = true);
 
         ///@brief Default PowerBusElect Configuration Data Destructor

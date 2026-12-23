@@ -19,9 +19,9 @@
 TsBilinearInterpolator::TsBilinearInterpolator()
     :
     TsApproximation(),
-    mX(0),
-    mY(0),
-    mZ(0),
+    mX(nullptr),
+    mY(nullptr),
+    mZ(nullptr),
     mM(0),
     mN(0),
     mI(0),
@@ -55,9 +55,9 @@ TsBilinearInterpolator::TsBilinearInterpolator(const double* x,    const double*
                                                const std::string &name)
 :
         TsApproximation(),
-        mX(0),
-        mY(0),
-        mZ(0),
+        mX(nullptr),
+        mY(nullptr),
+        mZ(nullptr),
         mM(m),
         mN(n),
         mI(0),
@@ -87,16 +87,16 @@ void TsBilinearInterpolator::cleanup()
 {
     for (int i = 0; i < mM; ++i) {
         delete [] mZ[i];
-        mZ[i] = 0;
+        mZ[i] = nullptr;
     } {
         delete [] mZ;
-        mZ = 0;
+        mZ = nullptr;
     } {
         delete [] mY;
-        mY = 0;
+        mY = nullptr;
     } {
         delete [] mX;
-        mX = 0;
+        mX = nullptr;
     }
 }
 
@@ -141,15 +141,15 @@ void TsBilinearInterpolator::init(const double* x,    const double* y, const dou
                         "Invalid Input Argument", "second independent variable (y) array length (n) < 2.");
 
     /// - Throw a TsInitializationException exception on null pointer to first independent variable (x) array.
-    TS_GENERIC_IF_ERREX((0 == x), TsInitializationException,
+    TS_GENERIC_IF_ERREX((nullptr == x), TsInitializationException,
                         "Invalid Input Argument", "null pointer to first independent variable (x) array.");
 
     /// - Throw a TsInitializationException exception on null pointer to second independent variable (y) array.
-    TS_GENERIC_IF_ERREX((0 == y), TsInitializationException,
+    TS_GENERIC_IF_ERREX((nullptr == y), TsInitializationException,
                         "Invalid Input Argument", "null pointer to second independent variable (y) array.");
 
     /// - Throw a TsInitializationException exception on null pointer to dependent variable (z) array.
-    TS_GENERIC_IF_ERREX((0 == z), TsInitializationException,
+    TS_GENERIC_IF_ERREX((nullptr == z), TsInitializationException,
                         "Invalid Input Argument", "null pointer to dependent variable (z) array.");
 
     /// - Validate first independent variable (x) array

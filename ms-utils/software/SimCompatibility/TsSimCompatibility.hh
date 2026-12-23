@@ -471,7 +471,7 @@ class TestHookSimObj;
     TsMemoryManager::tsIsAlloced(reinterpret_cast<char*>(ptr))
 #else  // non-Trick
 #define TS_IS_ALLOCATED(ptr) \
-    (ptr != 0)
+    (ptr != nullptr)
 #endif
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -499,7 +499,7 @@ class TestHookSimObj;
 #define TS_DELETE_OBJECT(ptr) \
     { \
         delete ptr; \
-        ptr = 0; \
+        ptr = nullptr; \
     }
 #endif
 
@@ -531,13 +531,13 @@ class TestHookSimObj;
 #define TS_DELETE_ARRAY(ptr) \
     { \
        TsMemoryManager::tsDelete(reinterpret_cast<void*>(ptr), typeid(ptr).name()); \
-       ptr = 0; \
+       ptr = nullptr; \
     }
 #else  // non-Trick
 #define TS_DELETE_ARRAY(ptr) \
     { \
         delete[] ptr; \
-        ptr = 0; \
+        ptr = nullptr; \
     }
 #endif
 

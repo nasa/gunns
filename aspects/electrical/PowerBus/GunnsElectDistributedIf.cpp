@@ -119,7 +119,7 @@ GunnsElectDistributedIf::GunnsElectDistributedIf()
     mSupplies(),
     mNumSupplies(0),
     mSupplyMonitorIndex(0),
-    mSupplyMonitor(0)
+    mSupplyMonitor(nullptr)
 {
     // nothing to do
 }
@@ -157,7 +157,7 @@ void GunnsElectDistributedIf::initialize(const GunnsElectDistributedIfConfigData
 
     /// - Initialize the interface utility.
     mNetCapDvThreshold = configData.mNetCapDvThreshold;
-    mNumSupplies       = configData.mSupplies.size();
+    mNumSupplies       = static_cast<unsigned int>(configData.mSupplies.size());
     mSupplies.clear();
     for (unsigned int i=0; i<mNumSupplies; ++i) {
         GunnsElectDistributedIfSupplyData supply;

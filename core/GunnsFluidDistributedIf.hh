@@ -89,11 +89,11 @@ class GunnsFluidDistributedIfConfigData : public GunnsFluidLinkConfigData
         /// @brief Default constructs this Fluid Distributed Interface configuration data.
         GunnsFluidDistributedIfConfigData(
                 const std::string&   name           = "",
-                GunnsNodeList*       nodes          = 0,
+                GunnsNodeList*       nodes          = nullptr,
                 const bool           isPairMaster   = false,
                 const bool           useEnthalpy    = false,
                 const bool           demandOption   = false,
-                GunnsFluidCapacitor* capacitorLink  = 0);
+                GunnsFluidCapacitor* capacitorLink  = nullptr);
         /// @brief Default destructs this Fluid Distributed Interface configuration data.
         virtual ~GunnsFluidDistributedIfConfigData();
         /// @brief Override the interface fluid mixture sizes to the given values.

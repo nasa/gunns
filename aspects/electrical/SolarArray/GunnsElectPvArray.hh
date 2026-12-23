@@ -51,7 +51,7 @@ class GunnsElectPvArrayConfigData : public GunnsBasicLinkConfigData
         GunnsElectPvSectionConfigData mSectionConfig;       /**< (1) trick_chkpnt_io(**) Config data for the sections. */
         /// @brief Default constructs this Photovoltaic Array Link config data.
         GunnsElectPvArrayConfigData(const std::string& name = "",
-                                    GunnsNodeList*     nodes = 0);
+                                    GunnsNodeList*     nodes = nullptr);
         /// @brief Constructs this Photovoltaic Array Link config data for the original version strings.
         GunnsElectPvArrayConfigData(const std::string& name,
                                     GunnsNodeList*     nodes,

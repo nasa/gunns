@@ -53,7 +53,7 @@ class GunnsElectDistributedIfConfigData : public GunnsBasicLinkConfigData
         std::vector<const GunnsElectConverterOutput*> mSupplies;          /**< ** (1)     trick_chkpnt_io(**) Pointers to the voltage supplies in the network. */
         /// @brief Default constructs this Distributed Bi-Directional Interface configuration data.
         GunnsElectDistributedIfConfigData(const std::string& name              = "",
-                                          GunnsNodeList*     nodes             = 0,
+                                          GunnsNodeList*     nodes             = nullptr,
                                           const bool         isPairPrimary     = false,
                                           const double       conductance       = 0.0,
                                           const double       netCapDvThreshold = 0.0);

@@ -36,7 +36,7 @@ GunnsFluidSorptionBedSorbate::GunnsFluidSorptionBedSorbate()
     mLoadingFraction(0.0),
     mAdsorptionRate(0.0),
     mLoadedMass(0.0),
-    mProperties(0),
+    mProperties(nullptr),
     mFluidIndexes(),
     mBlockingStates(),
     mBlockingCompoundIndex(),
@@ -334,14 +334,14 @@ GunnsFluidSorptionBedSegment::GunnsFluidSorptionBedSegment()
     :
     mMalfDegradeFlag(false),
     mMalfDegradeValue(0.0),
-    mSorbates(0),
+    mSorbates(nullptr),
     mVolume(0.0),
     mTemperature(0.0),
     mHeatFlux(0.0),
     mThermCap(0.0),
-    mFluid(0),
+    mFluid(nullptr),
     mNSorbates(0),
-    mProperties(0),
+    mProperties(nullptr),
     mHtc(0.0),
     mVolSorbant(0.0)
 {
@@ -399,7 +399,7 @@ void GunnsFluidSorptionBedSegment::init(const GunnsFluidSorptionBedSegmentConfig
     }
 
     /// - Allocate the sorbate states array and initialize the sorbate states.
-    mNSorbates = sorbateIndexes.size();
+    mNSorbates = static_cast<unsigned int>(sorbateIndexes.size());
     TS_NEW_CLASS_ARRAY_EXT(mSorbates, static_cast<int>(mNSorbates), GunnsFluidSorptionBedSorbate,
                            (), mName + ".mSorbates");
 
@@ -611,7 +611,7 @@ GunnsFluidSorptionBedConfigData::GunnsFluidSorptionBedConfigData(
     :
     GunnsFluidConductorConfigData(name, nodes, maxConductivity, 0.0),
     mSegments(),
-    mDefinedSorbants(0)
+    mDefinedSorbants(nullptr)
 {
     mSegments.clear();
 }
@@ -687,7 +687,7 @@ void GunnsFluidSorptionBedConfigData::addSegment(const SorbantProperties::Type d
 void GunnsFluidSorptionBedConfigData::addSegment(SorbantProperties* customType,
                                                  const double volume, const double htc)
 {
-    const SorbantProperties* foundProperties = 0;
+    const SorbantProperties* foundProperties = nullptr;
     for (unsigned int i=0; i<mCustomSorbants.size(); ++i) {
         if (customType == &mCustomSorbants.at(i)) {
             foundProperties = customType;
@@ -738,17 +738,17 @@ GunnsFluidSorptionBedInputData::~GunnsFluidSorptionBedInputData()
 GunnsFluidSorptionBed::GunnsFluidSorptionBed()
     :
     GunnsFluidConductor(),
-    mSegments(0),
+    mSegments(nullptr),
     mNSegments(0),
     mVolume(0.0),
-    mAdsorptionFluidRates(0),
-    mAdsorptionTcRates(0),
-    mAdsorbedFluidMasses(0),
-    mAdsorbedTcMasses(0),
-    mWorkFluidRates(0),
-    mWorkTcRates(0),
-    mWorkFluidMasses(0),
-    mWorkTcMasses(0)
+    mAdsorptionFluidRates(nullptr),
+    mAdsorptionTcRates(nullptr),
+    mAdsorbedFluidMasses(nullptr),
+    mAdsorbedTcMasses(nullptr),
+    mWorkFluidRates(nullptr),
+    mWorkTcRates(nullptr),
+    mWorkFluidMasses(nullptr),
+    mWorkTcMasses(nullptr)
 {
     // nothing to do
 }
@@ -800,7 +800,7 @@ void GunnsFluidSorptionBed::initialize(const GunnsFluidSorptionBedConfigData& co
 
     /// - Initialize attributes from the validated configuration data and finish initialization of
     ///   the segments.
-    mNSegments = configData.mSegments.size();
+    mNSegments = static_cast<unsigned int>(configData.mSegments.size());
     TS_NEW_CLASS_ARRAY_EXT(mSegments, static_cast<int>(mNSegments), GunnsFluidSorptionBedSegment,
                            (), mName + ".mSegments");
     for (unsigned int i=0; i<mNSegments; ++i) {

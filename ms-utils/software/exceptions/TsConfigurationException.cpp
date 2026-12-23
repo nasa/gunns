@@ -23,7 +23,7 @@ LIBRARY DEPENDENCY:
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 TsConfigurationException::TsConfigurationException(const std::string& message,
                                                    const std::string& thrower,
-                                                   const std::string& cause) throw ()
+                                                   const std::string& cause) noexcept
     :
     TsBaseException("TsConfigurationException", message, thrower, cause)
 {
@@ -35,7 +35,7 @@ TsConfigurationException::TsConfigurationException(const std::string& message,
 ///
 /// @details    Copy constructs this configuration exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsConfigurationException::TsConfigurationException(const TsConfigurationException& that) throw ()
+TsConfigurationException::TsConfigurationException(const TsConfigurationException& that) noexcept
     :
     TsBaseException(that)
 {
@@ -45,7 +45,7 @@ TsConfigurationException::TsConfigurationException(const TsConfigurationExceptio
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 /// @details    Default destructs this configuration exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsConfigurationException::~TsConfigurationException() throw ()
+TsConfigurationException::~TsConfigurationException() noexcept
 {
     // nothing to do
 }
@@ -57,7 +57,7 @@ TsConfigurationException::~TsConfigurationException() throw ()
 ///
 /// @details    Assigns this configuration exception.
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-TsConfigurationException& TsConfigurationException::operator =(const TsConfigurationException& that) throw ()
+TsConfigurationException& TsConfigurationException::operator =(const TsConfigurationException& that) noexcept
 {
     if (this != &that) {
         this->TsBaseException::operator=(that);

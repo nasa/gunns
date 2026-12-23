@@ -159,9 +159,9 @@ GunnsElectConverterOutput::GunnsElectConverterOutput()
     mRegulatorType(),
     mOutputConductance(0.0),
     mConverterEfficiency(0.0),
-    mOutputVoltageSensor(0),
-    mOutputCurrentSensor(0),
-    mInputLink(0),
+    mOutputVoltageSensor(nullptr),
+    mOutputCurrentSensor(nullptr),
+    mInputLink(nullptr),
     mEnableLimiting(false),
     mStateFlipsLimit(0),
     mEnabled(false),
@@ -232,7 +232,7 @@ void GunnsElectConverterOutput::initialize(      GunnsElectConverterOutputConfig
         mInputLink->registerOutputLink(this);
         mInputLink->checkNodeList(mNodeList);
     } else {
-        mInputLink = 0;
+        mInputLink = nullptr;
     }
     if (configData.mOutputVoltageSensor) {
         mOutputVoltageSensor = &configData.mOutputVoltageSensor->mSensor;

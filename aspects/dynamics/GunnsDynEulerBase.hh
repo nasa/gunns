@@ -63,7 +63,7 @@ class GunnsDynEulerBase
         /// @brief Computes the Euler rotation angles from the given quaternion.
         double* update(const double* quat);
         /// @brief Updates the given quaternion with the Euler rotation angles.
-        void    computeQuat(double* quat, const double* euler = 0);
+        void    computeQuat(double* quat, const double* euler = nullptr);
         /// @brief Returns the current singularity condition indicator value.
         int     getSingularityCondition() const;
 

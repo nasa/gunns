@@ -24,7 +24,13 @@ on:
 jobs:
   lib_deps:
     runs-on: ubuntu-latest
-    container: docker://oraclelinux:8
+    container:
+      image: docker://oraclelinux:8
+      # --init runs tini as PID 1 to reap orphaned/zombie processes.  Without it, PID 1 is the
+      # runner's keep-alive process which never reaps, and zombies left over from each class
+      # build accumulate until the container hits its process limit ("fork: Resource
+      # temporarily unavailable") on PRs that touch many classes.
+      options: --init
 
     steps:
     - name: Update package manager

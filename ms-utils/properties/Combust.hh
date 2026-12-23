@@ -117,34 +117,34 @@ class Combust
                 int     maxCombustLoops =   2,
                 double  minErrorEquil   =   1.0E-6);
 
-        Combust::Property   mConstantProperty;     /**< (--)       trick_chkpnt_io(**)     Enumeration to determine whether to hold mixture at constant S or H. */
-        DefinedChemicalCompounds mCompoundsDefined;/**< ** (--)    trick_chkpnt_io(**)     Defined chemical compounds. */
-        const ChemicalCompound**  mCompounds;      /**< ** (--)    trick_chkpnt_io(**)     Array of combustion Compounds. */
-        int                 mNCompounds;           /**< (--)       trick_chkpnt_io(**)     Number of compounds in reaction. */
-        int                 mWarningCountEquil;    /**< (--)       trick_chkpnt_io(**)     Counter of how many times solveEquilibrium method reached the max iterations. */
-        int                 mWarningCountCombust;  /**< (--)       trick_chkpnt_io(**)     Counter of how many times solveCombustion method reached the max iterations. */
-        int                 mMaxItEquil;           /**< (--)       trick_chkpnt_io(**)     Max iterations for solveEquilibrium(). */
-        int                 mMaxItCombust;         /**< (--)       trick_chkpnt_io(**)     Max iterations for solveCombustion(). */
-        int                 mCombustLoops;         /**< (--)       trick_chkpnt_io(**)     Number of times solveCombust will refine its temperature step. */
-        double              mMinErrorEquil;        /**< (--)       trick_chkpnt_io(**)     Error minimum for solveEquilibrium(). */
-        double              mTestTempStep;         /**< (K)        trick_chkpnt_io(**)     Initial temperature step for solveCombustion iteration. */
-        bool                mCombustionOccurs;     /**< (--)       trick_chkpnt_io(**)     Flag to determine if combustion will occur. */
-        bool                mUnstable;             /**< (--)       trick_chkpnt_io(**)     Flag to determine if the program must solve an unstable solution. */
-        double              mTemp;                 /**< (K)        trick_chkpnt_io(**)     Mixture temperature. */
-        double              mTempGuess;            /**< (K)        trick_chkpnt_io(**)     Guess for final temperature (usually the last pass result). */
-        double              mPress;                /**< (Pa)       trick_chkpnt_io(**)     Mixture pressure. */
-        double              mEnth;                 /**< (kJ/g)     trick_chkpnt_io(**)     Mixture enthalpy. */
-        double              mReactants;            /**< (kJ/g)     trick_chkpnt_io(**)     Enthalpy/entropy of reactants. */
-        double*             mRatio;                /**< (--)       trick_chkpnt_io(**)     Mixture mole fraction array. */
-        double*             mMoles;                /**< (mol)      trick_chkpnt_io(**)     Mixture molar concentration array. */
-        double              mGamma;                /**< (--)       trick_chkpnt_io(**)     Mixture ratio of specific heats */
-        double              mCp;                   /**< (kJ/mol/K) trick_chkpnt_io(**)     Mixture specific heat. */
-        double              mMW;                   /**< (1/mol)    trick_chkpnt_io(**)     Mixture molecular weight. */
-        double              mEnt;                  /**< (kJ/K/g)   trick_chkpnt_io(**)     Mixture entropy. */
-        double*             mEquilProductMoles;    /**< ** (mol)   trick_chkpnt_io(**)     Scratch array for solveEquilibrium(), sized mNCompounds. */
-        double*             mEquilProductRatios;   /**< ** (--)    trick_chkpnt_io(**)     Scratch array for solveEquilibrium(), sized mNCompounds. */
-        double*             mEquilProductRatiosHold; /**< ** (--)  trick_chkpnt_io(**)     Scratch array for solveEquilibrium(), sized mNCompounds. */
-        double*             mCombustMolesHold;     /**< ** (mol)   trick_chkpnt_io(**)     Scratch array for solveCombustion(), sized mNCompounds. */
+        Combust::Property   mConstantProperty;       /**< (--)       trick_chkpnt_io(**)     Enumeration to determine whether to hold mixture at constant S or H. */
+        DefinedChemicalCompounds mCompoundsDefined;  /**< ** (--)    trick_chkpnt_io(**)     Defined chemical compounds. */
+        const ChemicalCompound**  mCompounds;        /**< ** (--)    trick_chkpnt_io(**)     Array of combustion Compounds. */
+        int                 mNCompounds;             /**< (--)       trick_chkpnt_io(**)     Number of compounds in reaction. */
+        int                 mWarningCountEquil;      /**< (--)       trick_chkpnt_io(**)     Counter of how many times solveEquilibrium method reached the max iterations. */
+        int                 mWarningCountCombust;    /**< (--)       trick_chkpnt_io(**)     Counter of how many times solveCombustion method reached the max iterations. */
+        int                 mMaxItEquil;             /**< (--)       trick_chkpnt_io(**)     Max iterations for solveEquilibrium(). */
+        int                 mMaxItCombust;           /**< (--)       trick_chkpnt_io(**)     Max iterations for solveCombustion(). */
+        int                 mCombustLoops;           /**< (--)       trick_chkpnt_io(**)     Number of times solveCombust will refine its temperature step. */
+        double              mMinErrorEquil;          /**< (--)       trick_chkpnt_io(**)     Error minimum for solveEquilibrium(). */
+        double              mTestTempStep;           /**< (K)        trick_chkpnt_io(**)     Initial temperature step for solveCombustion iteration. */
+        bool                mCombustionOccurs;       /**< (--)       trick_chkpnt_io(**)     Flag to determine if combustion will occur. */
+        bool                mUnstable;               /**< (--)       trick_chkpnt_io(**)     Flag to determine if the program must solve an unstable solution. */
+        double              mTemp;                   /**< (K)        trick_chkpnt_io(**)     Mixture temperature. */
+        double              mTempGuess;              /**< (K)        trick_chkpnt_io(**)     Guess for final temperature (usually the last pass result). */
+        double              mPress;                  /**< (Pa)       trick_chkpnt_io(**)     Mixture pressure. */
+        double              mEnth;                   /**< (kJ/g)     trick_chkpnt_io(**)     Mixture enthalpy. */
+        double              mReactants;              /**< (kJ/g)     trick_chkpnt_io(**)     Enthalpy/entropy of reactants. */
+        double*             mRatio;                  /**< (--)       trick_chkpnt_io(**)     Mixture mole fraction array. */
+        double*             mMoles;                  /**< (mol)      trick_chkpnt_io(**)     Mixture molar concentration array. */
+        double              mGamma;                  /**< (--)       trick_chkpnt_io(**)     Mixture ratio of specific heats */
+        double              mCp;                     /**< (kJ/mol/K) trick_chkpnt_io(**)     Mixture specific heat. */
+        double              mMW;                     /**< (1/mol)    trick_chkpnt_io(**)     Mixture molecular weight. */
+        double              mEnt;                    /**< (kJ/K/g)   trick_chkpnt_io(**)     Mixture entropy. */
+        double*             mEquilProductMoles;      /**< ** (mol)   trick_chkpnt_io(**)     Scratch array for solveEquilibrium(), sized mNCompounds. */
+        double*             mEquilProductRatios;     /**< ** (--)    trick_chkpnt_io(**)     Scratch array for solveEquilibrium(), sized mNCompounds. */
+        double*             mEquilProductRatiosHold; /**< ** (--)    trick_chkpnt_io(**)     Scratch array for solveEquilibrium(), sized mNCompounds. */
+        double*             mCombustMolesHold;       /**< ** (mol)   trick_chkpnt_io(**)     Scratch array for solveCombustion(), sized mNCompounds. */
 
         /// @brief Perform the combustion/recombination solving loop.
         void          solveCombustion() ;
